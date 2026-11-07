@@ -35,6 +35,10 @@
 
 Add `components` and `props` entity kinds to the purrfiles model and extractors, publish both packages, regenerate the meta, and render the new kinds in the Art MD Website with their own routes and sections.
 
+## Attachments
+
+- `./non-module-entities__audit-art-md-docs.md` (Audit) — Audit: Art MD Docs.
+
 ## Context
 
 ### Upstream Work
@@ -106,6 +110,49 @@ The model and extractors change in `$PURRFILES`, extraction re-runs in `$ART_MD`
 Executed from `$WORKSPACE/`. Model and extractor work happens in `$PURRFILES` on branch `main`; extraction in `$ART_MD` on branch `main`; website work in `$PROJECT` on branch `main`. Both purrfiles packages are published `0.0.1`, so each change lands as a versioned release the consumers re-pin.
 
 ---
+
+## Items:
+
+| Iteration / Instructions          | Status  |
+| --------------------------------- | ------- |
+| Iteration: Correct Docs In Place  | `DRAFT` |
+| Iteration: Correct Docs Purrfiles | `DRAFT` |
+
+### Iteration: Correct Docs In Place
+
+**Id:** `correct-docs-in-place`
+
+**Status:** `DRAFT`
+
+**Purpose:** Fix what CAN be fixed in the current repositories (art-md / the website) without touching the purrfiles packages.
+
+**Changes:**
+
+- Fix what CAN be fixed in the current repositories (art-md / the website) without touching the purrfiles packages.
+
+#### Commits:
+
+| ID                      | Repository / Checkout / Branch | Policy   | Hash  | Status     |
+| ----------------------- | ------------------------------ | -------- | ----- | ---------- |
+| `correct-docs-in-place` | (TBD)                          | `NOPUSH` | (TBD) | `AUTHORED` |
+
+### Iteration: Correct Docs Purrfiles
+
+**Id:** `correct-docs-purrfiles`
+
+**Status:** `DRAFT`
+
+**Purpose:** Fix what can ONLY be fixed by making changes in the purrfiles packages (`checkouts/purrfiles`: purrfiles-entities, purrfiles-extract).
+
+**Changes:**
+
+- Fix what can ONLY be fixed by making changes in the purrfiles packages (`checkouts/purrfiles`: purrfiles-entities, purrfiles-extract).
+
+#### Commits:
+
+| ID                       | Repository / Checkout / Branch    | Policy   | Hash  | Status     |
+| ------------------------ | --------------------------------- | -------- | ----- | ---------- |
+| `correct-docs-purrfiles` | Purrfiles / `$PURRFILES` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
 
 ## Work
 

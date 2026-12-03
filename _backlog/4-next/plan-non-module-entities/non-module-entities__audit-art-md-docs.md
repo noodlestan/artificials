@@ -49,13 +49,13 @@ Working document for the art-md docs audit.
 
 #### Corrections (classified, pending audit decisions)
 
-- `[purrfiles?]` **Interface JSDoc capture** — 5 symbols here; confirm ownership (see Open Question 1) before assigning to `correct-docs-purrfiles` vs `[ext]`.
+- `[in-place]` **CLOSED — missing descriptions on `interface` declarations: fix = convert every `interface` to `type`.** Interfaces are a breach of the Noodlestan TS conventions; the `type` extraction path is proven correct (25/30 = every non-interface). Converting `ArtCodec`, `ParseResult`, `SerializeResult`, `ArtContentSource`, `ArtDocumentSource` (and the constructs-class cases) closes this class entirely at the source layer. The purrception-side extraction bug is parked in the workspace parking lot for the purrception backlog — this plan no longer depends on it.
 - `[in-place]` **Duplicate module identity** — stopgap exists (`content.config.ts` first-match, silently drops `serializer/context`); real fix = keyed ids, owned by this plan's `correct-docs-purrfiles` scope.
 - `[in-place, optional]` **No `@param`/`@returns` authored** — the site can never render param/return blocks for primitives until source tags exist (or the one-liner style is accepted as final).
 
 ## Open Questions
 
-1. **Who owns the interface-JSDoc drop?** The JSDoc parsing lives in `@purrception/lang-ts-extract` (`checkouts/purrception`, `jsdoc/` module); the entity assembly lives in `@noodlestan/purrfiles-extract` (`checkouts/purrfiles`). One of them discards `interface` statements — needed to assign the fix to `correct-docs-purrfiles` or `[ext]`.
+1. ~~Who owns the interface-JSDoc drop?~~ **RESOLVED** — parked as a purrception fix in the workspace parking lot; our corrective action is the interface→type conversion (see Corrections), so this plan does not wait on it.
 2. **Public surface:** should non-re-exported modules (`helpers`, `context`) appear in the public docs, or should extraction follow `src/index.ts` exports? (Affects every package, so decide once — cross-cutting round.)
 3. **The `serializer/context` casualty** — expected page state for the L3 pass: the package page lists `context` once (parser's), and `SerializeContext` / `SerializerContextData` / `createSerializeContext` render nowhere. Confirm on the rendered site.
 4. **L3 pending:** primitives package page module list (expected 8 unique names), the 5 interface symbols' absence on their type sections, and whether function sections show any param/return rows (expected: none).

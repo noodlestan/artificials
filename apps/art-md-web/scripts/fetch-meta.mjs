@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 import { metaDocs } from '../meta-docs.config.mts';
 
-const target = fileURLToPath(new URL('../src/data/meta.json', import.meta.url));
+const target = fileURLToPath(new URL('../data/meta.json', import.meta.url));
 
 const metas = [];
 for (const { package: pkg, version } of metaDocs.packages) {

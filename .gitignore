@@ -43,9 +43,6 @@ pids
 **/generated
 **/dist
 
-# Generated data
-apps/art-md-web/src/data/meta.json
-
 # TypeScript build info
 *.tsbuildinfo
 
@@ -55,3 +52,5 @@ apps/art-md-web/src/data/meta.json
 
 # Astro
 **/.astro
+
+apps/art-md-web/data/meta.json

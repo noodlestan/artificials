@@ -6,7 +6,7 @@ import { defineCollection, z } from 'astro:content';
 import { createMetaService } from '@noodlestan/purrfiles-entities';
 import type { PurrfilesEntityData } from '@noodlestan/purrfiles-entities';
 
-const metaFile = fileURLToPath(new URL('./data/meta.json', import.meta.url));
+const metaFile = fileURLToPath(new URL('../data/meta.json', import.meta.url));
 
 type MetaFile = { entities: PurrfilesEntityData[] };
 

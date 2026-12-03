@@ -7,4 +7,4 @@ dist/
 .astro/
 
 # Generated data
-src/data/meta.json
+data/meta.json

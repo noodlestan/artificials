@@ -58,6 +58,8 @@
   },
   "devDependencies": {
     "@noodlestan/prettier-config-astro": "0.1.1",
-    "prettier-plugin-astro": "1.1.0"
+    "prettier-plugin-astro": "1.1.0",
+    "vite-plugin-solid": "2.11.14",
+    "vite-plugin-solid-svg": "0.8.1"
   }
 }

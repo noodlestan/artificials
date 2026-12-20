@@ -25,6 +25,8 @@ To learn more about Astro, refer to:
 - **$** `npm run preview` — Preview `./dist/`.
 - **$** `npm run ci` — Run CI pipeline
 
-## Copyright (c) 2026 [Noodlestan](https://noodlestan.org/).
+## License
 
-Published under a [MIT license](https://noodlestan.mit-license.org/).
+Copyright (c) 2026 [Noodlestan](https://noodlestan.org/).
+
+Published under an [MIT license](https://noodlestan.mit-license.org/).

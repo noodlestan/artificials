@@ -18,7 +18,7 @@
 
 **Private:** `false`
 
-**Workspaces:** `apps/**`, `rooms`
+**Workspaces:** `plan/**`
 
 **Language:** TypeScript
 
@@ -33,7 +33,6 @@
 **Dependency Set:**
 
 - Dependency Set: Root Tools
-- Dependency Set: Root TS
 - Dependency Set: Root Lint
 
 **License:** License: Noodlestan 2026 MIT

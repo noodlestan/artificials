@@ -1,0 +1,31 @@
+# Module
+
+## Project: Artificials Web
+
+**Purpose:** Plan and coordinate the Artificials Web project.
+
+**Description:** Planning artefacts for the Artificials Web implementation repository.
+
+**Owner:** Project: Artificials
+
+**Author:** Noodlestan Collective
+
+**Repository:** Repository: Artificials
+
+**Code:** https://github.com/noodlestan/artificials-web
+
+**Resources:**
+
+- Application: Art MD Website — [prod](http://art-md.noodlestan.org)
+
+**Keywords:**
+
+- documentation
+- websites
+- astro
+
+**Private:** `false`
+
+**Management:** Planning is maintained in this package at plan/artificials-web/, using Workflow: Planning Work with a package-local backlog and Workflow: Roadmapping from the Artificials roadmap.
+
+**License:** License: Noodlestan 2026 MIT

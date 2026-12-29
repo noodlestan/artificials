@@ -8,7 +8,7 @@ A collection of tools and resources to generate and manage knowledge artefacts a
 
 ## Projects
 
-- Application: Art MD Website — [prod](http://art-md.noodlestan.org)
+- [Project: Artificials Web](https://github.com/noodlestan/artificials-web) — [Art MD Website prod](http://art-md.noodlestan.org)
 - Application: Art JS Website (PLANNED)
 - Application: Art Works Website (PLANNED)
 - [Project: Art MD](https://github.com/noodlestan/art-md)

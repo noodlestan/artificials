@@ -6,7 +6,5 @@ pre-commit:
   commands:
     '0-clean':
       run: npm run clean
-    '1-extract':
-      run: npm run extract
     '2-ci':
       run: npm run ci

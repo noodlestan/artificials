@@ -1,0 +1,15 @@
+{
+  "name": "artificials-web",
+  "description": "Planning artefacts for the Artificials Web project.",
+  "private": true,
+  "artDependencies": [
+    {
+      "type": "implementation",
+      "repository": "noodlestan/artificials-web",
+      "url": "https://github.com/noodlestan/artificials-web.git",
+      "roles": [
+        "primary"
+      ]
+    }
+  ]
+}

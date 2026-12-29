@@ -1,8 +1,8 @@
 # Guide: Artificials
 
-> Host and manage the Artificials roadmap, and the docs and demos applications.
+> Host and manage the Artificials roadmap and planning artefacts.
 
-Monorepo containing the Artificials coordination roadmap, docs and demo applicationsa and their backlogs, and shared tooling and content.
+Monorepo containing the Artificials coordination roadmap, planning packages under `plan/`, and shared tooling and content.
 
 Umbrella project; Coordinates other projects with Workflow: Roadmapping from one project-wide roadmap. Manages application backlogs with Workflow: Planning Work.
 
@@ -17,19 +17,16 @@ Agents SHOULD scan these files for relevant clarifications when faced with ambig
 ```
 _guide.md           — this file
 _records/           — project, repository, license, dependencies, scaffolders, and scripts records
-rooms/             — Art Rooms planning package (roadmap, backlog)
+plan/rooms/             — Art Rooms planning package (roadmap, backlog)
+plan/artificials-web/   — Artificials Web planning package (roadmap, backlog)
 ```
 
 ## Projects
 
-Managed projects are hosted in dedicated repositories, each with its own guide and backlog:
-
-| Project     | Guide                                  | Backlog                               |
-| ----------- | -------------------------------------- | ------------------------------------- |
-| Art JS      | `art-js/_backlog/_parking-lot.md`      | `art-js/_backlog/`                    |
-| Art Domains | `art-domains/_backlog/_parking-lot.md` | `art-domains/_backlog/_architect.md`  |
-| Artisans    | `artisans/apps/art-mantras/_guide.md`  | `artisans/apps/art-mantras/_backlog/` |
-| Art Rooms   | `art-rooms/_guide.md`                  | `rooms/_backlog/`                     |
+| Project         | Guide                            |
+| --------------- | -------------------------------- |
+| Art Rooms       | `plan/rooms/_guide.md`           |
+| Artificials Web | `plan/artificials-web/_guide.md` |
 
 ## Records Management
 
@@ -38,20 +35,21 @@ Records are co-located with the resources they describe in `_records/` directori
 - **Project:** `_records/project.art`
 - **Repository:** `_records/repository.art`
 - **License:** `_records/license.art`
-- **Dependencies:** `_records/dependencies/`
-- **Scaffolders:** `_records/scaffolders/`
-- **Scripts:** `_records/scripts/`
 
 ## Conventions
 
 This repository follows strict conventions.
 
-Read the convention indexes listed below and follow them when planning and executing work.
+Read the installed convention indexes listed below and follow them when planning and executing work.
 
 The following conventions apply to all packages in this repository:
 
-- `./node_modules/@noodlestan/conventions-typescript/art/index.md` — TypeScript conventions.
-- `./node_modules/@noodlestan/conventions-unit-tests/art/index.md` — Unit Test conventions.
+- `./node_modules/@noodlestan/conventions-project-package/art/index.md` — Project Package conventions.
+- `./node_modules/@noodlestan/conventions-project-repository/art/index.md` — Project Repository conventions.
+- `./node_modules/@noodlestan/conventions-repository/art/index.md` — Repository conventions.
+- `./node_modules/@noodlestan/conventions-npm-manifest/art/index.md` — NPM Manifest conventions.
+- `./node_modules/@noodlestan/conventions-package/art/index.md` — Package conventions.
+- `./node_modules/@noodlestan/conventions-knowledge/art/index.md` — Knowledge conventions.
 
 In case of ambiguity or conflict applying conventions, follow links from the convention indexes to extended convention files and read the examples there for what to follow and what to avoid.
 

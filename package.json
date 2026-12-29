@@ -1,7 +1,7 @@
 {
   "name": "noodlestan/artificials",
   "version": "0.0.1",
-  "description": "A collection of tools and resources to generate and manage knowledge artefacts and agent instructions.",
+  "description": "Monorepo containing the Artificials coordination roadmap, planning packages under `plan/`, and shared tooling and content.",
   "keywords": [
     "art",
     "markdown",
@@ -9,7 +9,7 @@
     "delegation",
     "agent-instructions"
   ],
-  "author": "Noodlestan",
+  "author": "Noodlestan Collective",
   "license": "MIT",
   "repository": {
     "type": "git",

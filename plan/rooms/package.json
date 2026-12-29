@@ -1,0 +1,15 @@
+{
+  "name": "artificials-rooms",
+  "description": "Planning artefacts for the Art Rooms project.",
+  "private": true,
+  "artDependencies": [
+    {
+      "type": "implementation",
+      "repository": "noodlestan/art-rooms",
+      "url": "https://github.com/noodlestan/art-rooms.git",
+      "roles": [
+        "primary"
+      ]
+    }
+  ]
+}

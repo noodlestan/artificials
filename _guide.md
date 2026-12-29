@@ -17,6 +17,7 @@ Agents SHOULD scan these files for relevant clarifications when faced with ambig
 ```
 _guide.md           — this file
 _records/           — project, repository, license, dependencies, scaffolders, and scripts records
+rooms/             — Art Rooms planning package (roadmap, backlog)
 ```
 
 ## Projects
@@ -28,6 +29,7 @@ Managed projects are hosted in dedicated repositories, each with its own guide a
 | Art JS      | `art-js/_backlog/_parking-lot.md`      | `art-js/_backlog/`                    |
 | Art Domains | `art-domains/_backlog/_parking-lot.md` | `art-domains/_backlog/_architect.md`  |
 | Artisans    | `artisans/apps/art-mantras/_guide.md`  | `artisans/apps/art-mantras/_backlog/` |
+| Art Rooms   | `art-rooms/_guide.md`                  | `rooms/_backlog/`                     |
 
 ## Records Management
 

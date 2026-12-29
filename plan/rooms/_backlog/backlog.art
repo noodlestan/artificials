@@ -1,0 +1,9 @@
+# Module
+
+## Backlog: Art Rooms
+
+**Purpose:** Hold the planning artefacts of Project: Art Rooms.
+
+**Description:** Filesystem with 0-archive, 3-now, 4-next, and 6-plan directories.
+
+**Path:** `_backlog/`

@@ -4,7 +4,7 @@
 
 **Purpose:** Host and manage the Artificials roadmap, and the docs and demos applications.
 
-**Description:** Monorepo containing the Artificials coordination roadmap, docs and demo applicationsa and their backlogs, and shared tooling and content.
+**Description:** Monorepo containing the Artificials coordination roadmap, planning packages under `plan/`, and shared tooling and content.
 
 **Owner:** Project: Artificials
 

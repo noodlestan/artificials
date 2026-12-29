@@ -37,6 +37,6 @@
 
 **Private:** `false`
 
-**Management:** Umbrella project; Coordinates other projects with Workflow: Roadmapping from one project-wide roadmap. Manages application backlogs with Workflow: Planning Work.
+**Management:** Umbrella project; Coordinates other projects with Workflow: Roadmapping from one project-wide roadmap at the repository root. Planning for each project is maintained in its planning package under `plan/`, each with its own backlog.
 
 **License:** License: Noodlestan 2026 MIT

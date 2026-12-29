@@ -4,7 +4,7 @@
 
 Monorepo containing the Artificials coordination roadmap, planning packages under `plan/`, and shared tooling and content.
 
-Umbrella project; Coordinates other projects with Workflow: Roadmapping from one project-wide roadmap. Manages application backlogs with Workflow: Planning Work.
+Umbrella project; Coordinates other projects with Workflow: Roadmapping from one project-wide roadmap. Planning for each project is maintained in its planning package under `plan/` (example: `plan/rooms/`), each with its own backlog.
 
 ## Recommended Reading
 
@@ -64,10 +64,7 @@ This repository maintains one repository level roadmap:
 
 ### Planning Work
 
-This repository maintains one repository level backlog:
-
-- The backlog lives at `_backlog/` with subdirectories such as `/3-now` and `/4-next/`.
-- The short-term focus is captured in `_backlog/_parking-lot.md`.
+This repository has no repository level backlog. Each planning package under `plan/<project>/` maintains its own backlog at `plan/<project>/_backlog/`. Projects not yet migrated keep their backlogs in their own repositories.
 
 ## Operating Instructions
 

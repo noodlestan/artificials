@@ -19,7 +19,7 @@ Decisions already made — do not revisit:
 - Clone source is `$ART_RELAYBOARD` in Art Boards, not a path inside Art Rooms.
 - Scope is the skeleton only: manifest, build/test/lint configuration,
   `src/` and `test/` placeholders, release files, package guide, and package
-  record. No command surface and no `@opencode-ai/sdk` wiring in this
+  record. No command surface and no `@opencode/client` wiring in this
   iteration; that lands in a later, separately planned step.
 - The PoC is throwaway and never published: `private` `true` in the manifest
   and `published` `false` in the package record.

@@ -32,16 +32,16 @@
 
 ## Summary
 
-Research, investigate, and document the opencode client transport before any command code is planned. The installed server (v2.2.5), the published SDK (`1.19.6`), and the docs do not agree: verified list/create/get/delete work over `/api` with basic auth, but prompt delivery returns 404 and the SDK spawn helper times out. This plan finds one stable, verified combination, designs the client wrapper interface around it, and records the decisions in knowledge. Switching the opencode server version is in scope.
+Research, investigate, and document the opencode client transport before any command code is planned: how to attach to a running opencode service, identify its sessions, and deliver messages they process. This plan verifies the documented client against the installed server, designs the client wrapper interface around it, and records the decisions in knowledge.
 
 ## Context
 
 ### Upstream Work
 
-| Kind      | Path                                                                       | Role                                                   |
-| --------- | -------------------------------------------------------------------------- | ------------------------------------------------------ |
-| Milestone | `$ART_ROOMS_PLANNING/_roadmap/3-now/milestone-rooms-poc/milestone.md`      | Parent milestone.                                      |
-| Spike     | `$ART_ROOMS_POC/knowledge/design/opencode.md` (Spike Findings, 2026-12-30) | Starting evidence; superseded by this plan's research. |
+| Kind      | Path                                                                     | Role                                      |
+| --------- | ------------------------------------------------------------------------ | ----------------------------------------- |
+| Milestone | `$ART_ROOMS_PLANNING/_roadmap/3-now/milestone-rooms-poc/milestone.md`    | Parent milestone.                         |
+| Spike     | `$ART_ROOMS_POC/knowledge/design/opencode.md` (Verification, 2026-12-30) | Verified attach/identify/deliver surface. |
 
 ### Required Skills
 
@@ -77,16 +77,15 @@ Research and design only. No command implementation, no dependencies added to th
 
 **Changes:**
 
-- Inventory the moving parts: installed `opencode` binary versions available (local install, release channels), `@opencode-ai/sdk` dist-tags/builds, and the matching published docs. Record the version matrix considered.
-- Evaluate candidate combinations, in this order of preference:
-  1. A stable published pair: a server version and SDK build whose types/docs describe the same API (switching the server version to achieve this is explicitly allowed).
-  2. Direct HTTP against the already-verified `/api` surface, if a working prompt route can be identified on the installed server (inspect the server's own route/OpenAPI surface).
-  3. Snapshot/dev SDK builds matching the installed server, only if neither stable option verifies.
-- For each candidate, run the same verification protocol against an isolated server instance (scratch data directory; never mutate the user's live session store): health, session list, create (title/metadata/agent/model), prompt delivery observed end-to-end, get/delete cleanup, and error shapes for unknown session and invalid model.
-- Assess server-version switching risks (session store compatibility, config/auth differences) and record the mitigation (isolated data dir for spikes; what switching would mean for a developer machine).
-- Decide and document in `knowledge/design/opencode.md`: chosen server version, SDK pin (or direct-HTTP decision), base path and auth, spawn-vs-external lifecycle (including password capture if spawning), and the resolved prompt transport. Replace the spike-findings section with the verified surface.
-- Record the transport decision as a new decision in `knowledge/adr/opencode.md` (status, context, decision, consequences), superseding or qualifying the earlier SDK-adoption decision as needed.
-- Specify the client wrapper interface in `knowledge/design/opencode.md`: operations (connect/spawn, health, list, create, get, delete, deliver), parameters including model/variant/agent mapping, result and error mapping onto the `design/errors.md` taxonomy, and config inputs. This specification is the contract the command-surface plan implements against; no wrapper code is written in this plan.
+- Inventory the moving parts: the installed `opencode` service (version, registration), the documented client packages and their matching server generations, and the published docs. Record the version matrix considered.
+- Evaluate candidate client surfaces, in this order of preference:
+  1. The documented network client against the already-running service (discovery/registration attach).
+  2. Direct HTTP against the service, if a documented client cannot verify prompt processing.
+  3. Embedded hosting or snapshot/dev builds, only if neither network option verifies.
+- For each candidate, run the same verification protocol with disposable probe sessions (recognisable titles, deleted afterwards; never mutate the user's live sessions): attach, version check, session list, create (title/metadata/agent/model), prompt delivery observed end-to-end (processing, not just acknowledgement), get/delete cleanup, and error shapes for unknown session and invalid model.
+- Decide and document in `knowledge/design/opencode.md`: chosen client pin, attach mechanism and auth, server version expectation, and the resolved prompt transport with its acknowledgement-vs-processing semantics.
+- Record the transport decision as a new decision in `knowledge/adr/opencode.md` (status, context, decision, consequences).
+- Specify the client wrapper interface in `knowledge/design/opencode.md`: operations (attach, version check, list, create, get, delete, deliver, confirm), parameters including model/variant/agent mapping, result and error mapping onto the `design/errors.md` taxonomy, and config inputs. This specification is the contract the command-surface plan implements against; no wrapper code is written in this plan.
 
 **Dependencies:**
 
@@ -96,8 +95,8 @@ Research and design only. No command implementation, no dependencies added to th
 
 | ID                            | Repository / Checkout / Branch        | Policy   | Hash      | Status      |
 | ----------------------------- | ------------------------------------- | -------- | --------- | ----------- |
-| `document-transport-research` | Art Rooms / `$ART_ROOMS_POC` / `main` | `NOPUSH` | `956d3bf` | `COMMITTED` |
-| `document-wrapper-design`     | Art Rooms / `$ART_ROOMS_POC` / `main` | `NOPUSH` | `4bfd7ac` | `COMMITTED` |
+| `document-transport-research` | Art Rooms / `$ART_ROOMS_POC` / `main` | `NOPUSH` | `428d133` | `COMMITTED` |
+| `document-wrapper-design`     | Art Rooms / `$ART_ROOMS_POC` / `main` | `NOPUSH` | `faca336` | `COMMITTED` |
 
 ##### Commit: `document-transport-research`
 
@@ -168,21 +167,20 @@ All steps MUST pass.
 
 ### Evidence
 
-- Version matrix and end-to-end verification recorded in `$ART_ROOMS_POC/knowledge/design/opencode.md` (Research Findings): the matched `opencode-ai@1.19.6` server + `@opencode-ai/sdk@1.19.6` pair verifies list/create/get/delete/prompt (explicit model, variant, agent, `noReply`) and `config.providers()` validation; opencode v2.2.5 prompt routes 404 against SDK 1.19.6.
-- Transport decision recorded in `$ART_ROOMS_POC/knowledge/adr/opencode.md` (Pin The Matched 1.19.6 Server And SDK Pair); wrapper interface specified in `design/opencode.md` (Client Wrapper Specification).
-- Commits `956d3bf`, `4bfd7ac` in `$ART_ROOMS` (local, policy `NOPUSH`).
-- Follow-up evaluation same day: `@opencode/sdk@2.7.0` embedded and `@opencode/client@2.7.0` network candidates recorded in `design/opencode.md` (V2 Evaluation); neither verified for PoC CLI semantics — commits `328c56a`, `f10e479`.
+- End-to-end verification recorded in `$ART_ROOMS_POC/knowledge/design/opencode.md` (Verification): `Service.discover()` attaches to the running 2.2.5 service; list/create/get/prompt verified including idempotent re-send, busy-session steer/queue semantics, and confirmed processing (ack ≠ delivery).
+- Transport decision recorded in `$ART_ROOMS_POC/knowledge/adr/opencode.md` (Adopt `@opencode/client` With Service Discovery); wrapper interface specified in `design/opencode.md` (Client Wrapper Specification).
+- Commits `428d133`, `faca336` in `$ART_ROOMS` (local, policy `NOPUSH`).
 
 ### Findings
 
-- SDK `1.19.6` (latest) does not describe the v2.2.5 server API; the server auto-generates a password printed at startup and binds a random port.
-- On v1, model/agent/variant are per-prompt parameters (create accepts only `title`/`parentID`); prompting without an explicit model failed in the spike environment.
-- Prompting with an unknown model surfaces server-side as `ProviderModelNotFoundError` but reaches the SDK as a generic `UnknownError` with a ref.
+- The v2 API is experimental — exact client pinning plus a startup version check contain the risk.
+- Events are live-only with no replay; a long-running CLI resyncs via inbox/message/active polls after reconnects.
+- Sessions in `--standalone`/`--server` processes are invisible to service discovery; titles are mutable, non-unique and wildcard-prone as search terms.
 
 ### Decisions
 
 - **Research before planning** — the command surface is split into its own later plan, fully planned only from this plan's verified knowledge.
-- **Version switching is allowed** — prefer a stable server/API/SDK combination over heroic workarounds on a mismatched pair.
+- **Attach, don't spawn** — the CLI discovers and attaches to the running background service, verifies its version, and never stops it; no server lifecycle management in the PoC.
 
 ### Knowledge to Update
 

@@ -39,11 +39,11 @@ Add the two entry points to `@art-rooms/poc`, mirroring `$ART_WORKSPACE_CLI` clo
 
 ### Upstream Work
 
-| Kind      | Path                                                                       | Role                                                       |
-| --------- | -------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| Milestone | `$ART_ROOMS_PLANNING/_roadmap/3-now/milestone-rooms-poc/milestone.md`      | Parent milestone; source of the plan outline.              |
-| Plan      | `$ART_ROOMS_PLANNING/_backlog/4-next/plan-client-wrapper-research/plan.md` | Blocking predecessor: verified transport + wrapper design. |
-| Spike     | `$ART_ROOMS_POC/knowledge/design/opencode.md` (Spike Findings, 2026-12-30) | Verified API surface and prompt-transport gap.             |
+| Kind      | Path                                                                       | Role                                                                |
+| --------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Milestone | `$ART_ROOMS_PLANNING/_roadmap/3-now/milestone-rooms-poc/milestone.md`      | Parent milestone; source of the plan outline.                       |
+| Plan      | `$ART_ROOMS_PLANNING/_backlog/4-next/plan-client-wrapper-research/plan.md` | Blocking predecessor: verified transport + wrapper design.          |
+| Spike     | `$ART_ROOMS_POC/knowledge/design/opencode.md` (Verification, 2026-12-30)   | Verified attach/identify/deliver surface and wrapper specification. |
 
 ### Required Skills
 
@@ -63,7 +63,7 @@ Add the two entry points to `@art-rooms/poc`, mirroring `$ART_WORKSPACE_CLI` clo
 
 ## Scope
 
-The two commands over one opencode server (spawned or external), room-scoped addressing with implicit rooms. No room management (`list rooms`, create/delete), no cross-room sends, no multi-manager adapters, no publish.
+The two commands against the running opencode service (discovered locally, or explicit remote URL), room-scoped addressing with implicit rooms. No room management (`list rooms`, create/delete), no cross-room sends, no multi-manager adapters, no publish.
 
 ## Iterations
 
@@ -90,13 +90,13 @@ Iteration detail below is provisional. This plan is fully planned only after Pla
 
 **Changes:**
 
-- Add to `package.json` dependencies (mirroring `$ART_WORKSPACE_CLI/package.json`): `commander` `12.0.0`, `@art-lib/config` `0.0.2`, `@art-lib/logger` `0.0.5`, `@art-lib/operations` `0.0.4`, and `@opencode-ai/sdk` pinned to `1.19.6` (the verified matched pair with the `opencode-ai@1.19.6` server — see `$ART_ROOMS_POC/knowledge/design/opencode.md`).
+- Add to `package.json` dependencies (mirroring `$ART_WORKSPACE_CLI/package.json`): `commander` `12.0.0`, `@art-lib/config` `0.0.2`, `@art-lib/logger` `0.0.5`, `@art-lib/operations` `0.0.4`, and `@opencode/client` pinned exactly to `2.2.5` (matching the installed server generation — see `$ART_ROOMS_POC/knowledge/design/opencode.md`).
 - Create `src/index.ts` as a commander program mirroring the workspace CLI: program name/version (build version), global `--output` option, nested `send envelope` and `list identities` commands delegating to run functions with a per-command context.
 - Create `src/options/` with `parseOutputModeOption.ts` (mirrored) plus `parseServerOption.ts` and `parseRoomOption.ts`.
-- Create `src/config/` (`defineConfig`, types, loader): server URL resolution (`--server` > `OPENCODE_SERVER_URL` > spawned server), credentials (`OPENCODE_SERVER_PASSWORD` or captured spawn password), default room `main`.
+- Create `src/config/` (`defineConfig`, types, loader): attach configuration — service registration file path override, remote `--server` URL plus credentials from environment, expected version defaulting to the client pin, default room `main`.
 - Create `src/private/context/createCommandContext.ts` mirroring the workspace CLI: logger (`@art-lib/logger`), operations log (`@art-lib/operations`), config, and the opencode client.
-- Create `src/private/opencode/` implementing the Client Wrapper Specification in `$ART_ROOMS_POC/knowledge/design/opencode.md`: external connection with basic auth, or spawn `opencode-ai@1.19.6` (binary from `OPENCODE_BIN`/`PATH`) capturing the listening line and generated password; `probe()` via `session.list({limit: 1})`; list/create/get/delete; `config.providers()` model validation; `deliver` via sync `session.prompt` with explicit `model`/`agent`/`variant` (v1 parameters are per-prompt; create accepts only `title`).
-- Verify delivery end-to-end with a probe prompt against a spawned 1.19.6 server (create probe session, deliver with explicit model, observe recorded messages, delete); the expected surface is documented in `$ART_ROOMS_POC/knowledge/design/opencode.md`.
+- Create `src/private/opencode/` implementing the Client Wrapper Specification in `$ART_ROOMS_POC/knowledge/design/opencode.md`: `Service.discover()` attach with `server.info()` version verification (never spawn/stop the shared service); paginated `session.list` with `session.get` verification; `session.create` with agent/model/metadata/location; `session.prompt` delivery with caller idempotency id, correlation metadata, and steer/`--queue` delivery; processing confirmation via inbox/message/event signals; structured error mapping.
+- Verify delivery end-to-end against the discovered running service with a probe session in a scratch directory (create with agent/model/metadata, deliver, confirm execution, remove, verify gone); the expected surface is documented in `$ART_ROOMS_POC/knowledge/design/opencode.md`.
 - Scaffold `src/commands/send-envelope/runSendEnvelope.ts` and `src/commands/list-identities/runListIdentities.ts` stubs wired through the context.
 - Mirror the workspace build surface: `src/globals.d.ts` declaring `__BUILD_VERSION__`; `build.config.mjs` with entry points `src/index.ts` and `src/config/index.ts`, the version define, and the types post-build step; `tsconfig.types.json`; and the `./config` subpath export in `package.json` (`types` + `import` to `dist/config/`). Organise helpers under `src/private/` (`context/`, `opencode/`, `present/`).
 - Resolve the esbuild question while wiring the build: the workspace CLI carries a direct `esbuild` dependency; add `esbuild` to devDependencies only if the multi-entry/types build requires it locally, otherwise rely on the root `@noodlestan/esbuild` tooling — record the outcome in the iteration report.
@@ -217,7 +217,7 @@ build(rooms-poc): Implement `send envelope` with resolve-or-create delivery.
 **Changes:**
 
 - Implement the result contract in both commands: `--json` prints exactly one `{ok, identity}` or `{ok, error: {code, message}}` object; map failures to `UNKNOWN_IDENTITY`, `INVALID_MODEL`, `INVALID_PARAMS`, `SESSION_START_FAILED`, `DELIVERY_FAILED`, `SERVER_ERROR`; non-zero exit on error.
-- Add `test/` integration: spawn a local server, `send envelope` to a new identity, `list identities` shows it in the room (not in another room), delete the probe session.
+- Add `test/` integration: attach to the running service, `send envelope` to a new identity in a scratch directory, confirm the message is processed, `list identities` shows it in the room (not in another room), delete the probe session.
 - Update `knowledge/design/opencode.md` with the resolved transport; run package `npm run ci`, root lint, and `commons-peer-cli check` on `$ART_ROOMS`.
 
 **Dependencies:**
@@ -311,17 +311,16 @@ All steps MUST pass.
 
 ### Evidence
 
-- Research (2026-12-30) in Plan: Client Wrapper Research: matched `opencode-ai@1.19.6` + `@opencode-ai/sdk@1.19.6` verified end-to-end; opencode v2.2.5 prompt routes 404 against SDK 1.19.6 — see `$ART_ROOMS_POC/knowledge/design/opencode.md`.
-- V2 follow-up evaluation (2026-12-30): `@opencode/sdk@2.7.0` embedded store is per-host ephemeral and bare hosts load no agents; `@opencode/client@2.7.0` vs 2.2.5 enqueues prompts without observed execution. The 1.19.6 pin stands for the PoC (ADR: V2 Embedded SDK Deferred To The Product Service).
+- Research (2026-12-30) in Plan: Client Wrapper Research: `Service.discover()` attach to the running 2.2.5 service verified end-to-end with `@opencode/client@2.2.5` (list/create/prompt, idempotent re-send, confirmed processing) — see `$ART_ROOMS_POC/knowledge/design/opencode.md`.
 
 ### Findings
 
-- The installed server (v2.2.5) prints `server listening` (SDK spawn parser expects `opencode server listening`) and auto-generates a password printed at startup; there is no fixed default port.
+- The v2 API is experimental — exact pinning plus a startup version check contain the risk; events are live-only (resync by polling), and standalone sessions are invisible to discovery.
 
 ### Decisions
 
 - **Mirror the workspace CLI closely** — commander index/layout, command context, and the pinned Art Lib dependencies listed in iteration 1; deviations need a recorded reason.
-- **Transport decided by research** — the wrapper implements the verified 1.19.6 specification; no transport discovery remains in this plan.
+- **Attach via discovery** — the wrapper implements the verified `@opencode/client` specification against the running service; it never spawns, replaces, or stops the shared service.
 
 ### Knowledge to Update
 

@@ -14,7 +14,7 @@ WIP tracker, structured like the session parking lot: **ACTIONABLE** (in progres
 
 ### PENDING
 
-- **Command surface** — Plan: Client Wrapper Research closed out (matched 1.19.6 pair verified); fully plan and implement `plan-command-surface` next.
+- **Command surface** — Plan: Client Wrapper Research closed out (`@opencode/client` discover-attach verified); fully plan and implement `plan-command-surface` next.
 
 ### BLOCKERS
 

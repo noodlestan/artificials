@@ -1,0 +1,15 @@
+{
+  "name": "art-md",
+  "description": "Planning artefacts for the Art MD project.",
+  "private": true,
+  "artDependencies": [
+    {
+      "type": "implementation",
+      "repository": "noodlestan/art-md",
+      "url": "https://github.com/noodlestan/art-md.git",
+      "roles": [
+        "primary"
+      ]
+    }
+  ]
+}

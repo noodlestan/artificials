@@ -29,6 +29,7 @@
 | `$ARTIFICIALS_WEB`          | `$WORKSPACE/checkouts/artificials-web` | Artificials Web implementation repository               |
 | `$ART_MD_WEB`               | `$ARTIFICIALS_WEB/apps/art-md-web`     | Art MD Website application                              |
 | `$ART_MD`                   | `$WORKSPACE/checkouts/art-md`          | Art MD project checkout — observe progress              |
+| `$ART_MD_PLANNING`          | `$ARTIFICIALS/plan/md`                 | Art MD planning package (in `$ARTIFICIALS`)             |
 | `$ART_JS`                   | `$WORKSPACE/checkouts/art-js`          | Art JS project checkout — observe progress              |
 | `$PURRTRAIT`                | `$WORKSPACE/checkouts/purrtrait`       | Purrtrait project checkout — rendering packages         |
 | `$NOODLESTAN_WEB`           | `$WORKSPACE/checkouts/noodlestan-web`  | Noodlestan Web project checkout — shared Astro packages |
@@ -98,7 +99,7 @@ This milestone coordinates the Art MD Website build across three resources: the 
 
 ### (Scope) Project: Art MD
 
-**Record:** `$ART_MD/_records/project.art`
+**Record:** `$ART_MD_PLANNING/_records/project.art`
 
 **Role:** — Observe progress, consume libraries in demos.
 

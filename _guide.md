@@ -19,6 +19,7 @@ _guide.md           — this file
 _records/           — project, repository, license, dependencies, scaffolders, and scripts records
 plan/rooms/             — Art Rooms planning package (roadmap, backlog)
 plan/artificials-web/   — Artificials Web planning package (roadmap, backlog)
+plan/md/                — Art MD planning package (roadmap, backlog)
 ```
 
 ## Projects
@@ -27,6 +28,7 @@ plan/artificials-web/   — Artificials Web planning package (roadmap, backlog)
 | --------------- | -------------------------------- |
 | Art Rooms       | `plan/rooms/_guide.md`           |
 | Artificials Web | `plan/artificials-web/_guide.md` |
+| Art MD          | `plan/md/_guide.md`              |
 
 ## Records Management
 

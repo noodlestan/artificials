@@ -1,0 +1,44 @@
+# Module
+
+## Project: Art MD
+
+**Purpose:** Plan and coordinate the Art MD project.
+
+**Description:** Planning artefacts for the Art MD implementation repository — the language specification and JavaScript libraries for extracting structured data into a MDAST derived AST, with an open construct registry.
+
+**Owner:** Project: Artificials
+
+**Author:** Noodlestan Collective
+
+**Repository:** Repository: Artificials
+
+**Code:** https://github.com/noodlestan/art-md
+
+**Website:** https://art-md.noodlestan.org
+
+**Docs:** https://art-md.noodlestan.org/docs
+
+**Resources:**
+
+- Package: Parser
+- Package: Serializer
+- Package: Constructs
+- Package: Primitives
+- Package: Codec
+- Package: Spec
+- Package: Codec Tests
+- Package: Bin
+
+**Keywords:**
+
+- art
+- markdown
+- ast
+- structured-data
+- agent-instructions
+
+**Private:** `false`
+
+**Management:** Planning is maintained in this package at plan/md/, using Workflow: Planning Work with one backlog per package, coordinating with Workflow: Roadmapping from one project-wide roadmap at `_roadmap/`.
+
+**License:** License: Noodlestan 2026 MIT

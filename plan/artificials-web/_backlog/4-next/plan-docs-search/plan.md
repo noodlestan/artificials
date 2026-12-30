@@ -29,6 +29,7 @@
 | `$ART_MD_WEB`               | `$ARTIFICIALS_WEB/apps/art-md-web`     | The website that gains search.               |
 | `$PURRFILES`                | `$WORKSPACE/checkouts/purrfiles`       | Entity model and query service search reads. |
 | `$NO_COMPLY`                | `$WORKSPACE/checkouts/no-comply`       | Reference search interaction (ApiIndexPage). |
+| `$ART_MD_PLANNING`          | `$ARTIFICIALS/plan/md`                 | Art MD planning package.                     |
 
 ## Summary
 
@@ -74,6 +75,7 @@ Website work happens in `$ARTIFICIALS_WEB`. Search is client-side over the data 
 
 - Plan: Integrate Purrtrait and Shiki — `DONE`; the meta model, resolver, and rendering stack this search reads are in place.
 - Plan: Componentize Docs — coordinate so the search UI lands on the same side of the extraction (moved with the docs sections, or added to the shared package).
+- Plan: Non-Module Entities — `DRAFT`, rescoped to constructs extraction modelling; its docs IA is pending Plan: Constructs Co-Location in `$ART_MD_PLANNING`. Search follows once entity ids and kinds are stable; whether constructs are searchable is decided with that IA.
 
 ## Execution Context
 
@@ -85,7 +87,7 @@ Executed from `$WORKSPACE/`. Website work happens in `$ARTIFICIALS_WEB` on branc
 
 ### Next
 
-Draft only — no iterations, instructions, or commit blueprints yet. Next: contextualise and draft the iterations with `write-plan`, then delegate.
+Draft only — no iterations, instructions, or commit blueprints yet. Next: contextualise and draft the iterations with `write-plan`, then delegate — sequenced after the rescoped extraction modelling stabilises entity ids and kinds.
 
 ## Coordination
 

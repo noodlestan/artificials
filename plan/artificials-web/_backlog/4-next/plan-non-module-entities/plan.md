@@ -8,9 +8,9 @@
 
 **Skill:** `write-plan`
 
-**Purpose:** Document `components` and `props` entities alongside `module` entities.
+**Purpose:** Model constructs as extractable entities, documented consistently alongside modules.
 
-**Description:** Only `module` entities exist today: `ENTITY_TYPES = ['module']` in `@noodlestan/purrfiles-entities`, one extractor (`createModuleEntityExtractor`) in `@noodlestan/purrfiles-extract`, and routes in the Art MD Website that render modules with their functions and types. This plan extends the entity model and the extraction to `components` and `props`, re-runs extraction so the meta carries them, and gives the website routes and sections that render them at the reference granularity. Both packages are published, so the model change ships as released versions the website pins exact. It must also key entity ids and routes by package+type+name: the five-package merge added by Plan: Author Art MD Docs dedupes first-match on bare names and renders only 16 of 33 constructs modules (recorded in that plan's Feedback) — the collision is an id-scheme defect, not a data gap.
+**Description:** Rescoped 2026-12-30. This plan no longer pursues the `components`/`props` kinds named in earlier drafts — that vocabulary was placeholder text written without the constructs challenge in view. The actual gap: only `module` entities exist today (`ENTITY_TYPES = ['module']` in `@noodlestan/purrfiles-entities`, one extractor `createModuleEntityExtractor` in `@noodlestan/purrfiles-extract`, website routes rendering modules with their functions and types). Constructs — each with its optional parts (factory, parser, serializer) — are not modelled as extractable entities at all, so they cannot be documented consistently with modules. This plan adds the constructs entity kind to the model and extraction, re-runs extraction so the meta carries them, and renders them in the website. The constructs docs information architecture is deliberately left open here: it is defined only after Plan: Constructs Co-Location (`$ART_MD_PLANNING`, tracked by `milestone-art-constructs`) lands, and the extractor design is committed only against that IA. The tooling must also be an installable, assemblable extraction pipeline, so packages publishing constructs later can run their own extraction and documentation websites. This plan keeps ownership of the bare-name collision fix: entity ids and routes are keyed by package+type+name, because the five-package merge dedupes first-match on bare names and renders only 16 of 33 `constructs` modules (recorded in Plan: Author Art MD Docs) — the collision is an id-scheme defect, not a data gap, and is not gated on the refactor.
 
 ## Mandatory Reading
 
@@ -25,6 +25,7 @@
 | `$WORKSPACE`                | Current working directory              | Workspace root directory.                       |
 | `$ARTIFICIALS`              | `$WORKSPACE/checkouts/artificials`     | Artificials planning repository.                |
 | `$ARTIFICIALS_WEB_PLANNING` | `$ARTIFICIALS/plan/artificials-web`    | This plan's backlog and the milestone.          |
+| `$ART_MD_PLANNING`          | `$ARTIFICIALS/plan/md`                 | Art MD planning package (roadmap and backlogs). |
 | `$ARTIFICIALS_WEB`          | `$WORKSPACE/checkouts/artificials-web` | Artificials Web implementation repository.      |
 | `$ART_MD_WEB`               | `$ARTIFICIALS_WEB/apps/art-md-web`     | The website that renders the new entity kinds.  |
 | `$PURRFILES`                | `$WORKSPACE/checkouts/purrfiles`       | Entity model and extraction packages.           |
@@ -35,20 +36,22 @@
 
 ## Summary
 
-Add `components` and `props` entity kinds to the purrfiles model and extractors, publish both packages, regenerate the meta, and render the new kinds in the Art MD Website with their own routes and sections.
+Add a `constructs` entity kind (with its parts) to the purrfiles model and extractors as a composable pipeline, fix keyed entity ids, publish both packages, regenerate the meta, and render constructs in the Art MD Website — with the docs IA defined after the co-location refactor, before the extractor design is committed.
 
 ## Attachments
 
-- `./non-module-entities__audit-art-md-docs.md` (Audit) — Audit: Art MD Docs.
+- `./non-module-entities__audit-art-md-docs.md` (Audit) — Audit: Art MD Docs (evidence for the bare-name collision).
 
 ## Context
 
 ### Upstream Work
 
-| Kind      | Path                                                                                   | Role                                                                                                |
-| --------- | -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| Milestone | `$ARTIFICIALS_WEB_PLANNING/_roadmap/3-now/milestone-art-md-hello-word/milestone.md`    | Phase 4 (Docs) coordinates this plan.                                                               |
-| Plan      | `$ARTIFICIALS_WEB_PLANNING/_backlog/1-done/plan-integrate-purrtrait-and-shiki/plan.md` | Delivered the rendering stack; recorded `components` and `props` as deliberately out of scope (v1). |
+| Kind      | Path                                                                                   | Role                                                                                           |
+| --------- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Milestone | `$ARTIFICIALS_WEB_PLANNING/_roadmap/3-now/milestone-art-md-hello-word/milestone.md`    | Phase 4 (Docs) coordinates this plan.                                                          |
+| Milestone | `$ART_MD_PLANNING/_roadmap/6-plan/milestone-art-constructs/milestone.md`               | Owns the constructs package; the co-location refactor tracked there gates this plan's IA.      |
+| Plan      | `$ART_MD_PLANNING/_backlog/4-next/plan-constructs-co-location/plan.md`                 | Highest-priority gating refactor: one directory per construct before IA/extractor design.      |
+| Plan      | `$ARTIFICIALS_WEB_PLANNING/_backlog/1-done/plan-integrate-purrtrait-and-shiki/plan.md` | Delivered the rendering stack; recorded non-module entities as deliberately out of scope (v1). |
 
 ### Knowledge
 
@@ -57,11 +60,12 @@ Add `components` and `props` entity kinds to the purrfiles model and extractors,
 ::READ `$ENTITIES/src/constants.ts` (Source) — `ENTITY_TYPES = ['module']`, the gate to widen.
 ::READ `$EXTRACT/src/entities/Module/createModuleEntityExtractor.ts` (Source) — The extractor pattern the new kinds copy.
 ::READ `$ART_MD/libs/parser/scripts/extract.ts` (Source) — Where the extractors are composed into `meta.json`.
+::READ `$ART_MD_PLANNING/_backlog/4-next/plan-constructs-co-location/plan.md` (Plan) — The gating refactor and its inventory outcome.
 ::READ `$NO_COMPLY/apps/standard-ui-demo/src/app/screens/ApiScreen/pages/ApiEntityPage/ApiEntityPage.tsx` (Reference) — The per-entity-kind granularity being matched.
 
 ## Scope
 
-The model and extractors change in `$PURRFILES`, extraction re-runs in `$ART_MD`, and the website renders the result.
+The model and extractors change in `$PURRFILES`, extraction re-runs in `$ART_MD`, and the website renders the result. The construct kind's shape (construct vs parts granularity, routing hierarchy) is an IA decision taken after the co-location refactor lands; nothing in this plan pre-empts it.
 
 ### (Scope) Package: Purrfiles Entities
 
@@ -71,26 +75,31 @@ The model and extractors change in `$PURRFILES`, extraction re-runs in `$ART_MD`
 
 **Changes:**
 
-- Widen `ENTITY_TYPES` and the entity model with `components` and `props` kinds, keeping `module` behaviour unchanged.
-- Extend the meta service queries and `{@link …}` expression resolution so the new kinds address and resolve.
+- Widen `ENTITY_TYPES` and the entity model with a `constructs` kind (parts granularity per the pending IA), keeping `module` behaviour unchanged.
+- Key entity ids and routes by package+type+name, fixing the bare-name collision (16 of 33 `constructs` modules rendered today).
+- Extend the meta service queries and `{@link …}` expression resolution so the new kind addresses and resolves.
 
 **Dependencies:**
 
 - Plan: Integrate Purrtrait and Shiki — `DONE`; the consumer this model feeds is in place.
+- Plan: Constructs Co-Location — the IA it enables gates the construct kind's final shape (the keyed-id fix is not gated).
 
 ### (Scope) Package: Purrfiles Extract
 
 **Record:** `$EXTRACT/_records/package.art`
 
-**Role:** Extracts the new entity kinds from TypeScript source.
+**Role:** Extracts the new entity kinds from TypeScript source, as an installable pipeline.
 
 **Changes:**
 
-- Add extractors for `components` and `props` following `createModuleEntityExtractor`, composed alongside it.
+- Add construct extractors following `createModuleEntityExtractor`, composed alongside it.
+- Shape the composition as an installable/assemblable pipeline — extractor factories plus a per-package composition point — so a package publishing constructs later can run extraction for its own documentation website without editing `art-md`-specific scripts.
+- Vendor the test fixture so a purrfiles-only clone passes `createModuleEntityExtractor.test.ts` (currently reaches `$ART_MD/libs/parser/src`).
 
 **Dependencies:**
 
 - The `Package: Purrfiles Entities` change above (the model it emits).
+- The constructs IA (after Plan: Constructs Co-Location) before the extractor design is committed.
 
 ### (Scope) Application: Art MD Website
 
@@ -100,7 +109,7 @@ The model and extractors change in `$PURRFILES`, extraction re-runs in `$ART_MD`
 
 **Changes:**
 
-- Add routes and docs sections for `components` and `props` entities using the existing `CodeBlock.astro` / `JsDocBlock.astro` path.
+- Add routes and docs sections for `constructs` entities using the existing `CodeBlock.astro` / `JsDocBlock.astro` path, per the IA defined after the refactor.
 - Pin the new purrfiles releases exact and re-run extraction.
 
 **Dependencies:**
@@ -113,61 +122,21 @@ Executed from `$WORKSPACE/`. Model and extractor work happens in `$PURRFILES` on
 
 ---
 
-## Items:
-
-| Iteration / Instructions          | Status  |
-| --------------------------------- | ------- |
-| Iteration: Correct Docs In Place  | `DRAFT` |
-| Iteration: Correct Docs Purrfiles | `DRAFT` |
-
-### Iteration: Correct Docs In Place
-
-**Id:** `correct-docs-in-place`
-
-**Status:** `DRAFT`
-
-**Purpose:** Fix what CAN be fixed in the current repositories (art-md / the website) without touching the purrfiles packages.
-
-**Changes:**
-
-- Fix what CAN be fixed in the current repositories (art-md / the website) without touching the purrfiles packages.
-
-#### Commits:
-
-| ID                      | Repository / Checkout / Branch | Policy   | Hash  | Status     |
-| ----------------------- | ------------------------------ | -------- | ----- | ---------- |
-| `correct-docs-in-place` | (TBD)                          | `NOPUSH` | (TBD) | `AUTHORED` |
-
-### Iteration: Correct Docs Purrfiles
-
-**Id:** `correct-docs-purrfiles`
-
-**Status:** `DRAFT`
-
-**Purpose:** Fix what can ONLY be fixed by making changes in the purrfiles packages (`checkouts/purrfiles`: purrfiles-entities, purrfiles-extract).
-
-**Changes:**
-
-- Fix what can ONLY be fixed by making changes in the purrfiles packages (`checkouts/purrfiles`: purrfiles-entities, purrfiles-extract).
-
-#### Commits:
-
-| ID                       | Repository / Checkout / Branch    | Policy   | Hash  | Status     |
-| ------------------------ | --------------------------------- | -------- | ----- | ---------- |
-| `correct-docs-purrfiles` | Purrfiles / `$PURRFILES` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
-
 ## Work
 
 ### Next
 
-Draft only — no iterations, instructions, or commit blueprints yet. Next: contextualise and draft the iterations with `write-plan` (model first, extractors second, meta re-run third, rendering last), then delegate.
+Draft only — no iterations, instructions, or commit blueprints yet; the earlier placeholder iterations were dropped in this rescope. Next: land Plan: Constructs Co-Location, define the constructs docs IA against the co-located layout, then contextualise and draft the iterations with `write-plan` (model first — keyed ids included — extractors and pipeline second, meta re-run third, rendering last), then delegate.
 
 ## Coordination
 
 ### Not In Scope
 
-- **Entity kinds beyond `components` and `props`** — the reference renders more kinds; only these two are in scope here.
+- **`components`/`props` kinds** — superseded placeholder vocabulary; the kind modelled here is `constructs` (with parts).
+- **The docs IA itself** — construct/part granularity and the routing hierarchy (package → construct → part → symbol) are decided after the co-location refactor, before extractor design.
+- **Entity kinds beyond `constructs`** — the reference renders more kinds; only constructs are in scope here.
 - **In-code links** — token links inside rendered code are Plan: In-Code Symbol Links.
+- **Layouts of other packages** — future construct packages consume the pipeline; migrating them is their own work.
 
 ### Follow Ups
 

@@ -29,6 +29,7 @@
 | `$ART_MD_WEB`               | `$ARTIFICIALS_WEB/apps/art-md-web`     | The docs consumer that wires the links.            |
 | `$PURRTRAIT`                | `$WORKSPACE/checkouts/purrtrait`       | `@purrtrait/astro-components` and `code-renderer`. |
 | `$PURRFILES`                | `$WORKSPACE/checkouts/purrfiles`       | Entity model the symbol targets resolve against.   |
+| `$ART_MD_PLANNING`          | `$ARTIFICIALS/plan/md`                 | Art MD planning package.                           |
 
 ## Summary
 
@@ -96,13 +97,13 @@ Executed from `$WORKSPACE/`. Renderer work happens in `$PURRTRAIT` on branch `ma
 
 ### Next
 
-Draft only — no iterations, instructions, or commit blueprints yet. Next: contextualise and draft the iterations with `write-plan` (renderer capability first, consumer wiring second), then delegate.
+Draft only — no iterations, instructions, or commit blueprints yet. Next: contextualise and draft the iterations with `write-plan` (renderer capability first, consumer wiring second), then delegate — sequenced after the rescoped extraction modelling stabilises entity ids and anchors.
 
 ## Coordination
 
 ### Not In Scope
 
-- **Symbol-level extraction upstream** — targets still resolve as entities today; `{@link …}` expression work stays with the purrfiles extraction model (see Plan: Non-Module Entities).
+- **Symbol-level extraction upstream** — targets still resolve as entities today; `{@link …}` expression work stays with the purrfiles extraction model (see Plan: Non-Module Entities, rescoped to constructs extraction modelling; its IA is pending Plan: Constructs Co-Location in `$ART_MD_PLANNING`).
 - **Links outside rendered code** — descriptions already resolve through `JsDocBlock.astro`.
 
 ### Follow Ups

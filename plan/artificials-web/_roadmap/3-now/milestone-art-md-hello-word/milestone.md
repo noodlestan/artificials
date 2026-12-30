@@ -101,7 +101,7 @@ This milestone coordinates the Art MD Website build across three resources: the 
 
 **Record:** `$ART_MD_PLANNING/_records/project.art`
 
-**Role:** — Observe progress, consume libraries in demos.
+**Role:** — Observe progress, consume libraries in demos; implementation target for the constructs co-location refactor, tracked in `$ART_MD_PLANNING` under `milestone-art-constructs`.
 
 **Partial:**
 
@@ -194,7 +194,7 @@ Execution is coordinated from `$WORKSPACE`. The implementation target is `$ARTIF
 
 **Description:** Integrate records into the demo.
 
-**Status:** `PLANNING`
+**Status:** `DRAFT`
 
 **Dependencies:**
 
@@ -216,30 +216,30 @@ Execution is coordinated from `$WORKSPACE`. The implementation target is `$ARTIF
 
 ## Items:
 
-| Phase | Resource / Record                                                                                                          | Status  |
-| ----- | -------------------------------------------------------------------------------------------------------------------------- | ------- |
-| 1     | Plan: Scaffold Art MD Website `$ARTIFICIALS_WEB_PLANNING/_backlog/1-done/plan-scaffold-art-md-website/plan.md`             | `DONE`  |
-| 1     | Plan: Home content and about page `$ARTIFICIALS_WEB_PLANNING/_backlog/1-done/plan-home-content-and-about-page/plan.md`     | `DONE`  |
-| -     |                                                                                                                            |         |
-| 2     | Plan: Code Demo POC SolidJS `$ARTIFICIALS_WEB_PLANNING/_backlog/1-done/plan-code-demo-poc-solidjs/plan.md`                 | `DONE`  |
-| 2     | Plan: Decompose Codec Demo `$ARTIFICIALS_WEB_PLANNING/_backlog/1-done/plan-decompose-codec-demo/plan.md`                   | `DONE`  |
-| 2     | Plan: Design POC `$ARTIFICIALS_WEB_PLANNING/_backlog/1-done/plan-design-poc/plan.md`                                       | `DONE`  |
-| 2     | Plan: Decompose Style Elements                                                                                             | -       |
-| 2     | Plan: Demo Interactions POC                                                                                                | -       |
-| -     |                                                                                                                            |         |
-| 3     | Plan: Integrate Records in Demo                                                                                            | -       |
-| -     |                                                                                                                            |         |
-| 4     | Plan: Art MD Docs `$ARTIFICIALS_WEB_PLANNING/_backlog/1-done/plan-art-md-docs/plan.md`                                     | `DONE`  |
-| 4     | Plan: Add JSDoc Renderer Package `$PURRTRAIT/_backlog/1-done/plan-add-jsdoc-renderer-package/plan.md`                      | `DONE`  |
-| 4     | Plan: Astro Components `$PURRTRAIT/_backlog/1-done/plan-astro-components/plan.md`                                          | `DONE`  |
-| 4     | Plan: Integrate Purrtrait and Shiki `$ARTIFICIALS_WEB_PLANNING/_backlog/1-done/plan-integrate-purrtrait-and-shiki/plan.md` | `DONE`  |
-| 4     | Plan: Componentize Docs `$ARTIFICIALS_WEB_PLANNING/_backlog/1-done/plan-componentize-docs/plan.md`                         | `DONE`  |
-| 4     | Plan: Docs Search `$ARTIFICIALS_WEB_PLANNING/_backlog/4-next/plan-docs-search/plan.md`                                     | `DRAFT` |
-| 4     | Plan: Docs Sidebar `$ARTIFICIALS_WEB_PLANNING/_backlog/4-next/plan-docs-sidebar/plan.md`                                   | `DRAFT` |
-| 4     | Plan: In-Code Symbol Links `$ARTIFICIALS_WEB_PLANNING/_backlog/4-next/plan-in-code-symbol-links/plan.md`                   | `DRAFT` |
-| 4     | Plan: Non-Module Entities `$ARTIFICIALS_WEB_PLANNING/_backlog/4-next/plan-non-module-entities/plan.md`                     | `DRAFT` |
-| 4     | Plan: Distribute Meta JSON `$ARTIFICIALS_WEB_PLANNING/_backlog/1-done/plan-distribute-meta-json/plan.md`                   | `DONE`  |
-| 4     | Plan: Author Art MD Docs `$ARTIFICIALS_WEB_PLANNING/_backlog/1-done/plan-author-art-md-docs/plan.md`                       | `DONE`  |
+| Phase | Resource / Record                                                                                                                                  | Status  |
+| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| 1     | Plan: Scaffold Art MD Website `$ARTIFICIALS_WEB_PLANNING/_backlog/1-done/plan-scaffold-art-md-website/plan.md`                                     | `DONE`  |
+| 1     | Plan: Home content and about page `$ARTIFICIALS_WEB_PLANNING/_backlog/1-done/plan-home-content-and-about-page/plan.md`                             | `DONE`  |
+| -     |                                                                                                                                                    |         |
+| 2     | Plan: Code Demo POC SolidJS `$ARTIFICIALS_WEB_PLANNING/_backlog/1-done/plan-code-demo-poc-solidjs/plan.md`                                         | `DONE`  |
+| 2     | Plan: Decompose Codec Demo `$ARTIFICIALS_WEB_PLANNING/_backlog/1-done/plan-decompose-codec-demo/plan.md`                                           | `DONE`  |
+| 2     | Plan: Design POC `$ARTIFICIALS_WEB_PLANNING/_backlog/1-done/plan-design-poc/plan.md`                                                               | `DONE`  |
+| 2     | Plan: Decompose Style Elements                                                                                                                     | -       |
+| 2     | Plan: Demo Interactions POC                                                                                                                        | -       |
+| -     |                                                                                                                                                    |         |
+| 3     | Plan: Integrate Records in Demo                                                                                                                    | `DRAFT` |
+| -     |                                                                                                                                                    |         |
+| 4     | Plan: Art MD Docs `$ARTIFICIALS_WEB_PLANNING/_backlog/1-done/plan-art-md-docs/plan.md`                                                             | `DONE`  |
+| 4     | Plan: Add JSDoc Renderer Package `$PURRTRAIT/_backlog/1-done/plan-add-jsdoc-renderer-package/plan.md`                                              | `DONE`  |
+| 4     | Plan: Astro Components `$PURRTRAIT/_backlog/1-done/plan-astro-components/plan.md`                                                                  | `DONE`  |
+| 4     | Plan: Integrate Purrtrait and Shiki `$ARTIFICIALS_WEB_PLANNING/_backlog/1-done/plan-integrate-purrtrait-and-shiki/plan.md`                         | `DONE`  |
+| 4     | Plan: Componentize Docs `$ARTIFICIALS_WEB_PLANNING/_backlog/1-done/plan-componentize-docs/plan.md`                                                 | `DONE`  |
+| 4     | Plan: Docs Search `$ARTIFICIALS_WEB_PLANNING/_backlog/4-next/plan-docs-search/plan.md`                                                             | `DRAFT` |
+| 4     | Plan: Docs Sidebar `$ARTIFICIALS_WEB_PLANNING/_backlog/4-next/plan-docs-sidebar/plan.md`                                                           | `DRAFT` |
+| 4     | Plan: In-Code Symbol Links `$ARTIFICIALS_WEB_PLANNING/_backlog/4-next/plan-in-code-symbol-links/plan.md`                                           | `DRAFT` |
+| 4     | Plan: Non-Module Entities (rescoped: constructs extraction modelling) `$ARTIFICIALS_WEB_PLANNING/_backlog/4-next/plan-non-module-entities/plan.md` | `DRAFT` |
+| 4     | Plan: Distribute Meta JSON `$ARTIFICIALS_WEB_PLANNING/_backlog/1-done/plan-distribute-meta-json/plan.md`                                           | `DONE`  |
+| 4     | Plan: Author Art MD Docs `$ARTIFICIALS_WEB_PLANNING/_backlog/1-done/plan-author-art-md-docs/plan.md`                                               | `DONE`  |
 
 The following items are not yet captured in a work item document.
 
@@ -297,7 +297,7 @@ The following items are not yet captured in a work item document.
 
 ### Next
 
-All Phase 2 plans DONE. Plan: Art MD Docs DONE (integrated as `00c5b97` in `$ARTIFICIALS`, not pushed). Plan: Add JSDoc Renderer Package DONE (integrated as `097ea8b` in `$PURRTRAIT`, not pushed; `@purrtrait/jsdoc-renderer@0.0.2` and `@purrtrait/solid-code@0.0.13` published; no-comply migrated as `878cd46`, not pushed). Plan: Astro Components DONE (integrated as `8d4a6bc` in `$PURRTRAIT`, not pushed; `@purrtrait/astro-components` 0.0.1 published with `CodeBlock.astro` and `JsDocBlock.astro`). Plan: Integrate Purrtrait and Shiki DONE — the renderers and the purrfiles packages are published and pinned exact in `apps/art-md-web/package.json` (zero `file:` links workspace-wide), `apps/art-md-web/src/lib/signature.ts` is deleted, and the docs render highlighted declarations plus JSDoc descriptions and tags at module, function, and type granularity. Phase 4 core delivery COMPLETE: Plan: Componentize Docs, Plan: Distribute Meta JSON, and Plan: Author Art MD Docs are all DONE (five packages published and documented — primitives 0.0.8, constructs 0.0.8, parser 0.0.8, serializer 0.0.7, codec 0.0.6 — five API routes plus three root docs pages, 78 pages total). Phase 4 remains WORKING only on the four follow-ons: Plan: Docs Search, Plan: Docs Sidebar, Plan: In-Code Symbol Links, and Plan: Non-Module Entities (which now also owns the bare-name collision / keyed-ids fix). Phase 3 (Records Demo) is still untouched.
+All Phase 2 plans DONE. Plan: Art MD Docs DONE (integrated as `00c5b97` in `$ARTIFICIALS`, not pushed). Plan: Add JSDoc Renderer Package DONE (integrated as `097ea8b` in `$PURRTRAIT`, not pushed; `@purrtrait/jsdoc-renderer@0.0.2` and `@purrtrait/solid-code@0.0.13` published; no-comply migrated as `878cd46`, not pushed). Plan: Astro Components DONE (integrated as `8d4a6bc` in `$PURRTRAIT`, not pushed; `@purrtrait/astro-components` 0.0.1 published with `CodeBlock.astro` and `JsDocBlock.astro`). Plan: Integrate Purrtrait and Shiki DONE — the renderers and the purrfiles packages are published and pinned exact in `apps/art-md-web/package.json` (zero `file:` links workspace-wide), `apps/art-md-web/src/lib/signature.ts` is deleted, and the docs render highlighted declarations plus JSDoc descriptions and tags at module, function, and type granularity. Phase 4 core delivery COMPLETE: Plan: Componentize Docs, Plan: Distribute Meta JSON, and Plan: Author Art MD Docs are all DONE (five packages published and documented — primitives 0.0.8, constructs 0.0.8, parser 0.0.8, serializer 0.0.7, codec 0.0.6 — five API routes plus three root docs pages, 78 pages total). Phase 4 remains WORKING only on the four follow-ons: Plan: Docs Search, Plan: Docs Sidebar, Plan: In-Code Symbol Links, and Plan: Non-Module Entities (rescoped: constructs extraction modelling) (which now also owns the bare-name collision / keyed-ids fix). Phase 3 (Records Demo) is still untouched (status reconciled to `DRAFT` on 2026-12-30). Sequencing per the 2026-12-30 replan: the constructs co-location refactor comes first (Plan: Constructs Co-Location in `$ART_MD_PLANNING`, tracked by `milestone-art-constructs`), then the rescoped constructs extraction modelling with the docs IA defined only after the refactor lands; Docs Sidebar, Docs Search, and In-Code Symbol Links follow once entity ids and kinds are stable.
 
 ### Blockers
 

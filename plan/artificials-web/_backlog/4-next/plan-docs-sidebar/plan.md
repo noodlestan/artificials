@@ -28,6 +28,7 @@
 | `$ARTIFICIALS_WEB`          | `$WORKSPACE/checkouts/artificials-web` | Artificials Web implementation repository. |
 | `$ART_MD_WEB`               | `$ARTIFICIALS_WEB/apps/art-md-web`     | The website that gains the sidebar.        |
 | `$NO_COMPLY`                | `$WORKSPACE/checkouts/no-comply`       | Reference API navigation granularity.      |
+| `$ART_MD_PLANNING`          | `$ARTIFICIALS/plan/md`                 | Art MD planning package.                   |
 
 ## Summary
 
@@ -73,6 +74,7 @@ Website work happens in `$ARTIFICIALS_WEB`.
 
 - Plan: Integrate Purrtrait and Shiki — `DONE`; the routes, collection consumers, and rendering stack the sidebar navigates are in place.
 - Plan: Componentize Docs — coordinate so the sidebar lands on the same side of the extraction (moved with the docs sections, or added to the shared package).
+- Plan: Non-Module Entities — `DRAFT`, rescoped to constructs extraction modelling; its docs IA is pending Plan: Constructs Co-Location in `$ART_MD_PLANNING`. The sidebar follows once entity ids and kinds are stable.
 
 ## Execution Context
 
@@ -84,7 +86,7 @@ Executed from `$WORKSPACE/`. Website work happens in `$ARTIFICIALS_WEB` on branc
 
 ### Next
 
-Draft only — no iterations, instructions, or commit blueprints yet. Next: contextualise and draft the iterations with `write-plan`, then delegate.
+Draft only — no iterations, instructions, or commit blueprints yet. Next: contextualise and draft the iterations with `write-plan`, then delegate — sequenced after the rescoped extraction modelling stabilises entity ids and kinds.
 
 ## Coordination
 

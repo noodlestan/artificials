@@ -2,7 +2,7 @@
 
 **ID:** `constructs-co-location`
 
-**Status:** `PLANNING`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -146,18 +146,18 @@ npm run ci # lint, test and build
 
 ## Items:
 
-| Iteration / Instructions                                                     | Status  |
-| ---------------------------------------------------------------------------- | ------- |
-| Iteration: Move Construct Parts `./instructions/move-construct-parts.md`     | `READY` |
-| Iteration: Hoist Shared Utilities `./instructions/hoist-shared-utilities.md` | `READY` |
-| Iteration: Mirror Test Helpers `./instructions/mirror-test-helpers.md`       | `READY` |
-| Iteration: Update Knowledge `./instructions/update-knowledge.md`             | `READY` |
+| Iteration / Instructions                                                     | Status |
+| ---------------------------------------------------------------------------- | ------ |
+| Iteration: Move Construct Parts `./instructions/move-construct-parts.md`     | `DONE` |
+| Iteration: Hoist Shared Utilities `./instructions/hoist-shared-utilities.md` | `DONE` |
+| Iteration: Mirror Test Helpers `./instructions/mirror-test-helpers.md`       | `DONE` |
+| Iteration: Update Knowledge `./instructions/update-knowledge.md`             | `DONE` |
 
 ### Iteration: Move Construct Parts
 
 **Id:** `move-construct-parts`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Each construct's parts live together under `src/constructs/{constructName}/`.
 
@@ -183,15 +183,15 @@ npm run ci # lint, test and build
 
 #### Commits:
 
-| ID                     | Repository / Checkout / Branch | Policy   | Hash  | Status     |
-| ---------------------- | ------------------------------ | -------- | ----- | ---------- |
-| `move-construct-parts` | Art MD / `$ART_MD` / `main`    | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                     | Repository / Checkout / Branch | Policy   | Hash      | Status      |
+| ---------------------- | ------------------------------ | -------- | --------- | ----------- |
+| `move-construct-parts` | Art MD / `$ART_MD` / `main`    | `NOPUSH` | `83380f8` | `COMMITTED` |
 
 ### Iteration: Hoist Shared Utilities
 
 **Id:** `hoist-shared-utilities`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Shared utilities live in `src/private/{topic}/`, public helpers in `src/helpers/`, and `src/index.ts` is the sole barrel.
 
@@ -214,15 +214,15 @@ npm run ci # lint, test and build
 
 #### Commits:
 
-| ID                       | Repository / Checkout / Branch | Policy   | Hash  | Status     |
-| ------------------------ | ------------------------------ | -------- | ----- | ---------- |
-| `hoist-shared-utilities` | Art MD / `$ART_MD` / `main`    | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                       | Repository / Checkout / Branch | Policy   | Hash      | Status      |
+| ------------------------ | ------------------------------ | -------- | --------- | ----------- |
+| `hoist-shared-utilities` | Art MD / `$ART_MD` / `main`    | `NOPUSH` | `440743f` | `COMMITTED` |
 
 ### Iteration: Mirror Test Helpers
 
 **Id:** `mirror-test-helpers`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** `src/test/helpers/` mirrors the new `src/` layout.
 
@@ -244,15 +244,15 @@ npm run ci # lint, test and build
 
 #### Commits:
 
-| ID                    | Repository / Checkout / Branch | Policy   | Hash  | Status     |
-| --------------------- | ------------------------------ | -------- | ----- | ---------- |
-| `mirror-test-helpers` | Art MD / `$ART_MD` / `main`    | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                    | Repository / Checkout / Branch | Policy   | Hash      | Status      |
+| --------------------- | ------------------------------ | -------- | --------- | ----------- |
+| `mirror-test-helpers` | Art MD / `$ART_MD` / `main`    | `NOPUSH` | `1d76e75` | `COMMITTED` |
 
 ### Iteration: Update Knowledge
 
 **Id:** `update-knowledge`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Package knowledge describes the co-located layout and documents the exported constants.
 
@@ -275,15 +275,15 @@ npm run ci # lint, test and build
 
 #### Commits:
 
-| ID                 | Repository / Checkout / Branch | Policy   | Hash  | Status     |
-| ------------------ | ------------------------------ | -------- | ----- | ---------- |
-| `update-knowledge` | Art MD / `$ART_MD` / `main`    | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                 | Repository / Checkout / Branch | Policy   | Hash      | Status      |
+| ------------------ | ------------------------------ | -------- | --------- | ----------- |
+| `update-knowledge` | Art MD / `$ART_MD` / `main`    | `NOPUSH` | `73a6384` | `COMMITTED` |
 
 ## Work
 
 ### Next
 
-Delegate iteration `move-construct-parts`, then the remaining iterations in order.
+Plan complete. Co-location refactor landed in four commits; the constructs docs IA and extraction modelling follow in the rescoped Plan: Non-Module Entities.
 
 ## Coordination
 

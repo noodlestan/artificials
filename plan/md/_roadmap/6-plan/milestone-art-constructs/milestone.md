@@ -95,7 +95,7 @@ The constructs package currently ships `Document`, `FieldBlock`, `FieldInline`, 
 
 ## Items
 
-- `$ART_MD_PLANNING/_backlog/4-next/plan-constructs-co-location/plan.md` (Plan: Constructs Co-Location, `DRAFT`) — highest priority, gating: inventory each construct's parts across the split layout and regroup them into one directory per construct, behaviour and exports unchanged. The docs IA and extraction modelling for constructs are defined only after this lands.
+- `$ART_MD_PLANNING/_backlog/1-done/plan-constructs-co-location/plan.md` (Plan: Constructs Co-Location, `DONE`) — highest priority, gating: inventory each construct's parts across the split layout and regroup them into one directory per construct, behaviour and exports unchanged. The docs IA and extraction modelling for constructs are defined only after this lands.
 - `$ART_MD_PLANNING/_backlog/1-done/plan-expose-construct-creation-in-codec/plan.md` (Plan: Expose Construct Creation in Codec, `DONE`) — give `ArtCodec` `getConstructFactory`, `create`, and `toText` over the construct factory list the instance is configured with, then republish `@art-md/primitives` and `@art-md/codec`.
 - `$ART_MD_PLANNING/_backlog/6-plan/plan-ergonomic-factories-api/plan.md` (Plan: Ergonomic Factories API, `PLANNING`) — fix inline-value serialization (list + entity defects) and export the named construct factories for the records layer. Driven by `$ART_WORKS`'s clone-command use case, whose five requirements are folded in as the acceptance case.
 
@@ -109,7 +109,7 @@ Changes will typically involved:
 
 ### Next
 
-Co-locate each construct's parts first (Plan: Constructs Co-Location, `DRAFT`, highest priority); confirm the construct scope against the language spec, then plan the implementation phases against the co-located layout.
+Construct parts are co-located (Plan: Constructs Co-Location, `DONE`); confirm the construct scope against the language spec, then plan the implementation phases against the co-located layout.
 
 ### Blockers
 

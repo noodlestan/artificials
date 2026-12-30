@@ -171,6 +171,7 @@ All steps MUST pass.
 - Version matrix and end-to-end verification recorded in `$ART_ROOMS_POC/knowledge/design/opencode.md` (Research Findings): the matched `opencode-ai@1.19.6` server + `@opencode-ai/sdk@1.19.6` pair verifies list/create/get/delete/prompt (explicit model, variant, agent, `noReply`) and `config.providers()` validation; opencode v2.2.5 prompt routes 404 against SDK 1.19.6.
 - Transport decision recorded in `$ART_ROOMS_POC/knowledge/adr/opencode.md` (Pin The Matched 1.19.6 Server And SDK Pair); wrapper interface specified in `design/opencode.md` (Client Wrapper Specification).
 - Commits `956d3bf`, `4bfd7ac` in `$ART_ROOMS` (local, policy `NOPUSH`).
+- Follow-up evaluation same day: `@opencode/sdk@2.7.0` embedded and `@opencode/client@2.7.0` network candidates recorded in `design/opencode.md` (V2 Evaluation); neither verified for PoC CLI semantics — commits `328c56a`, `f10e479`.
 
 ### Findings
 

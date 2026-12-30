@@ -312,6 +312,7 @@ All steps MUST pass.
 ### Evidence
 
 - Research (2026-12-30) in Plan: Client Wrapper Research: matched `opencode-ai@1.19.6` + `@opencode-ai/sdk@1.19.6` verified end-to-end; opencode v2.2.5 prompt routes 404 against SDK 1.19.6 — see `$ART_ROOMS_POC/knowledge/design/opencode.md`.
+- V2 follow-up evaluation (2026-12-30): `@opencode/sdk@2.7.0` embedded store is per-host ephemeral and bare hosts load no agents; `@opencode/client@2.7.0` vs 2.2.5 enqueues prompts without observed execution. The 1.19.6 pin stands for the PoC (ADR: V2 Embedded SDK Deferred To The Product Service).
 
 ### Findings
 

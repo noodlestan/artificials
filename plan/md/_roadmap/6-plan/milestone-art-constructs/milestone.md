@@ -27,7 +27,7 @@ The constructs package currently ships `Document`, `FieldBlock`, `FieldInline`, 
 
 | Index | Name                            | Status  |
 | ----- | ------------------------------- | ------- |
-| #1    | API Ergonomics                  | `DRAFT` |
+| #1    | API Ergonomics                  | `DONE`  |
 | #2    | Refine Grammar                  | `DRAFT` |
 | #3    | Implement block constructs      | `DRAFT` |
 | #4    | Implement inline constructs     | `DRAFT` |
@@ -39,7 +39,7 @@ The constructs package currently ships `Document`, `FieldBlock`, `FieldInline`, 
 
 **Description:** Expose `getConstructFactory`, `create`, and `toText` on `ArtCodec` over the construct factory list the instance is configured with, keeping documents outside the creatable set, and republish `@art-md/primitives` and `@art-md/codec`.
 
-**Status:** `DRAFT`
+**Status:** `DONE`
 
 **Dependencies:**
 
@@ -96,7 +96,7 @@ The constructs package currently ships `Document`, `FieldBlock`, `FieldInline`, 
 ## Items
 
 - `$ART_MD_PLANNING/_backlog/4-next/plan-constructs-co-location/plan.md` (Plan: Constructs Co-Location, `DRAFT`) — highest priority, gating: inventory each construct's parts across the split layout and regroup them into one directory per construct, behaviour and exports unchanged. The docs IA and extraction modelling for constructs are defined only after this lands.
-- `$ART_MD_PLANNING/_backlog/3-now/plan-expose-construct-creation-in-codec/plan.md` (Plan: Expose Construct Creation in Codec, `PLANNING`) — give `ArtCodec` `getConstructFactory`, `create`, and `toText` over the construct factory list the instance is configured with, then republish `@art-md/primitives` and `@art-md/codec`.
+- `$ART_MD_PLANNING/_backlog/1-done/plan-expose-construct-creation-in-codec/plan.md` (Plan: Expose Construct Creation in Codec, `DONE`) — give `ArtCodec` `getConstructFactory`, `create`, and `toText` over the construct factory list the instance is configured with, then republish `@art-md/primitives` and `@art-md/codec`.
 - `$ART_MD_PLANNING/_backlog/6-plan/plan-ergonomic-factories-api/plan.md` (Plan: Ergonomic Factories API, `PLANNING`) — fix inline-value serialization (list + entity defects) and export the named construct factories for the records layer. Driven by `$ART_WORKS`'s clone-command use case, whose five requirements are folded in as the acceptance case.
 
 Changes will typically involved:

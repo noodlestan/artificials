@@ -2,7 +2,7 @@
 
 **ID:** `register-art-rooms-in-ecosystem`
 
-**Status:** `PLANNING`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -54,28 +54,28 @@ Ecosystem record registration and repository visibility. No package or feature c
 
 ## Iterations
 
-| Index | Name                      | Status  |
-| ----- | ------------------------- | ------- |
-| 1     | register-umbrella-records | `DRAFT` |
-| 2     | make-repo-public          | `DRAFT` |
+| Index | Name                      | Status |
+| ----- | ------------------------- | ------ |
+| 1     | register-umbrella-records | `DONE` |
+| 2     | make-repo-public          | `DONE` |
 
 ### Iteration: 1 — register-umbrella-records
 
 **Purpose:** The Art Rooms project and repository are registered under their umbrella owner and verified in the workspace records.
 
-**Status:** `DRAFT`
+**Status:** `DONE`
 
 ### Iteration: 2 — make-repo-public
 
 **Purpose:** The GitHub repository is public and every record's remote and consumer references resolve to it.
 
-**Status:** `DRAFT`
+**Status:** `DONE`
 
 ## Work
 
 ### Next
 
-- Refine the iterations, then write implementation instructions.
+- Both iterations are DONE; reflect the outcomes upstream into Milestone: Rooms PoC.
 
 ### Blockers
 
@@ -87,11 +87,17 @@ Ecosystem record registration and repository visibility. No package or feature c
 
 ### Not In Scope
 
-- **Package publishing** — belongs to Plan: Publish Whiteboard CLI.
+- **Package publishing** — `@art-rooms/poc` is private and throwaway; never published.
+
+### Evidence
+
+- Workspace registration committed (`8a6dbd6` in the workspace records repository); checkout and repository records resolve for `art-rooms` and `artificials-web`.
+- Records resolve across the owner chain: planning side (`plan/rooms/_records/project.art`, `namespace.art`), implementation side (`art-rooms/_records/repository.art`).
+- Repository is public at `git@github.com:noodlestan/art-rooms.git` and accepts pushes (proven Dec 29–30).
 
 ### Decisions
 
-- None yet.
+- **Project record on the planning side** — `Project: Art Rooms` lives in `plan/rooms/_records/project.art`; the implementation repo keeps repository and license records only.
 
 ### Feedback
 

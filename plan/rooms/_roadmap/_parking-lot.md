@@ -14,7 +14,7 @@ WIP tracker, structured like the session parking lot: **ACTIONABLE** (in progres
 
 ### PENDING
 
-- None.
+- **Command surface plan (held)** — `send envelope` / `list identities` over `@opencode-ai/sdk` for `@art-rooms/poc`; plan carefully before drafting. Inputs: `cli/rooms-poc/knowledge/design/{cli,opencode,errors}.md`.
 
 ### BLOCKERS
 

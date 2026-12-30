@@ -2,7 +2,7 @@
 
 **ID:** `scaffold-rooms-poc`
 
-**Status:** `DRAFT`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -22,18 +22,18 @@
 
 ## Path Variables
 
-| Variable              | Resolved Path                      | Purpose                             |
-| --------------------- | ---------------------------------- | ----------------------------------- |
-| `$WORKSPACE`          | Current working directory          | Workspace root directory            |
-| `$ARTIFICIALS`        | `$WORKSPACE/checkouts/artificials` | Planning repository                 |
-| `$ART_ROOMS_PLANNING` | `$ARTIFICIALS/plan/rooms`          | The Art Rooms planning package      |
-| `$ART_ROOMS`          | `$WORKSPACE/checkouts/art-rooms`   | Art Rooms implementation repository |
-| `$ART_ROOMS_POC`      | `$ART_ROOMS/cli/rooms-poc`         | The Envelopes Tool package          |
-| `$ART_RELAYBOARD`     | `$ART_ROOMS/cli/relayboard`        | Scaffold clone source               |
+| Variable              | Resolved Path                                    | Purpose                             |
+| --------------------- | ------------------------------------------------ | ----------------------------------- |
+| `$WORKSPACE`          | Current working directory                        | Workspace root directory            |
+| `$ARTIFICIALS`        | `$WORKSPACE/checkouts/artificials`               | Planning repository                 |
+| `$ART_ROOMS_PLANNING` | `$ARTIFICIALS/plan/rooms`                        | The Art Rooms planning package      |
+| `$ART_ROOMS`          | `$WORKSPACE/checkouts/art-rooms`                 | Art Rooms implementation repository |
+| `$ART_ROOMS_POC`      | `$ART_ROOMS/cli/rooms-poc`                       | Art Rooms PoC package (throwaway)   |
+| `$ART_RELAYBOARD`     | `$WORKSPACE/checkouts/art-boards/cli/relayboard` | Scaffold clone source               |
 
 ## Summary
 
-Scaffold `@art-rooms/envelopes-cli` at `cli/rooms-poc` as a clone of `cli/relayboard`: manifest, build/test/lint foundation, source and test skeleton, release files, and the package record. No command surface and no opencode client wiring yet.
+Scaffold `@art-rooms/poc` at `cli/rooms-poc` as a clone of `cli/relayboard`: manifest, build/test/lint foundation, source and test skeleton, release files, and the package record. No command surface and no opencode client wiring yet.
 
 ## Context
 
@@ -68,7 +68,7 @@ Package skeleton only — manifest, build/test/lint configuration, source and te
 
 **Id:** `scaffold-package`
 
-**Status:** `DRAFT`
+**Status:** `DONE`
 
 **Purpose:** The package installs, builds, tests, and lints locally through the repository workspace tooling on the `@noodlestan/*` toolchain.
 
@@ -76,15 +76,17 @@ Package skeleton only — manifest, build/test/lint configuration, source and te
 
 **Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
 
+**Instructions:** `./instructions/scaffold-package.md`
+
 **Changes:**
 
-- Create `package.json` with the package identity `@art-rooms/envelopes-cli`, bin `art-rooms-cli`, and scripts wired to the repository workspace tooling.
+- Create `package.json` with the package identity `@art-rooms/poc`, bin `art-rooms-poc`, and scripts wired to the repository workspace tooling.
 - Copy and adapt from `$ART_RELAYBOARD`: `tsconfig.json`, `tsconfig.build.json`, `build.config.mjs`, `vitest.config.ts`, `.eslintignore`, `.prettierignore`, `.npmignore`, and `.vscode`.
 - Scaffold `src/` and `test/` with placeholder modules; strip relayboard-specific modules and dependencies (no SolidJS web application, no relayboard record logic, no WebSocket transport).
 - Add runtime dependencies when the command surface lands in the next plan; this iteration keeps the skeleton dependency-free beyond the shared toolchain.
 - Add the package release files: `README.md`, `LICENSE-MIT`, `CHANGELOG.md`.
 - Add `_guide.md` for the package, adapted from `$ART_RELAYBOARD/_guide.md`.
-- Create `_records/package.art` declaring Package: Envelopes CLI with `canonicalName` `@art-rooms/envelopes-cli`, `path` `cli/rooms-poc`, and bin `art-rooms-cli`; keep `published` `false`.
+- Create `_records/package.art` declaring Package: Art Rooms PoC with `canonicalName` `@art-rooms/poc`, `path` `cli/rooms-poc`, and bin `art-rooms-poc`; keep `published` `false`.
 - Verify `npm run lint`, `npm run build`, and `npm run test:unit` pass from `$ART_ROOMS_POC`.
 
 **Dependencies:**
@@ -93,12 +95,12 @@ Package skeleton only — manifest, build/test/lint configuration, source and te
 
 #### Commits:
 
-| ID                              | Repository / Checkout / Branch        | Policy   | Hash  | Status        |
-| ------------------------------- | ------------------------------------- | -------- | ----- | ------------- |
-| `scaffold-package-foundation`   | Art Rooms / `$ART_ROOMS_POC` / `main` | `NOPUSH` | (TBD) | `PLACEHOLDER` |
-| `scaffold-source-test-skeleton` | Art Rooms / `$ART_ROOMS_POC` / `main` | `NOPUSH` | (TBD) | `PLACEHOLDER` |
-| `add-package-release-files`     | Art Rooms / `$ART_ROOMS_POC` / `main` | `NOPUSH` | (TBD) | `PLACEHOLDER` |
-| `record-envelopes-package`      | Art Rooms / `$ART_ROOMS_POC` / `main` | `NOPUSH` | (TBD) | `PLACEHOLDER` |
+| ID                              | Repository / Checkout / Branch        | Policy   | Hash      | Status      |
+| ------------------------------- | ------------------------------------- | -------- | --------- | ----------- |
+| `scaffold-package-foundation`   | Art Rooms / `$ART_ROOMS_POC` / `main` | `NOPUSH` | `65401f6` | `COMMITTED` |
+| `scaffold-source-test-skeleton` | Art Rooms / `$ART_ROOMS_POC` / `main` | `NOPUSH` | `22a7ba6` | `COMMITTED` |
+| `add-package-release-files`     | Art Rooms / `$ART_ROOMS_POC` / `main` | `NOPUSH` | `3851444` | `COMMITTED` |
+| `record-rooms-poc-package`      | Art Rooms / `$ART_ROOMS_POC` / `main` | `NOPUSH` | `0509d05` | `COMMITTED` |
 
 ##### Commit: `scaffold-package-foundation`
 
@@ -106,7 +108,7 @@ Package skeleton only — manifest, build/test/lint configuration, source and te
 
 **Message:**
 
-scaffold(envelopes-cli): Add the package manifest and build, test, and lint configuration.
+scaffold(rooms-poc): Add the package manifest and build, test, and lint configuration.
 
 ##### Commit: `scaffold-source-test-skeleton`
 
@@ -114,7 +116,7 @@ scaffold(envelopes-cli): Add the package manifest and build, test, and lint conf
 
 **Message:**
 
-scaffold(envelopes-cli): Scaffold the source and test directories with placeholders.
+scaffold(rooms-poc): Scaffold the source and test directories with placeholders.
 
 ##### Commit: `add-package-release-files`
 
@@ -122,21 +124,21 @@ scaffold(envelopes-cli): Scaffold the source and test directories with placehold
 
 **Message:**
 
-scaffold(envelopes-cli): Add the package README and license files.
+scaffold(rooms-poc): Add the package README and license files.
 
-##### Commit: `record-envelopes-package`
+##### Commit: `record-rooms-poc-package`
 
 **Repository:** Art Rooms
 
 **Message:**
 
-records(envelopes-cli): Record the Envelopes CLI package and its bin.
+records(rooms-poc): Record the Art Rooms PoC package and its bin.
 
 ## Work
 
 ### Next
 
-- Plan the iteration: refine the changes and commit blueprints, then write the implementation instructions.
+- Iteration `scaffold-package` is DONE; reflect the outcome upstream into the milestone, then plan the command surface carefully (held).
 
 ### Blockers
 

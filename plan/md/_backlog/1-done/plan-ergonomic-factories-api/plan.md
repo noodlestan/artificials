@@ -2,7 +2,7 @@
 
 **ID:** `ergonomic-factories-api`
 
-**Status:** `PLANNING`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -130,17 +130,17 @@ npm run ci # lint, test and build
 
 ## Items:
 
-| Iteration / Instructions                                                                     | Status  |
-| -------------------------------------------------------------------------------------------- | ------- |
-| Iteration: Fix Inline Value Serialization `./instructions/fix-inline-value-serialization.md` | `READY` |
-| Iteration: Export Named Factories `./instructions/export-named-factories.md`                 | `READY` |
-| Iteration: Add Records Round-Trip Test `./instructions/add-records-round-trip-test.md`       | `READY` |
+| Iteration / Instructions                                                                     | Status |
+| -------------------------------------------------------------------------------------------- | ------ |
+| Iteration: Fix Inline Value Serialization `./instructions/fix-inline-value-serialization.md` | `DONE` |
+| Iteration: Export Named Factories `./instructions/export-named-factories.md`                 | `DONE` |
+| Iteration: Add Records Round-Trip Test `./instructions/add-records-round-trip-test.md`       | `DONE` |
 
 ### Iteration: Fix Inline Value Serialization
 
 **Id:** `fix-inline-value-serialization`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Field values that are not plain text serialize correctly.
 
@@ -161,15 +161,15 @@ npm run ci # lint, test and build
 
 #### Commits:
 
-| ID                               | Repository / Checkout / Branch | Policy   | Hash  | Status     |
-| -------------------------------- | ------------------------------ | -------- | ----- | ---------- |
-| `fix-inline-value-serialization` | Art MD / `$ART_MD` / `main`    | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                               | Repository / Checkout / Branch | Policy   | Hash      | Status      |
+| -------------------------------- | ------------------------------ | -------- | --------- | ----------- |
+| `fix-inline-value-serialization` | Art MD / `$ART_MD` / `main`    | `NOPUSH` | `6dabf43` | `COMMITTED` |
 
 ### Iteration: Export Named Factories
 
 **Id:** `export-named-factories`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** The records layer can import the factories by name.
 
@@ -190,15 +190,15 @@ npm run ci # lint, test and build
 
 #### Commits:
 
-| ID                       | Repository / Checkout / Branch | Policy   | Hash  | Status     |
-| ------------------------ | ------------------------------ | -------- | ----- | ---------- |
-| `export-named-factories` | Art MD / `$ART_MD` / `main`    | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                       | Repository / Checkout / Branch | Policy   | Hash      | Status      |
+| ------------------------ | ------------------------------ | -------- | --------- | ----------- |
+| `export-named-factories` | Art MD / `$ART_MD` / `main`    | `NOPUSH` | `3e86d85` | `COMMITTED` |
 
 ### Iteration: Add Records Round-Trip Test
 
 **Id:** `add-records-round-trip-test`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Prove the real consumer shape works end-to-end.
 
@@ -219,15 +219,15 @@ npm run ci # lint, test and build
 
 #### Commits:
 
-| ID                            | Repository / Checkout / Branch | Policy   | Hash  | Status     |
-| ----------------------------- | ------------------------------ | -------- | ----- | ---------- |
-| `add-records-round-trip-test` | Art MD / `$ART_MD` / `main`    | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                            | Repository / Checkout / Branch | Policy   | Hash      | Status      |
+| ----------------------------- | ------------------------------ | -------- | --------- | ----------- |
+| `add-records-round-trip-test` | Art MD / `$ART_MD` / `main`    | `NOPUSH` | `43afe17` | `COMMITTED` |
 
 ## Work
 
 ### Next
 
-Delegate iteration `fix-inline-value-serialization`, then the remaining iterations in order.
+Plan complete. Serializer fix, named exports, and round-trip acceptance test landed in three commits; release as `@art-md/constructs@0.0.10` is the next step.
 
 ## Coordination
 

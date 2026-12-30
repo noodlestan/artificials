@@ -88,16 +88,18 @@ PoC only: the tool's command surface against one opencode server, with identitie
 
 ## Items:
 
-| Phase | Resource / Record                                                                                                       | Status |
-| ----- | ----------------------------------------------------------------------------------------------------------------------- | ------ |
-| 1     | Plan: Register Art Rooms In Ecosystem `$ART_ROOMS_PLANNING/_backlog/3-now/plan-register-art-rooms-in-ecosystem/plan.md` | `DONE` |
-| 1     | Plan: Scaffold Rooms PoC `$ART_ROOMS_PLANNING/_backlog/4-next/plan-scaffold-rooms-poc/plan.md`                          | `DONE` |
+| Phase | Resource / Record                                                                                                       | Status  |
+| ----- | ----------------------------------------------------------------------------------------------------------------------- | ------- |
+| 1     | Plan: Register Art Rooms In Ecosystem `$ART_ROOMS_PLANNING/_backlog/3-now/plan-register-art-rooms-in-ecosystem/plan.md` | `DONE`  |
+| 1     | Plan: Scaffold Rooms PoC `$ART_ROOMS_PLANNING/_backlog/4-next/plan-scaffold-rooms-poc/plan.md`                          | `DONE`  |
+| 1     | Plan: Client Wrapper Research `$ART_ROOMS_PLANNING/_backlog/4-next/plan-client-wrapper-research/plan.md`                | `DONE`  |
+| 1     | Plan: Command Surface `$ART_ROOMS_PLANNING/_backlog/4-next/plan-command-surface/plan.md`                                | `DRAFT` |
 
 ## Work
 
 ### Next
 
-- Plan the command surface carefully (held in the parking lot), then implement it end-to-end.
+- Fully plan Plan: Command Surface from the verified wrapper specification, then implement it end-to-end.
 
 ### Blockers
 

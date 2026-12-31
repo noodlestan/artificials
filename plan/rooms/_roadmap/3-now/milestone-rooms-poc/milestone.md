@@ -12,7 +12,7 @@
 
 **Purpose:** Prove an agent-facing Rooms Tool that sends envelopes between sessions and lists identities, opencode-first.
 
-**Description:** Milestone record with 1 phase and 2 downstream plans, coordinated within `$ART_ROOMS_PLANNING`.
+**Description:** Milestone record with 1 phase and 4 downstream plans, coordinated within `$ART_ROOMS_PLANNING`.
 
 ## Mandatory Reading
 
@@ -66,7 +66,7 @@ Deliver a working Rooms PoC: `send envelope` resolves a session identity, create
 
 ## Scope
 
-PoC only: the tool's command surface against one running opencode service, with identities held in memory by the long-running process and envelopes logged to stdout. No multi-manager adapters, no web UI, no publish.
+PoC only: the tool's command surface against one running opencode service, with identities held in memory by the long-running process and envelopes logged to stderr. No multi-manager adapters, no web UI, no publish.
 
 ## Phases
 

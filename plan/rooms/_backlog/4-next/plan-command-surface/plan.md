@@ -12,7 +12,7 @@
 
 **Purpose:** Implement `send envelope` and `list identities` in `@art-rooms/poc` over the opencode server API.
 
-**Description:** Plan record with 4 iterations, executed within `$ART_ROOMS_POC`. Iterations are an outline until Plan: Client Wrapper Research closes out.
+**Description:** Plan record with 4 iterations, executed within `$ART_ROOMS_POC`.
 
 ## Mandatory Reading
 
@@ -74,7 +74,7 @@ The two commands against the running opencode service (discovered locally, or ex
 | 3     | send-envelope           | `DRAFT` |
 | 4     | errors-and-verification | `DRAFT` |
 
-Iteration detail below is provisional. This plan is fully planned only after Plan: Client Wrapper Research closes out; refine each iteration just-in-time from its verified knowledge.
+Iteration detail below is planned from the verified wrapper specification; refine each iteration just-in-time before executing it.
 
 ### Iteration: 1 — client-foundation
 
@@ -92,8 +92,8 @@ Iteration detail below is provisional. This plan is fully planned only after Pla
 
 - Add to `package.json` dependencies (mirroring `$ART_WORKSPACE_CLI/package.json`): `commander` `12.0.0`, `@art-lib/config` `0.0.2`, `@art-lib/logger` `0.0.5`, `@art-lib/operations` `0.0.4`, and `@opencode/client` pinned exactly to `2.2.5` (matching the installed server generation — see `$ART_ROOMS_POC/knowledge/design/opencode.md`).
 - Create `src/index.ts` as a commander program mirroring the workspace CLI: program name/version (build version), global `--output` option, nested `send envelope` and `list identities` commands delegating to run functions with a per-command context.
-- Create `src/options/` with `parseOutputModeOption.ts` (mirrored) plus `parseServerOption.ts` and `parseRoomOption.ts`.
-- Create `src/config/` (`defineConfig`, types, loader): attach configuration — service registration file path override, remote `--server` URL plus credentials from environment, expected version defaulting to the client pin, default room `main`.
+- Create `src/options/` with `parseOutputModeOption.ts` (mirrored) plus `parseServerOption.ts` and `parseEndpointOption.ts`.
+- Create `src/config/` (`defineConfig`, types, loader): attach configuration — service registration file path override, remote `--server` URL plus credentials from environment, expected version defaulting to the client pin, process loopback endpoint (`--endpoint`), confirmation timeout.
 - Create `src/private/context/createCommandContext.ts` mirroring the workspace CLI: logger (`@art-lib/logger`), operations log (`@art-lib/operations`), config, and the opencode client.
 - Create `src/private/opencode/` implementing the Client Wrapper Specification in `$ART_ROOMS_POC/knowledge/design/opencode.md`: `Service.discover()` attach with `server.info()` version verification (never spawn/stop the shared service); paginated `session.list` with `session.get` verification; `session.create` with agent/model/metadata/location; `session.prompt` delivery with caller idempotency id, correlation metadata, and steer/`--queue` delivery; processing confirmation via inbox/message/event signals; structured error mapping.
 - Implement the long-running process: started explicitly or lazily on first CLI invocation, loopback endpoint for thin CLI clients, in-memory identity registry seeded at attach and extended at creation; the process never launches an opencode server.
@@ -179,10 +179,10 @@ build(rooms-poc): Implement `list identities` from the process registry.
 
 **Changes:**
 
-- Implement `runSendEnvelope`: validate `--to`/`--from`/`--content` (content from value or stdin `-`), `--report-to` defaults to `--from` (carried in content; the tool does not inject envelope XML).
+- Implement `runSendEnvelope`: validate `--to`/`--from`/`--content` (content from value or stdin `-`), `--report-to` defaults to `--from`; the CLI composes the `<envelope …>` element around `--content`.
 - Look up the receiver in the in-memory registry; if absent, create the session with title `envelope:{room}:{identity}` (room is the process's constant internal room), register the new identity, mapping `--model <provider/model>` to `{providerID, id}` and `--variant` to `variant` on create.
 - Deliver the content as a text-part message via the resolved transport; on delivery failure after creation, best-effort delete the created session.
-- Return the identity object (`created` true only when this invocation created the session); print the one-line envelope log to stdout.
+- Return the identity object (`created` true only when this invocation created the session); print the one-line envelope log to stderr.
 - Colocated unit tests with a mocked client: existing receiver, create-on-miss, model mapping, rollback on delivery failure.
 
 **Dependencies:**
@@ -252,7 +252,7 @@ test(rooms-poc): Add server round-trip integration test for rooms and envelopes.
 
 ### Next
 
-- Blocked on Plan: Client Wrapper Research close-out; then refine the iterations and write implementation instructions.
+- Refine iteration 1 into instructions (transport verified; invalid-model probe recorded), then delegate.
 
 ### Blockers
 

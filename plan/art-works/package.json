@@ -1,0 +1,15 @@
+{
+  "name": "art-works",
+  "description": "Planning artefacts for the Art Works project.",
+  "private": true,
+  "artDependencies": [
+    {
+      "type": "implementation",
+      "repository": "noodlestan/art-works",
+      "url": "https://github.com/noodlestan/art-works.git",
+      "roles": [
+        "primary"
+      ]
+    }
+  ]
+}

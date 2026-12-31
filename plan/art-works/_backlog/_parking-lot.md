@@ -15,7 +15,7 @@ WIP tracker, structured like the session parking lot: **ACTIONABLE** (in progres
 
 ## PENDING
 
-- **Adopt the expanded fields API from `@art-js/records`** — waiting on `plan-expand-fields-api` at `$ART_JS/_backlog/4-next/plan-expand-fields-api/plan.md` (art-js, `PLANNING` in `4-next`) to land and publish: bump the dependency, update our field reads to call the new text-read method (the default accessor will return markdown, backticks included), keep the rule — tolerate backticked values on read, always write non-backticked — and retire the local `checkoutFields` workaround. Sequenced after the post-bulk dependency refresh — never mid-migration.
+- None current.
 
 ## BLOCKERS
 

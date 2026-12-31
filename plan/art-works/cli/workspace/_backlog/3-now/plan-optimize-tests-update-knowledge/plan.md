@@ -66,7 +66,7 @@ Audit and redesign the test suite for `cli/workspace/src`. Update architecture k
 
 ### Next
 
-- Draft iterations.
+Plan iterations (commit blueprints, instructions mode) for `audit-test-coverage`, `update-command-knowledge`, `rewrite-run-command-tests`, and `remap-layers-redesign-tests`; then write instructions and delegate `audit-test-coverage` first.
 
 ### Blockers
 
@@ -160,6 +160,7 @@ Produce audit attachment `plan__test-coverage-audit.md` covering:
 4. **Performance flags**
    - Tests with >2 git fixture setups per test case.
    - Tests that create full workspace contexts when a narrow unit would suffice.
+   - Vitest timeout configuration for git-heavy tests (5s default flakes under machine load in pre-commit CI; consider `testTimeout`/hook timeout) — folded in from the CLI backlog parking lot.
 
 5. **Pattern deviations**
    - Tests importing `Checkout` types when they should only use primitives.
@@ -407,6 +408,7 @@ test: add missing tests and adopt mock patterns
 - `runCheckoutRun.test.ts` (148 lines) sets up 6 git fixtures per test; should mock the `do*` layer.
 - `private/git/` has 4 untested functions with zero test culture nearby.
 - `private/resources/*/` directories have zero tests across 6 files.
+- **Vitest timeout flake folded in** from the CLI backlog parking lot (2026-12-31): pre-commit CI flakes under load — a random git-based test fails each run (5s default timeout or spawned-process capture race), always green in isolation; reproduced in `doCheckoutRun.test.ts`. Covered by the audit iteration's performance flags.
 
 ### Decisions
 

@@ -172,12 +172,12 @@ Executed from `$WORKSPACE/`. Model and extractor work happens in `$PURRFILES` on
 
 ## Items:
 
-| Iteration / Instructions                                                           | Status     |
-| ---------------------------------------------------------------------------------- | ---------- |
-| Iteration: Add Construct Entity Kind `./instructions/add-construct-entity-kind.md` | `DONE`     |
-| Iteration: Add Construct Extractor `./instructions/add-construct-extractor.md`     | `DONE`     |
-| Iteration: Wire Constructs Extraction                                              | `PLANNING` |
-| Iteration: Render Construct Entities                                               | `PLANNING` |
+| Iteration / Instructions                                                             | Status  |
+| ------------------------------------------------------------------------------------ | ------- |
+| Iteration: Add Construct Entity Kind `./instructions/add-construct-entity-kind.md`   | `DONE`  |
+| Iteration: Add Construct Extractor `./instructions/add-construct-extractor.md`       | `DONE`  |
+| Iteration: Wire Constructs Extraction `./instructions/wire-constructs-extraction.md` | `READY` |
+| Iteration: Render Construct Entities `./instructions/render-construct-entities.md`   | `READY` |
 
 ### Iteration: Add Construct Entity Kind
 
@@ -246,11 +246,15 @@ Executed from `$WORKSPACE/`. Model and extractor work happens in `$PURRFILES` on
 
 **Id:** `wire-constructs-extraction`
 
-**Status:** `PLANNING`
+**Status:** `READY`
 
 **Purpose:** `@art-md/constructs` meta emits construct entities with parts, and no fragment modules.
 
-**Description:** After the purrfiles `0.0.2` release (stop point): pin the new purrfiles releases in `$ART_MD`, compose `createConstructEntityExtractor({ root: 'constructs' })` alongside `createModuleEntityExtractor({ ignore: ['private', 'test', 'constructs'] })` in `libs/constructs/scripts/extract.ts`, re-run extraction, and verify the meta carries 7 construct entities with the correct part matrix (`Tag` factory-only, `Document` no parser), one `helpers` module, and no `factory`/`parser`/`serializer` fragment modules. Instructions are written after the release, against the shipped extractor API.
+**Description:** After the purrfiles `0.0.2` release (stop point): pin the new purrfiles releases in `$ART_MD`, compose `createConstructEntityExtractor({ root: 'constructs' })` alongside `createModuleEntityExtractor({ ignore: ['private', 'test', 'constructs'] })` in `libs/constructs/scripts/extract.ts`, re-run extraction, and verify the meta carries 7 construct entities with the correct part matrix (`Tag` factory-only, `Document` no parser), one `helpers` module, and no `factory`/`parser`/`serializer` fragment modules.
+
+**Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `./instructions/wire-constructs-extraction.md`
 
 **Dependencies:**
 
@@ -266,11 +270,15 @@ Executed from `$WORKSPACE/`. Model and extractor work happens in `$PURRFILES` on
 
 **Id:** `render-construct-entities`
 
-**Status:** `PLANNING`
+**Status:** `READY`
 
 **Purpose:** Construct pages render per the decided IA, keyed by package+type+name, with no doubled routes.
 
-**Description:** In `$ART_MD_WEB`: key the fetched-meta merge by `{package}:{type}:{name}` (no bare-name dedupe); derive routes from entity kind (construct and module share the `/{pkg}/{name}/` page shape, branched in the `[mod]` template); render the construct page as record type + factory data + per-part sections (`Factory`/`Parser`/`Serializer`, implemented parts only) with symbol anchors; list constructs separately from modules on the package page; generate the namespace index; retire the `[mod]/[type]/[ent]` duplicate surface for module/construct entities. Verify the build and report the new page count against the 70-page baseline. Instructions are written after the extraction iteration lands.
+**Description:** In `$ART_MD_WEB`: key the fetched-meta merge by `{package}:{type}:{name}` (no bare-name dedupe); derive routes from entity kind (construct and module share the `/{pkg}/{name}/` page shape, branched in the `[mod]` template); render the construct page as record type + factory data + per-part sections (`Factory`/`Parser`/`Serializer`, implemented parts only) with symbol anchors; list constructs separately from modules on the package page; generate the namespace index; retire the `[mod]/[type]/[ent]` duplicate surface for module/construct entities. Verify the build and report the new page count against the 70-page baseline.
+
+**Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `./instructions/render-construct-entities.md`
 
 **Dependencies:**
 
@@ -286,7 +294,7 @@ Executed from `$WORKSPACE/`. Model and extractor work happens in `$PURRFILES` on
 
 ### Next
 
-STOP at the purrfiles release point: iterations `add-construct-entity-kind` and `add-construct-extractor` landed in `$PURRFILES` (ready for publish greenlight). After publish, write instructions for `wire-constructs-extraction`, then `render-construct-entities`.
+Execute `wire-construct-extraction` in `$ART_MD` (purrfiles `0.0.2` published), then stop at the `@art-md/constructs@0.0.11` republish point before `render-construct-entities`.
 
 ## Coordination
 

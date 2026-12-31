@@ -359,6 +359,38 @@ Suite totals after Iteration 3: 91 test files, 352 tests, all passing (was 359; 
 
 ### Iteration 4 (`remap-layers-redesign-tests`) - redesign decisions
 
-Not yet executed at audit time. Iteration 4 appends the redesign decisions and mock patterns
-adopted here, including disposition of the performance flags in section 4 (vitest timeout)
-and the untested units in section 3.
+Executed. Layer documentation created in `$PACKAGE/knowledge/`: `operations.md` (the `do*`
+layer, its guards/side effects, and the command → operation mapping), `git.md` (all 14
+`private/git/` helpers — primitives-only signatures, the query-never-throws /
+mutation-throws contract), and `scan.md` (the four scan functions, the nine states,
+`can`/`should`/`issues` semantics, `remoteFetch` use, and scan cost). Notable findings
+recorded there: the workspace pull/push operations call `simple-git` directly instead of
+the git-layer helpers; `can('pull'/'push')` does not consult ahead/behind (`should` does,
+and only sanity's `syncCheckouts` uses it); the no-cloned scan omits the `wrong-remote`
+state (safe: `issues()` returns early, `can()` never asks).
+
+The four `private/git/` tests named in the plan (`cloneCheckout`, `getRemoteUrl`,
+`pushCheckout`, `remoteFetch`) already existed with happy- and unhappy-path cases
+(audit seed correction, section 3) — verified and documented in `git.md`; no new git-layer
+tests were needed. The strategy and adopted patterns (git fixtures only for direct git
+integration or where mocking costs more; the existing fixture factories as
+`mockCheckout` / `mockWorkspaceContext`; the command-boundary module-mock pattern from
+Iteration 3) are now documented under "Test Strategy" in `knowledge/index.md`.
+
+Performance-flag disposition (section 4): the vitest timeout flag is addressed —
+`vitest.config.ts` sets `testTimeout` / `hookTimeout` to 10s (the flake reproduced once
+during this plan's own pre-commit runs: a full-suite hook failure, green on retry).
+Per-case fixture counts are left as measured; Iteration 3 already removed the run-layer
+duplication.
+
+Missing tests added (section 3 units, cheapest first): `src/options/parseOutputModeOption`
+and `parseConfigDebugOption`, `src/config/private/formatError`, `normalizeRecordPaths`,
+and `removeLegacyBundle`, plus all three `src/private/repositories/` units
+(`createPackageStateRecord`, `scanPackageStateRecord` with `node:child_process` mocked,
+`getRepositoryCheckoutPackages`). Remaining section-3 units without direct tests, assessed
+low priority because they are covered indirectly through their callers: the individual
+records loaders (`loadNamespaceRecords`, `loadProjectRecords`, `loadPackageRecords`,
+`consolidateProjectGraph`, `findPackage` — via `loadProjectGraph.test.ts`),
+`upsertCheckoutRecord` (via clone/branch flows), `createContext` (composition of already
+tested parts), `makeOperationLogLine` / `presentCheckoutRepositoryState` (via present /
+repo suites), and `createScanCheckoutStateOperation` (via scan suites).

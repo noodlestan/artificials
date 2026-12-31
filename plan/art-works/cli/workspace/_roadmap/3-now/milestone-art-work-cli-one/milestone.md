@@ -144,7 +144,7 @@ Complete the workspace CLI across 3 phases: establish the CLI baseline, implemen
 | 3     | Plan: Extract Read/Write Records to Art Cli `_backlog/0-archive/2026-09-06-plan-extract-read-write-records-art-lib/plan.md`  | `ARCHIVED` |
 | 3     | Plan: Improvements and Fixes `_backlog/0-archive/2026-09-12-plan-improvements-and-fixes/plan.md`                             | `ARCHIVED` |
 | 3     | Plan: Make Art Workspace Cli work from global install `_backlog/1-done/plan-art-work-cli-global-install/plan.md`             | `DONE`     |
-| 3     | Plan: Optimize Tests and Update Knowledge `_backlog/4-next/plan-optimize-tests-update-knowledge/plan.md`                     | `WORKING`  |
+| 3     | Plan: Optimize Tests and Update Knowledge `_backlog/1-done/plan-optimize-tests-update-knowledge/plan.md`                     | `DONE`     |
 | 3     | Plan: Add Config Cache `_backlog/0-archive/2026-10-13-plan-add-config-cache/plan.md`                                         | `ARCHIVED` |
 | 3     | Plan: Fix Checkout Records Path `_backlog/1-done/plan-fix-checkout-records-path/plan.md`                                     | `DONE`     |
 | -     |                                                                                                                              |            |
@@ -162,7 +162,7 @@ Complete the workspace CLI across 3 phases: establish the CLI baseline, implemen
 
 ### Next
 
-- `art-work-cli-global-install` and `fix-checkout-records-path` delivered; planning artefacts migrated to `artificials/plan/art-works`; fields-API adoption completed in the record loaders. `plan-optimize-tests-update-knowledge`: `audit-test-coverage`, `update-command-knowledge`, and `rewrite-run-command-tests` DONE; next delegate `remap-layers-redesign-tests`.
+- `art-work-cli-global-install` and `fix-checkout-records-path` delivered; planning artefacts migrated to `artificials/plan/art-works`; fields-API adoption completed in the record loaders. `plan-optimize-tests-update-knowledge` DONE and moved to `1-done`: test audit written, `commands.md` synced, `run*` suites rewritten without git fixtures, operations/git/scan layer docs added, missing unit tests added, vitest timeout raised.
 
 ### Blockers
 

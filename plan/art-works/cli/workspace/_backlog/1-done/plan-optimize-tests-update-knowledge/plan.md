@@ -2,7 +2,7 @@
 
 **ID:** `optimize-tests-update-knowledge`
 
-**Status:** `WORKING`
+**Status:** `DONE`
 
 **Template:** `.agents/domains/plans/templates/plan.tart`
 
@@ -66,7 +66,7 @@ Audit and redesign the test suite for `cli/workspace/src`. Update architecture k
 
 ### Next
 
-`audit-test-coverage`, `update-command-knowledge`, and `rewrite-run-command-tests` are DONE. Next: delegate `remap-layers-redesign-tests`.
+All four iterations are DONE; plan complete. Moved to `1-done`.
 
 ### Blockers
 
@@ -120,12 +120,12 @@ All steps MUST pass. No `it.todo()` tests may remain.
 
 ## Items:
 
-| Iteration / Instructions                           | Status  |
-| -------------------------------------------------- | ------- |
-| Iteration: Audit Test Coverage                     | `DONE`  |
-| Iteration: Update Command Knowledge                | `DONE`  |
-| Iteration: Rewrite Run Command Tests               | `DONE`  |
-| Iteration: Remap Layers and Redesign Test Strategy | `READY` |
+| Iteration / Instructions                           | Status |
+| -------------------------------------------------- | ------ |
+| Iteration: Audit Test Coverage                     | `DONE` |
+| Iteration: Update Command Knowledge                | `DONE` |
+| Iteration: Rewrite Run Command Tests               | `DONE` |
+| Iteration: Remap Layers and Redesign Test Strategy | `DONE` |
 
 ### Iteration: Audit Test Coverage
 
@@ -302,7 +302,7 @@ test(commands): rewrite run tests as focused orchestration tests
 
 **Id:** `remap-layers-redesign-tests`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Document the operation/git/scan layers and redesign mocking boundaries.
 
@@ -357,12 +357,12 @@ test(commands): rewrite run tests as focused orchestration tests
 
 #### Commits:
 
-| ID                       | Repository / Checkout / Branch    | Policy       | Hash  | Status        |
-| ------------------------ | --------------------------------- | ------------ | ----- | ------------- |
-| `remap-operations-layer` | Art Works / `$ART_WORKS` / `main` | `AUTONOMOUS` | (TBD) | `PLACEHOLDER` |
-| `remap-git-layer`        | Art Works / `$ART_WORKS` / `main` | `AUTONOMOUS` | (TBD) | `PLACEHOLDER` |
-| `remap-scan-layer`       | Art Works / `$ART_WORKS` / `main` | `AUTONOMOUS` | (TBD) | `PLACEHOLDER` |
-| `redesign-test-strategy` | Art Works / `$ART_WORKS` / `main` | `AUTONOMOUS` | (TBD) | `PLACEHOLDER` |
+| ID                       | Repository / Checkout / Branch    | Policy       | Hash      | Status      |
+| ------------------------ | --------------------------------- | ------------ | --------- | ----------- |
+| `remap-operations-layer` | Art Works / `$ART_WORKS` / `main` | `AUTONOMOUS` | `2075389` | `COMMITTED` |
+| `remap-git-layer`        | Art Works / `$ART_WORKS` / `main` | `AUTONOMOUS` | `9382fc5` | `COMMITTED` |
+| `remap-scan-layer`       | Art Works / `$ART_WORKS` / `main` | `AUTONOMOUS` | `3c4e037` | `COMMITTED` |
+| `redesign-test-strategy` | Art Works / `$ART_WORKS` / `main` | `AUTONOMOUS` | `2878a19` | `COMMITTED` |
 
 ##### Commit: `remap-operations-layer`
 
@@ -439,3 +439,4 @@ test: add missing tests and adopt mock patterns
 ### Feedback
 
 - Iteration 2 examples (`push` tries pull first if behind; `checkouts run` inner flags after `--`) repeated stale knowledge-file claims, not implementation behaviour; both were corrected against the code. Verify behaviour-asserting examples against the tree before authoring instructions.
+- Iteration 4 mock-pattern names (`mockGitRepo` / `mockCheckout` / `mockWorkspaceContext`) map to existing factories (`makeGit*` fixtures, `makeCheckoutFixture`, `createWorkspaceContextMock`); the strategy doc adopts the existing names instead of introducing parallel helpers.

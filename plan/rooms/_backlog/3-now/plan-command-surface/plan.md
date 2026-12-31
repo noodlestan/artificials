@@ -70,7 +70,7 @@ The two commands against the running opencode service (discovered locally, or ex
 | Index | Name                    | Status  |
 | ----- | ----------------------- | ------- |
 | 1     | client-foundation       | `DONE`  |
-| 2     | list-identities         | `DRAFT` |
+| 2     | list-identities         | `READY` |
 | 3     | send-envelope           | `DRAFT` |
 | 4     | errors-and-verification | `DRAFT` |
 
@@ -137,19 +137,23 @@ build(rooms-poc): Add commander index, config, context, and opencode client.
 
 **Id:** `list-identities`
 
-**Status:** `DRAFT`
+**Status:** `READY`
 
 **Purpose:** `list identities` returns the process registry: who can I talk to from here.
 
 **Description:** Implement the command over the wrapper's in-memory registry: seeded from matching sessions at attach, extended at creation, mapped to identity objects.
 
-**Instructions Mode:** `INSTRUCTIONS_INLINED_IN_ITERATION`
+**Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `./instructions/list-identities.md`
 
 **Changes:**
 
-- Implement `runListIdentities` as a thin client of the process: read the in-memory registry, map entries to `{identity, room, agent, model, sessionId, lastActivity}` (agent/model from session fields when present; never fabricate).
-- Output: `--json` prints exactly one `{ok: true, identities: [...]}` object; otherwise a human-readable table.
-- Colocated unit tests with a mocked client wrapper: registry seeding, activity mapping, empty registry.
+- Enrich the process `/identities` response with fresh `lastActivity` from current session data (omitted when the session is gone; never fabricated).
+- Add an ensure-process helper: health-check the loopback endpoint, lazily spawn the hidden `serve` process when unreachable, bounded wait, `SERVER_ERROR` when it never comes up.
+- Rewire `runListIdentities` as a thin client of the process (ensure + `GET /identities` via `requestRoomsProcess`); coded error results on failure.
+- Human output as a table (`identity | agent | model | session | last activity`); `--json` prints exactly one `{ok: true, identities: [...]}` object.
+- Colocated unit tests: registry enrichment, ensure-process paths, thin-client command, table formatting. Live probe against the running service with full cleanup before committing.
 
 **Dependencies:**
 
@@ -256,7 +260,7 @@ test(rooms-poc): Add server round-trip integration test for rooms and envelopes.
 
 ### Next
 
-- Iteration 1 `client-foundation` DONE; refine iteration 2 (`list-identities`) just-in-time before delegating.
+- Iteration 1 `client-foundation` DONE; iteration 2 `list-identities` refined into instructions and READY — delegate it next.
 
 ### Blockers
 

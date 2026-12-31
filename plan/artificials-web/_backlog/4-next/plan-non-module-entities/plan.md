@@ -176,7 +176,7 @@ Executed from `$WORKSPACE/`. Model and extractor work happens in `$PURRFILES` on
 | ------------------------------------------------------------------------------------ | ------- |
 | Iteration: Add Construct Entity Kind `./instructions/add-construct-entity-kind.md`   | `DONE`  |
 | Iteration: Add Construct Extractor `./instructions/add-construct-extractor.md`       | `DONE`  |
-| Iteration: Wire Constructs Extraction `./instructions/wire-constructs-extraction.md` | `READY` |
+| Iteration: Wire Constructs Extraction `./instructions/wire-constructs-extraction.md` | `DONE`  |
 | Iteration: Render Construct Entities `./instructions/render-construct-entities.md`   | `READY` |
 
 ### Iteration: Add Construct Entity Kind
@@ -246,7 +246,7 @@ Executed from `$WORKSPACE/`. Model and extractor work happens in `$PURRFILES` on
 
 **Id:** `wire-constructs-extraction`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** `@art-md/constructs` meta emits construct entities with parts, and no fragment modules.
 
@@ -262,9 +262,9 @@ Executed from `$WORKSPACE/`. Model and extractor work happens in `$PURRFILES` on
 
 #### Commits:
 
-| ID                           | Repository / Checkout / Branch | Policy   | Hash  | Status     |
-| ---------------------------- | ------------------------------ | -------- | ----- | ---------- |
-| `wire-constructs-extraction` | Art MD / `$ART_MD` / `main`    | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                           | Repository / Checkout / Branch | Policy   | Hash      | Status      |
+| ---------------------------- | ------------------------------ | -------- | --------- | ----------- |
+| `wire-constructs-extraction` | Art MD / `$ART_MD` / `main`    | `NOPUSH` | `32ac930` | `COMMITTED` |
 
 ### Iteration: Render Construct Entities
 

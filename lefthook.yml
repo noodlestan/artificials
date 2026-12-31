@@ -6,5 +6,7 @@ pre-commit:
   commands:
     '0-clean':
       run: npm run clean
-    '2-ci':
+    '2-peer':
+      run: npm run peer:check
+    '3-ci':
       run: npm run ci

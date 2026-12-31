@@ -144,7 +144,7 @@ build(rooms-poc): Add commander index, config, context, and opencode client.
 **Changes:**
 
 - Implement `runListIdentities` as a thin client of the process: read the in-memory registry, map entries to `{identity, room, agent, model, sessionId, lastActivity}` (agent/model from session fields when present; never fabricate).
-- Output: `--json` prints one JSON array; otherwise a human-readable table.
+- Output: `--json` prints exactly one `{ok: true, identities: [...]}` object; otherwise a human-readable table.
 - Colocated unit tests with a mocked client wrapper: registry seeding, activity mapping, empty registry.
 
 **Dependencies:**

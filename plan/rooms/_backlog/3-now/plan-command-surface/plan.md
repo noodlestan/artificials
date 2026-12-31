@@ -33,7 +33,7 @@
 
 ## Summary
 
-Add the two entry points to `@art-rooms/poc`, mirroring `$ART_WORKSPACE_CLI` closely: commander index with nested commands, command context carrying config/logger/operations, and colocated unit tests. `send envelope` resolves or creates the receiver session in the addressed room (default `main`), delivers the envelope, and returns an identity object; `list identities` lists identities known in a room.
+Add the two entry points to `@art-rooms/poc`, mirroring `$ART_WORKSPACE_CLI` closely: commander index with nested commands, command context carrying config/logger/operations, and colocated unit tests. `send envelope` looks up or creates the receiver session in the process registry (single constant internal room), delivers the envelope, and returns an identity object; `list identities` lists the identities held in the process registry.
 
 ## Context
 
@@ -42,7 +42,7 @@ Add the two entry points to `@art-rooms/poc`, mirroring `$ART_WORKSPACE_CLI` clo
 | Kind      | Path                                                                       | Role                                                                |
 | --------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------- |
 | Milestone | `$ART_ROOMS_PLANNING/_roadmap/3-now/milestone-rooms-poc/milestone.md`      | Parent milestone; source of the plan outline.                       |
-| Plan      | `$ART_ROOMS_PLANNING/_backlog/4-next/plan-client-wrapper-research/plan.md` | Blocking predecessor: verified transport + wrapper design.          |
+| Plan      | `$ART_ROOMS_PLANNING/_backlog/1-done/plan-client-wrapper-research/plan.md` | Blocking predecessor: verified transport + wrapper design.          |
 | Spike     | `$ART_ROOMS_POC/knowledge/design/opencode.md` (Verification, 2026-12-30)   | Verified attach/identify/deliver surface and wrapper specification. |
 
 ### Required Skills
@@ -177,7 +177,7 @@ build(rooms-poc): Implement `list identities` from the process registry.
 
 **Purpose:** `send envelope` delivers to a registered or newly created receiver session and returns its identity object.
 
-**Description:** Implement resolve-or-create, model-parameter mapping, delivery, rollback on failure, and the stdout envelope log line.
+**Description:** Implement resolve-or-create, model-parameter mapping, delivery, rollback on failure, and the stderr envelope log line.
 
 **Instructions Mode:** `INSTRUCTIONS_INLINED_IN_ITERATION`
 

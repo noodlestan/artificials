@@ -88,18 +88,18 @@ PoC only: the tool's command surface against one running opencode service, with 
 
 ## Items:
 
-| Phase | Resource / Record                                                                                                       | Status  |
-| ----- | ----------------------------------------------------------------------------------------------------------------------- | ------- |
-| 1     | Plan: Register Art Rooms In Ecosystem `$ART_ROOMS_PLANNING/_backlog/3-now/plan-register-art-rooms-in-ecosystem/plan.md` | `DONE`  |
-| 1     | Plan: Scaffold Rooms PoC `$ART_ROOMS_PLANNING/_backlog/4-next/plan-scaffold-rooms-poc/plan.md`                          | `DONE`  |
-| 1     | Plan: Client Wrapper Research `$ART_ROOMS_PLANNING/_backlog/4-next/plan-client-wrapper-research/plan.md`                | `DONE`  |
-| 1     | Plan: Command Surface `$ART_ROOMS_PLANNING/_backlog/4-next/plan-command-surface/plan.md`                                | `DRAFT` |
+| Phase | Resource / Record                                                                                                        | Status    |
+| ----- | ------------------------------------------------------------------------------------------------------------------------ | --------- |
+| 1     | Plan: Register Art Rooms In Ecosystem `$ART_ROOMS_PLANNING/_backlog/1-done/plan-register-art-rooms-in-ecosystem/plan.md` | `DONE`    |
+| 1     | Plan: Scaffold Rooms PoC `$ART_ROOMS_PLANNING/_backlog/1-done/plan-scaffold-rooms-poc/plan.md`                           | `DONE`    |
+| 1     | Plan: Client Wrapper Research `$ART_ROOMS_PLANNING/_backlog/1-done/plan-client-wrapper-research/plan.md`                 | `DONE`    |
+| 1     | Plan: Command Surface `$ART_ROOMS_PLANNING/_backlog/3-now/plan-command-surface/plan.md`                                  | `WORKING` |
 
 ## Work
 
 ### Next
 
-- Fully plan Plan: Command Surface from the verified wrapper specification, then implement it end-to-end.
+- Iteration 1 `client-foundation` DONE; refine iteration 2 (`list-identities`) into instructions, then implement Plan: Command Surface end-to-end.
 
 ### Blockers
 

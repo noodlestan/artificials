@@ -65,11 +65,11 @@ Add a `constructs` entity kind (with its parts) to the purrfiles model and extra
 
 ## Draft IA: Constructs Documentation
 
-**Status:** `DRAFT` for decision (2026-12-31). Extractor design is not committed until the decisions below are taken. Evidence: live route audit of the just-republished site (70 pages; doubled segments such as `/docs/api/art-md/codec/codec/module/codec/`, directory fragments `factory`/`parser`/`serializer` listed as peer modules, part pages colliding on bare names so only `Document` and `FieldBlock` render part children).
+**Status:** `DECIDED` 2026-12-31 — the recommendations under Open decisions are adopted (see Decisions); extractor design proceeds on Option A. Evidence: live route audit of the just-republished site (70 pages; doubled segments such as `/docs/api/art-md/codec/codec/module/codec/`, directory fragments `factory`/`parser`/`serializer` listed as peer modules, part pages colliding on bare names so only `Document` and `FieldBlock` render part children).
 
 ### Principles
 
-- **Entry-surface-driven extraction** — entities follow the package entry's public exports, not a filesystem walk. `src/private/` and `src/test/` are never extracted; directory fragments (`factory`, `parser`, `serializer` as bare names) are never entities.
+- **Configured-root discovery, entry-filtered symbols** — module discovery follows per-package configured roots (so internal-but-documented modules such as parser's `buildDocument` remain module pages), while construct discovery is by configured construct root and part symbols are entry-reachable public exports. `src/private/` and `src/test/` are never extracted; directory fragments (`factory`, `parser`, `serializer` as bare names) are never entities.
 - **One construct directory = one construct entity** — the co-located `src/constructs/{construct}/` directory is the unit of documentation; its `factory`/`parser`/`serializer` subdirectories are facets (parts), present only where implemented.
 - **Keyed identity everywhere** — ids are `{package}:{kind}:{name}` (below); routes derive from ids, never from bare file or directory names.
 - **Symbol anchors preserved** — symbols keep `#symbol` fragments on their owning entity page, so existing `{@link …}` description links keep resolving.
@@ -170,21 +170,142 @@ Executed from `$WORKSPACE/`. Model and extractor work happens in `$PURRFILES` on
 
 ---
 
+## Items:
+
+| Iteration / Instructions                                                           | Status     |
+| ---------------------------------------------------------------------------------- | ---------- |
+| Iteration: Add Construct Entity Kind `./instructions/add-construct-entity-kind.md` | `READY`    |
+| Iteration: Add Construct Extractor `./instructions/add-construct-extractor.md`     | `READY`    |
+| Iteration: Wire Constructs Extraction                                              | `PLANNING` |
+| Iteration: Render Construct Entities                                               | `PLANNING` |
+
+### Iteration: Add Construct Entity Kind
+
+**Id:** `add-construct-entity-kind`
+
+**Status:** `READY`
+
+**Purpose:** The entity model can represent a construct with parts, keyed by package+type+name.
+
+**Description:** In `@noodlestan/purrfiles-entities`, add the `construct` kind mirroring `Module/`: `ConstructPartKind` (`factory`/`parser`/`serializer`), `ConstructPartData` (per-part `functions` + `symbols` in the module symbols shape), `ConstructPartFiles`/`ConstructEntityFiles`, `ConstructEntityPartial`/`ConstructEntityData` (parts record plus aggregated top-level `functions`/`symbols` for consumers), and `createConstructEntityPartial`. Widen `ENTITY_TYPES` with `'construct'`. Extend the meta service with construct queries mirroring the module ones (`getPackageConstructNames`, `packageHasConstruct`, `getConstructMaybe`). The service index already keys by package→type→name and throws on duplicates — no bare-name surface remains in the model.
+
+**Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `./instructions/add-construct-entity-kind.md`
+
+**Changes:**
+
+- Create `src/entities/Construct/{types.ts, createConstructEntityPartial.ts, index.ts}` mirroring `Module/`; export from `entities/index.ts`.
+- Widen `ENTITY_TYPES` in `src/constants.ts` to `['module', 'construct']`.
+- Add construct queries to `createMetaService.ts` and `PurrfilesMetaAPI` in `src/types.ts`.
+- Cover with tests in `createMetaService.test.ts` (construct indexing/query, duplicate construct throws).
+
+**Dependencies:**
+
+- None.
+
+#### Commits:
+
+| ID                          | Repository / Checkout / Branch    | Policy   | Hash  | Status     |
+| --------------------------- | --------------------------------- | -------- | ----- | ---------- |
+| `add-construct-entity-kind` | Purrfiles / `$PURRFILES` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+
+### Iteration: Add Construct Extractor
+
+**Id:** `add-construct-extractor`
+
+**Status:** `READY`
+
+**Purpose:** Packages with a constructs root extract construct entities with parts, instead of fragment modules.
+
+**Description:** In `@noodlestan/purrfiles-extract`, add `createConstructEntityExtractor({ root = 'constructs', parts = ['factory', 'parser', 'serializer'] })` mirroring the Module extractor's matcher/resolver/extractor structure: the matcher accepts only direct children of the configured root; the resolver builds per-part file sets (via `createDirectoryExtractContext` + `readDir` and the existing find-helper utils); the extractor runs the TS program per part and composes `parts` plus aggregated top-level `functions`/`symbols`. Vendored fixture tests (no reach into `$ART_MD`) cover matcher scope and end-to-end part detection, including a factory-only construct. Claim-exclusion for the module extractor stays at composition level (its `ignore` list), documented in the extractor's doc comment.
+
+**Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `./instructions/add-construct-extractor.md`
+
+**Changes:**
+
+- Create `src/entities/Construct/{createConstructEntityExtractor.ts, index.ts, private/{entityMatcher, fileResolver, entityExtractor, index}.ts}` mirroring `Module/`; export from `entities/index.ts`.
+- Matcher: relative path is exactly `{root}/{name}`; longer/shorter paths never match.
+- Resolver: construct index file plus, per configured part present as a subdirectory, that part's index/types/function files.
+- Extractor: per-part program extraction (docs from the construct index), `uniqueDeclarations` per part, aggregated top-level symbols.
+- Tests: matcher unit tests and an extractor integration test over a vendored fixture tree in the package.
+
+**Dependencies:**
+
+- Iteration `add-construct-entity-kind`.
+
+#### Commits:
+
+| ID                        | Repository / Checkout / Branch    | Policy   | Hash  | Status     |
+| ------------------------- | --------------------------------- | -------- | ----- | ---------- |
+| `add-construct-extractor` | Purrfiles / `$PURRFILES` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+
+### Iteration: Wire Constructs Extraction
+
+**Id:** `wire-constructs-extraction`
+
+**Status:** `PLANNING`
+
+**Purpose:** `@art-md/constructs` meta emits construct entities with parts, and no fragment modules.
+
+**Description:** After the purrfiles `0.0.2` release (stop point): pin the new purrfiles releases in `$ART_MD`, compose `createConstructEntityExtractor({ root: 'constructs' })` alongside `createModuleEntityExtractor({ ignore: ['private', 'test', 'constructs'] })` in `libs/constructs/scripts/extract.ts`, re-run extraction, and verify the meta carries 7 construct entities with the correct part matrix (`Tag` factory-only, `Document` no parser), one `helpers` module, and no `factory`/`parser`/`serializer` fragment modules. Instructions are written after the release, against the shipped extractor API.
+
+**Dependencies:**
+
+- Iteration `add-construct-extractor`, published and pinned exact (release stop point).
+
+#### Commits:
+
+| ID                           | Repository / Checkout / Branch | Policy   | Hash  | Status     |
+| ---------------------------- | ------------------------------ | -------- | ----- | ---------- |
+| `wire-constructs-extraction` | Art MD / `$ART_MD` / `main`    | `NOPUSH` | (TBD) | `AUTHORED` |
+
+### Iteration: Render Construct Entities
+
+**Id:** `render-construct-entities`
+
+**Status:** `PLANNING`
+
+**Purpose:** Construct pages render per the decided IA, keyed by package+type+name, with no doubled routes.
+
+**Description:** In `$ART_MD_WEB`: key the fetched-meta merge by `{package}:{type}:{name}` (no bare-name dedupe); derive routes from entity kind (construct and module share the `/{pkg}/{name}/` page shape, branched in the `[mod]` template); render the construct page as record type + factory data + per-part sections (`Factory`/`Parser`/`Serializer`, implemented parts only) with symbol anchors; list constructs separately from modules on the package page; generate the namespace index; retire the `[mod]/[type]/[ent]` duplicate surface for module/construct entities. Verify the build and report the new page count against the 70-page baseline. Instructions are written after the extraction iteration lands.
+
+**Dependencies:**
+
+- Iteration `wire-constructs-extraction`.
+
+#### Commits:
+
+| ID                          | Repository / Checkout / Branch                | Policy   | Hash  | Status     |
+| --------------------------- | --------------------------------------------- | -------- | ----- | ---------- |
+| `render-construct-entities` | Artificials Web / `$ARTIFICIALS_WEB` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+
 ## Work
 
 ### Next
 
-Draft only — no iterations, instructions, or commit blueprints yet; the earlier placeholder iterations were dropped in this rescope. The Draft IA above is captured for decision (D1–D4). Next: decide the IA, then contextualise and draft the iterations with `write-plan` (model first — keyed ids included — extractors and pipeline second, meta re-run third, rendering last), then delegate.
+Execute iterations `add-construct-entity-kind` then `add-construct-extractor` in `$PURRFILES`, then stop at the purrfiles release point (`0.0.2` bump + CHANGELOG prepared, unpublished) for the publish greenlight.
 
 ## Coordination
 
 ### Not In Scope
 
 - **`components`/`props` kinds** — superseded placeholder vocabulary; the kind modelled here is `constructs` (with parts).
-- **The docs IA itself** — construct/part granularity and the routing hierarchy (package → construct → part → symbol) are decided after the co-location refactor, before extractor design.
+- **IA Options B and C** — part-pages and symbol-first routing, decided against in favour of Option A (see Decisions).
 - **Entity kinds beyond `constructs`** — the reference renders more kinds; only constructs are in scope here.
 - **In-code links** — token links inside rendered code are Plan: In-Code Symbol Links.
 - **Layouts of other packages** — future construct packages consume the pipeline; migrating them is their own work.
+
+### Decisions
+
+- **D1. URL naming** — verbatim entity names (`FieldBlock`, `buildDocument`); no slug table.
+- **D2. Parts as sections** — Option A: one construct page with `Factory`/`Parser`/`Serializer` sections; symbols anchored on the owning page.
+- **D3. Cross-cutting public files** — `helpers/` remains a module page; registries and contract types are package-index sections, not module pages.
+- **D4. Namespace segment** — kept (`art-md`), with a generated namespace index replacing today's 404.
+- **D5. Home** — the `construct` kind and extractor live in `@noodlestan/purrfiles-entities` / `@noodlestan/purrfiles-extract` beside `Module/` (generic, config-driven mechanism; art-specific composition stays in each package's extract script). No new `art-meta` repo and nothing in the `artificials` planning repo; revisit a dedicated art-meta layer only if a second art-specific kind family appears.
+- **One generic module kind** — the existing `module` entity serves both the no-comply nested pattern (entities owned via their `module` field) and simple packages (module owns its symbols); no second module type. Construct is a peer owning kind, not an entity owned by a module.
 
 ### Follow Ups
 

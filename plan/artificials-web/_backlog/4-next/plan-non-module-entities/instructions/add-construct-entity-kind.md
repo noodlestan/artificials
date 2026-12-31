@@ -107,7 +107,7 @@ Run commands from `$ENTITIES/` unless stated otherwise.
 
 ### Step `1 / 4` — Create the Construct entity kind
 
-Create `src/entities/Construct/types.ts` (mirroring `Module/types.ts`):
+Create `src/entities/Construct/types.ts` (mirroring `Module/types.ts`; flat per-part file keys because the extraction harness constrains files to `Record<string, string | string[]>`, as landed):
 
 ```ts
 import type { PurrfilesEntityData, PurrfilesEntityPartial } from '../types.js';

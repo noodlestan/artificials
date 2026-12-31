@@ -174,8 +174,8 @@ Executed from `$WORKSPACE/`. Model and extractor work happens in `$PURRFILES` on
 
 | Iteration / Instructions                                                           | Status     |
 | ---------------------------------------------------------------------------------- | ---------- |
-| Iteration: Add Construct Entity Kind `./instructions/add-construct-entity-kind.md` | `READY`    |
-| Iteration: Add Construct Extractor `./instructions/add-construct-extractor.md`     | `READY`    |
+| Iteration: Add Construct Entity Kind `./instructions/add-construct-entity-kind.md` | `DONE`     |
+| Iteration: Add Construct Extractor `./instructions/add-construct-extractor.md`     | `DONE`     |
 | Iteration: Wire Constructs Extraction                                              | `PLANNING` |
 | Iteration: Render Construct Entities                                               | `PLANNING` |
 
@@ -183,7 +183,7 @@ Executed from `$WORKSPACE/`. Model and extractor work happens in `$PURRFILES` on
 
 **Id:** `add-construct-entity-kind`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** The entity model can represent a construct with parts, keyed by package+type+name.
 
@@ -206,15 +206,15 @@ Executed from `$WORKSPACE/`. Model and extractor work happens in `$PURRFILES` on
 
 #### Commits:
 
-| ID                          | Repository / Checkout / Branch    | Policy   | Hash  | Status     |
-| --------------------------- | --------------------------------- | -------- | ----- | ---------- |
-| `add-construct-entity-kind` | Purrfiles / `$PURRFILES` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                          | Repository / Checkout / Branch    | Policy   | Hash      | Status      |
+| --------------------------- | --------------------------------- | -------- | --------- | ----------- |
+| `add-construct-entity-kind` | Purrfiles / `$PURRFILES` / `main` | `NOPUSH` | `72e512b` | `COMMITTED` |
 
 ### Iteration: Add Construct Extractor
 
 **Id:** `add-construct-extractor`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Packages with a constructs root extract construct entities with parts, instead of fragment modules.
 
@@ -238,9 +238,9 @@ Executed from `$WORKSPACE/`. Model and extractor work happens in `$PURRFILES` on
 
 #### Commits:
 
-| ID                        | Repository / Checkout / Branch    | Policy   | Hash  | Status     |
-| ------------------------- | --------------------------------- | -------- | ----- | ---------- |
-| `add-construct-extractor` | Purrfiles / `$PURRFILES` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                        | Repository / Checkout / Branch    | Policy   | Hash      | Status      |
+| ------------------------- | --------------------------------- | -------- | --------- | ----------- |
+| `add-construct-extractor` | Purrfiles / `$PURRFILES` / `main` | `NOPUSH` | `f98e49e` | `COMMITTED` |
 
 ### Iteration: Wire Constructs Extraction
 
@@ -286,7 +286,7 @@ Executed from `$WORKSPACE/`. Model and extractor work happens in `$PURRFILES` on
 
 ### Next
 
-Execute iterations `add-construct-entity-kind` then `add-construct-extractor` in `$PURRFILES`, then stop at the purrfiles release point (`0.0.2` bump + CHANGELOG prepared, unpublished) for the publish greenlight.
+STOP at the purrfiles release point: iterations `add-construct-entity-kind` and `add-construct-extractor` landed in `$PURRFILES` (ready for publish greenlight). After publish, write instructions for `wire-constructs-extraction`, then `render-construct-entities`.
 
 ## Coordination
 

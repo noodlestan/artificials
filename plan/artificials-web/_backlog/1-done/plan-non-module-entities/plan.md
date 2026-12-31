@@ -2,7 +2,7 @@
 
 **ID:** `non-module-entities`
 
-**Status:** `DRAFT`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -172,12 +172,12 @@ Executed from `$WORKSPACE/`. Model and extractor work happens in `$PURRFILES` on
 
 ## Items:
 
-| Iteration / Instructions                                                             | Status  |
-| ------------------------------------------------------------------------------------ | ------- |
-| Iteration: Add Construct Entity Kind `./instructions/add-construct-entity-kind.md`   | `DONE`  |
-| Iteration: Add Construct Extractor `./instructions/add-construct-extractor.md`       | `DONE`  |
-| Iteration: Wire Constructs Extraction `./instructions/wire-constructs-extraction.md` | `DONE`  |
-| Iteration: Render Construct Entities `./instructions/render-construct-entities.md`   | `READY` |
+| Iteration / Instructions                                                             | Status |
+| ------------------------------------------------------------------------------------ | ------ |
+| Iteration: Add Construct Entity Kind `./instructions/add-construct-entity-kind.md`   | `DONE` |
+| Iteration: Add Construct Extractor `./instructions/add-construct-extractor.md`       | `DONE` |
+| Iteration: Wire Constructs Extraction `./instructions/wire-constructs-extraction.md` | `DONE` |
+| Iteration: Render Construct Entities `./instructions/render-construct-entities.md`   | `DONE` |
 
 ### Iteration: Add Construct Entity Kind
 
@@ -270,7 +270,7 @@ Executed from `$WORKSPACE/`. Model and extractor work happens in `$PURRFILES` on
 
 **Id:** `render-construct-entities`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Construct pages render per the decided IA, keyed by package+type+name, with no doubled routes.
 
@@ -286,9 +286,9 @@ Executed from `$WORKSPACE/`. Model and extractor work happens in `$PURRFILES` on
 
 #### Commits:
 
-| ID                          | Repository / Checkout / Branch                | Policy   | Hash  | Status     |
-| --------------------------- | --------------------------------------------- | -------- | ----- | ---------- |
-| `render-construct-entities` | Artificials Web / `$ARTIFICIALS_WEB` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                          | Repository / Checkout / Branch                | Policy   | Hash      | Status      |
+| --------------------------- | --------------------------------------------- | -------- | --------- | ----------- |
+| `render-construct-entities` | Artificials Web / `$ARTIFICIALS_WEB` / `main` | `NOPUSH` | `94e1807` | `COMMITTED` |
 
 ## Work
 

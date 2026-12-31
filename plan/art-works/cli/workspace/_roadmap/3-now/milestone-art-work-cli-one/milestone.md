@@ -162,7 +162,7 @@ Complete the workspace CLI across 3 phases: establish the CLI baseline, implemen
 
 ### Next
 
-- `art-work-cli-global-install` and `fix-checkout-records-path` delivered; planning artefacts migrated to `artificials/plan/art-works`; fields-API adoption completed in the record loaders. `plan-optimize-tests-update-knowledge`: `audit-test-coverage` DONE (audit attachment in the plan directory); next delegate `update-command-knowledge`.
+- `art-work-cli-global-install` and `fix-checkout-records-path` delivered; planning artefacts migrated to `artificials/plan/art-works`; fields-API adoption completed in the record loaders. `plan-optimize-tests-update-knowledge`: `audit-test-coverage` and `update-command-knowledge` DONE; next delegate `rewrite-run-command-tests`.
 
 ### Blockers
 

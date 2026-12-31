@@ -66,7 +66,7 @@ Audit and redesign the test suite for `cli/workspace/src`. Update architecture k
 
 ### Next
 
-`audit-test-coverage` is DONE (see `plan__test-coverage-audit.md`). Next: delegate `update-command-knowledge`, then `rewrite-run-command-tests`, then `remap-layers-redesign-tests`.
+`audit-test-coverage` and `update-command-knowledge` are DONE. Next: delegate `rewrite-run-command-tests`, then `remap-layers-redesign-tests`.
 
 ### Blockers
 
@@ -123,7 +123,7 @@ All steps MUST pass. No `it.todo()` tests may remain.
 | Iteration / Instructions                           | Status  |
 | -------------------------------------------------- | ------- |
 | Iteration: Audit Test Coverage                     | `DONE`  |
-| Iteration: Update Command Knowledge                | `READY` |
+| Iteration: Update Command Knowledge                | `DONE`  |
 | Iteration: Rewrite Run Command Tests               | `READY` |
 | Iteration: Remap Layers and Redesign Test Strategy | `READY` |
 
@@ -201,7 +201,7 @@ docs(tests): audit test coverage, overlap, and gaps
 
 **Id:** `update-command-knowledge`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Sync `cli/workspace/knowledge/commands.md` with current implementation.
 
@@ -227,9 +227,9 @@ In `$ART_WORKS/cli/workspace/knowledge/commands.md`:
 
 #### Commits:
 
-| ID                         | Repository / Checkout / Branch    | Policy       | Hash  | Status        |
-| -------------------------- | --------------------------------- | ------------ | ----- | ------------- |
-| `update-command-knowledge` | Art Works / `$ART_WORKS` / `main` | `AUTONOMOUS` | (TBD) | `PLACEHOLDER` |
+| ID                         | Repository / Checkout / Branch    | Policy       | Hash      | Status      |
+| -------------------------- | --------------------------------- | ------------ | --------- | ----------- |
+| `update-command-knowledge` | Art Works / `$ART_WORKS` / `main` | `AUTONOMOUS` | `80cef0c` | `COMMITTED` |
 
 ##### Commit: `update-command-knowledge`
 
@@ -427,7 +427,7 @@ test: add missing tests and adopt mock patterns
 
 ### Knowledge to Update
 
-- `cli/workspace/knowledge/commands.md` — Iteration 2.
+- `cli/workspace/knowledge/design/commands.md` — Iteration 2 (actual location; the planned `knowledge/commands.md` path does not exist).
 - `cli/workspace/knowledge/operations.md` — Iteration 4 (new file).
 - `cli/workspace/knowledge/git.md` — Iteration 4 (new file).
 - `cli/workspace/knowledge/scan.md` — Iteration 4 (new file).
@@ -438,4 +438,4 @@ test: add missing tests and adopt mock patterns
 
 ### Feedback
 
-- None.
+- Iteration 2 examples (`push` tries pull first if behind; `checkouts run` inner flags after `--`) repeated stale knowledge-file claims, not implementation behaviour; both were corrected against the code. Verify behaviour-asserting examples against the tree before authoring instructions.

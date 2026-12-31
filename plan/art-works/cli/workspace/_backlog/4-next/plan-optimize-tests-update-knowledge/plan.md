@@ -2,7 +2,7 @@
 
 **ID:** `optimize-tests-update-knowledge`
 
-**Status:** `READY`
+**Status:** `WORKING`
 
 **Template:** `.agents/domains/plans/templates/plan.tart`
 
@@ -66,7 +66,7 @@ Audit and redesign the test suite for `cli/workspace/src`. Update architecture k
 
 ### Next
 
-Instructions are READY for `audit-test-coverage`, `update-command-knowledge`, `rewrite-run-command-tests`, and `remap-layers-redesign-tests`; delegate `audit-test-coverage` first.
+`audit-test-coverage` is DONE (see `plan__test-coverage-audit.md`). Next: delegate `update-command-knowledge`, then `rewrite-run-command-tests`, then `remap-layers-redesign-tests`.
 
 ### Blockers
 
@@ -122,7 +122,7 @@ All steps MUST pass. No `it.todo()` tests may remain.
 
 | Iteration / Instructions                           | Status  |
 | -------------------------------------------------- | ------- |
-| Iteration: Audit Test Coverage                     | `READY` |
+| Iteration: Audit Test Coverage                     | `DONE`  |
 | Iteration: Update Command Knowledge                | `READY` |
 | Iteration: Rewrite Run Command Tests               | `READY` |
 | Iteration: Remap Layers and Redesign Test Strategy | `READY` |
@@ -131,7 +131,7 @@ All steps MUST pass. No `it.todo()` tests may remain.
 
 **Id:** `audit-test-coverage`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Identify overlap, gaps, and deviations in the test suite.
 
@@ -185,9 +185,9 @@ Produce audit attachment `plan__test-coverage-audit.md` covering:
 
 #### Commits:
 
-| ID                    | Repository / Checkout / Branch    | Policy       | Hash  | Status        |
-| --------------------- | --------------------------------- | ------------ | ----- | ------------- |
-| `audit-test-coverage` | Art Works / `$ART_WORKS` / `main` | `AUTONOMOUS` | (TBD) | `PLACEHOLDER` |
+| ID                    | Repository / Checkout / Branch               | Policy       | Hash      | Status      |
+| --------------------- | -------------------------------------------- | ------------ | --------- | ----------- |
+| `audit-test-coverage` | Artificials / `$ART_WORKS_PLANNING` / `main` | `AUTONOMOUS` | `415030b` | `COMMITTED` |
 
 ##### Commit: `audit-test-coverage`
 
@@ -408,7 +408,7 @@ test: add missing tests and adopt mock patterns
 
 ### Evidence
 
-- None.
+- Test coverage audit attachment `plan__test-coverage-audit.md` produced and verified against the current tree (91 test files inventoried; see its seed-data corrections).
 
 ### Findings
 

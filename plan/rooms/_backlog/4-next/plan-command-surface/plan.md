@@ -2,7 +2,7 @@
 
 **ID:** `command-surface`
 
-**Status:** `DRAFT`
+**Status:** `WORKING`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -69,7 +69,7 @@ The two commands against the running opencode service (discovered locally, or ex
 
 | Index | Name                    | Status  |
 | ----- | ----------------------- | ------- |
-| 1     | client-foundation       | `DRAFT` |
+| 1     | client-foundation       | `DONE`  |
 | 2     | list-identities         | `DRAFT` |
 | 3     | send-envelope           | `DRAFT` |
 | 4     | errors-and-verification | `DRAFT` |
@@ -80,7 +80,7 @@ Iteration detail below is planned from the verified wrapper specification; refin
 
 **Id:** `client-foundation`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** The CLI skeleton mirrors the workspace CLI and can reach an opencode server, with the prompt transport resolved.
 
@@ -89,6 +89,8 @@ Iteration detail below is planned from the verified wrapper specification; refin
 **Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
 
 **Instructions:** `./instructions/client-foundation.md`
+
+**Report:** `./instructions/client-foundation__report.md`
 
 **Changes:**
 
@@ -110,10 +112,10 @@ Iteration detail below is planned from the verified wrapper specification; refin
 
 #### Commits:
 
-| ID                         | Repository / Checkout / Branch        | Policy   | Hash  | Status        |
-| -------------------------- | ------------------------------------- | -------- | ----- | ------------- |
-| `add-runtime-dependencies` | Art Rooms / `$ART_ROOMS_POC` / `main` | `NOPUSH` | (TBD) | `PLACEHOLDER` |
-| `add-cli-foundation`       | Art Rooms / `$ART_ROOMS_POC` / `main` | `NOPUSH` | (TBD) | `PLACEHOLDER` |
+| ID                         | Repository / Checkout / Branch        | Policy   | Hash      | Status      |
+| -------------------------- | ------------------------------------- | -------- | --------- | ----------- |
+| `add-runtime-dependencies` | Art Rooms / `$ART_ROOMS_POC` / `main` | `NOPUSH` | `2fcfd12` | `COMMITTED` |
+| `add-cli-foundation`       | Art Rooms / `$ART_ROOMS_POC` / `main` | `NOPUSH` | `eaa48b6` | `COMMITTED` |
 
 ##### Commit: `add-runtime-dependencies`
 
@@ -254,7 +256,7 @@ test(rooms-poc): Add server round-trip integration test for rooms and envelopes.
 
 ### Next
 
-- Refine iteration 1 into instructions (transport verified; invalid-model probe recorded), then delegate.
+- Iteration 1 `client-foundation` DONE; refine iteration 2 (`list-identities`) just-in-time before delegating.
 
 ### Blockers
 
@@ -315,6 +317,7 @@ All steps MUST pass.
 ### Evidence
 
 - Research (2026-12-30) in Plan: Client Wrapper Research: `Service.discover()` attach to the running 2.2.5 service verified end-to-end with `@opencode/client@2.2.5` (list/create/prompt, idempotent re-send, confirmed processing) — see `$ART_ROOMS_POC/knowledge/design/opencode.md`.
+- `client-foundation` — Runtime pins, multi-entry build with the `./config` export, config/options, command context, opencode client wrapper (attach, version check, paginated listing, session operations, delivery and confirmation), and the `serve` process with the in-memory identity registry; both command stubs wired. Local verification passed (package lint/build/unit — 25 files, 94 tests; repository lint; peer check with no findings). Live probe against opencode 2.2.5 confirmed create/deliver/confirm and `bogus/nonexistent-model` → `INVALID_MODEL`, and both probe sessions were removed.
 
 ### Findings
 

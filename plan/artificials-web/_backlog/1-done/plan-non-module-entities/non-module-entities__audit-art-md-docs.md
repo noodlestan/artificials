@@ -16,13 +16,13 @@ Working document for the art-md docs audit.
 
 ## Coverage Matrix
 
-| package    | L1 → L2 declared | L2 descriptions            | module descriptions             | full-key dups    | `{@link}` src → meta | tags authored | verdict                                            |
-| ---------- | ---------------- | -------------------------- | ------------------------------- | ---------------- | -------------------- | ------------- | -------------------------------------------------- |
-| primitives | 30 / 30 captured | **25 / 30** (5 interfaces) | 9 / 9 entities (8 unique names) | 1 (`context` ×2) | 0 → 0                | 0             | L2 extraction gap + identity collision; L3 pending |
-| constructs | —                | —                          | —                               | —                | —                    | —             | round 2                                            |
-| parser     | —                | —                          | —                               | —                | —                    | —             | round 3                                            |
-| serializer | —                | —                          | —                               | —                | —                    | —             | round 4                                            |
-| codec      | —                | —                          | —                               | —                | —                    | —             | round 5                                            |
+| package    | L1 → L2 declared                           | L2 descriptions                     | module descriptions       | full-key dups       | `{@link}` src → meta           | tags authored | verdict                                                             |
+| ---------- | ------------------------------------------ | ----------------------------------- | ------------------------- | ------------------- | ------------------------------ | ------------- | ------------------------------------------------------------------- |
+| primitives | 29 / 29 authored (+ `ChildNode` re-export) | **25 / 30** (5 interfaces)          | 9 / 9                     | 0 (qualified names) | 0 → 0                          | 0             | L2 interface gap + L3 interface filter; collision CLOSED; L3 done   |
+| constructs | 26 / 26                                    | **22 / 26** (4 arrow-const parsers) | 7 / 8 (`helpers` missing) | 0                   | 0 → 0                          | 0             | L2 arrow-const JSDoc gap; decided D3 shared types/registries absent |
+| parser     | **5 / 6** (`BLOCK_TYPES`)                  | 5 / 5 captured                      | 4 / 4                     | 0                   | 9 → 9 (1 stale, 1 dead anchor) | 4 symbols     | L2 types-file scope gap; tags capture + render                      |
+| serializer | 5 / 5                                      | 5 / 5                               | 3 / 3                     | 0                   | 4 → 4 (1 target undocumented)  | 0             | clean; link target in shared constructs types                       |
+| codec      | 3 / 3                                      | 3 / 3                               | 1 / 1                     | 0                   | 5 → 5                          | 0             | clean                                                               |
 
 ## Findings
 
@@ -53,9 +53,47 @@ Working document for the art-md docs audit.
 - `[in-place]` **Duplicate module identity** — stopgap exists (`content.config.ts` first-match, silently drops `serializer/context`); real fix = keyed ids, owned by this plan's `correct-docs-purrfiles` scope.
 - `[in-place, optional]` **No `@param`/`@returns` authored** — the site can never render param/return blocks for primitives until source tags exist (or the one-liner style is accepted as final).
 
+### Round 1 — L3 close-out (2026-12-31, production build, 40 pages)
+
+- Pages: 9/9 primitives entities render; package page lists all 9 names with nested hrefs (`parser/context`, `serializer/context`, `parser/helpers`). **Collision CLOSED** — both `context` pages live, each showing only its own symbols (`ParseContext` / `SerializeContext` + family). Full-key dups: 0.
+- The 5 `interface` symbols (`ArtCodec`, `ParseResult`, `SerializeResult`, `ArtContentSource`, `ArtDocumentSource`) are **absent from their type sections entirely** — not just undescribed. Cause chain: L2 drops their JSDoc (GAP class A) **and** the render chain filters them out: `getEntityTypes` → `isTypeDeclaration` accepts only `kind === 'type'`. Fixing the purrception JSDoc drop alone will not make them render.
+- Function sections show no param/return rows — consistent with L1 (zero tags authored in primitives): an authoring choice, not a gap.
+- Q3/Q4 below are resolved by this pass.
+
+### Round 2 — `@art-md/constructs` (2026-12-31)
+
+- Capture perfect: 26/26 expected symbols declared across 7 constructs + `helpers`; entity descriptions 7/8 (`helpers` module description missing in meta — no module JSDoc at its entry), symbol descriptions 22/26.
+- **GAP — arrow-const parser factories drop JSDoc (4):** `createFieldBlockParser`, `createFieldInlineParser`, `createNaturalBlockParser`, `createSectionBlockParser` are all `export const …: ConstructParserFactory = () => …` with source JSDoc but no `description` in meta. Function-declaration counterparts (e.g. `createNaturalExpressionFromNode`, all factory/serializer creators) capture fine. Pattern is declaration-style-specific (variable statement with type annotation) in the part-extraction path — same family as GAP class A, distinct drop point to diagnose at fix stage.
+- Zero tags authored; zero `{@link}` tokens. L3: all 8 pages render, part anchors correct (Tag factory-only), captured descriptions render.
+
+### Round 3 — `@art-md/parser` (2026-12-31)
+
+- Capture 5/6: **`BLOCK_TYPES`** (`src/mdast/constants.ts`, re-exported from `src/mdast/index.ts`) is missing from meta — the module's declared set contains only `isBlockType`. The types-file resolution does not include constants files, so the const falls between the functions and types extraction sets. Consequence: `{@link mdast#BLOCK_TYPES}` in `isBlockType` renders as a href to a non-existent anchor on `mdast` (dead fragment).
+- Tags: the only package with authored JSDoc tags (4 symbols — `parse` overloads with `@param`/`@returns`, config `@returns`/`@see`). L2 captures `paramTags`/`returnsTag`; L3 renders them (param text present on `parse` page; `ParserConfig.defaultConstruct` / `.constructs` member anchors resolve).
+- Links: 9 unique tokens. One **stale after the context rename**: `{@link @art-md/primitives:context#ParseContext}` in parser source — target entity is now `parser/context`, so the link no longer resolves. Bare-name `config#ParserConfig` resolves to parser's config only by merge order (serializer also has a `config` module) — fragile, see cross-cutting.
+
+### Round 4 — `@art-md/serializer` (2026-12-31)
+
+- Clean: 5/5 captured, 5/5 described, 3/3 entity descriptions, zero tags. L3 renders all.
+- One link target problem (shared with cross-cutting): `{@link @art-md/constructs:serializer#ConstructSerializerFactory}` in serializer config source points at a symbol that lives in `constructs/src/constructs/types.ts` — currently undocumented in any entity (see D3 below), and there is no `serializer` entity in `@art-md/constructs` to resolve against.
+
+### Round 5 — `@art-md/codec` (2026-12-31)
+
+- Clean: 3/3 captured/described, entity description present, 5 link tokens all resolve to existing symbols (including `ArtCodec` — whose _target page anchor_ is dead per Round 1 L3, the referring links themselves are well-formed).
+
+### Cross-cutting corrections (classified, fix stage = after this audit)
+
+1. `[ext]` **Interface JSDoc drop (L2)** — diagnosed 2026-12-31, plumbing fix in `@purrception/lang-ts-extract` (see parking lot).
+2. `[render]` **Interface render filter (L3)** — `isTypeDeclaration` (`kind === 'type'` only) excludes interfaces from type sections in `@noodlestan/purrfiles-entities` helpers (and possibly `TypesSection` downstream). Either include interfaces in the helper/render chain, or the sequenced interface→`type` conversion in art-md bypasses both 1+2. Decide at fix stage; currently interfaces are invisible on the site.
+3. `[purrfiles]` **Arrow-const JSDoc drop (L2)** — 4 construct parser factories (Round 2). Diagnose the variable-statement path at fix stage.
+4. `[purrfiles]` **Constants files outside types extraction (L2)** — `BLOCK_TYPES` (Round 3). Widen types-file resolution or move the const in-place.
+5. `[in-place]` **Stale link token** — `@art-md/primitives:context#ParseContext` in parser source → `parser/context#ParseContext` (Round 3).
+6. `[in-place + website]` **Decided D3 not built** — registries (`constructs/src/constants.ts`: `FACTORIES`, `CONSTRUCT_PARSERS`, `CONSTRUCT_SERIALIZERS`, …) and contract types (`constructs/src/constructs/types.ts`: `Construct`, `ConstructParserFactory`, `ConstructSerializerFactory`, …) are captured by no entity and absent from the constructs package page, despite D3 deciding them as package-index sections. Needs extraction scope for those two files + package-page sections. (Note two more `interface`s there: `BlockConstructMap`, `InlineConstructMap`.)
+7. `[note]` Bare-name link ambiguity (`config#…`) resolves by merge order today; keyed expressions are the durable form — reconciles with the symbol-links plan's resolver follow-up.
+
 ## Open Questions
 
 1. ~~Who owns the interface-JSDoc drop?~~ **RESOLVED** — parked as a purrception fix in the workspace parking lot; our corrective action is the interface→type conversion (see Corrections), so this plan does not wait on it.
-2. **Public surface:** should non-re-exported modules (`helpers`, `context`) appear in the public docs, or should extraction follow `src/index.ts` exports? (Affects every package, so decide once — cross-cutting round.)
-3. **The `serializer/context` casualty** — expected page state for the L3 pass: the package page lists `context` once (parser's), and `SerializeContext` / `SerializerContextData` / `createSerializeContext` render nowhere. Confirm on the rendered site.
-4. **L3 pending:** primitives package page module list (expected 8 unique names), the 5 interface symbols' absence on their type sections, and whether function sections show any param/return rows (expected: none).
+2. **Public surface:** non-re-exported modules (`helpers`, both `context`s) render as qualified module pages today; the remaining scope question is the decided-but-unbuilt D3 (registries/contract types as package-index sections, correction 6 above) — decide its implementation timing at the fix stage, not the publish/scope principle.
+3. ~~**The `serializer/context` casualty**~~ **RESOLVED 2026-12-31** — both context modules render at `parser/context` / `serializer/context` with their full symbol families (Round 1 L3 close-out); the package page lists 9 names.
+4. ~~**L3 pending**~~ **RESOLVED 2026-12-31** — primitives L3 confirmed: 9/9 pages, the 5 interfaces absent from type sections (L2 drop + L3 kind filter, corrections 1–2), and no param/return rows (no tags authored — L1 choice). Parser tags do render (Round 3).

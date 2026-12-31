@@ -2,7 +2,7 @@
 
 **ID:** `optimize-tests-update-knowledge`
 
-**Status:** `DRAFT`
+**Status:** `READY`
 
 **Template:** `.agents/domains/plans/templates/plan.tart`
 
@@ -66,7 +66,7 @@ Audit and redesign the test suite for `cli/workspace/src`. Update architecture k
 
 ### Next
 
-Plan iterations (commit blueprints, instructions mode) for `audit-test-coverage`, `update-command-knowledge`, `rewrite-run-command-tests`, and `remap-layers-redesign-tests`; then write instructions and delegate `audit-test-coverage` first.
+Instructions are READY for `audit-test-coverage`, `update-command-knowledge`, `rewrite-run-command-tests`, and `remap-layers-redesign-tests`; delegate `audit-test-coverage` first.
 
 ### Blockers
 
@@ -122,22 +122,24 @@ All steps MUST pass. No `it.todo()` tests may remain.
 
 | Iteration / Instructions                           | Status  |
 | -------------------------------------------------- | ------- |
-| Iteration: Audit Test Coverage                     | `DRAFT` |
-| Iteration: Update Command Knowledge                | `DRAFT` |
-| Iteration: Rewrite Run Command Tests               | `DRAFT` |
-| Iteration: Remap Layers and Redesign Test Strategy | `DRAFT` |
+| Iteration: Audit Test Coverage                     | `READY` |
+| Iteration: Update Command Knowledge                | `READY` |
+| Iteration: Rewrite Run Command Tests               | `READY` |
+| Iteration: Remap Layers and Redesign Test Strategy | `READY` |
 
 ### Iteration: Audit Test Coverage
 
 **Id:** `audit-test-coverage`
 
-**Status:** `DRAFT`
+**Status:** `READY`
 
 **Purpose:** Identify overlap, gaps, and deviations in the test suite.
 
 **Description:** Scan all `.test.ts` files for overlap between layers, list non-test-helper imports, list locally declared mock helpers, identify untested units, flag performance issues, and record deviations from established patterns. Produce `plan__test-coverage-audit.md` as a living attachment.
 
-**Instructions:** `./plan-optimize-tests-update-knowledge/instructions/audit-test-coverage.md`
+**Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `./instructions/audit-test-coverage.md`
 
 **Changes:**
 
@@ -183,9 +185,9 @@ Produce audit attachment `plan__test-coverage-audit.md` covering:
 
 #### Commits:
 
-| ID                    | Repository / Checkout / Branch       | Policy       | Hash | Status  |
-| --------------------- | ------------------------------------ | ------------ | ---- | ------- |
-| `audit-test-coverage` | Art Work / `$ART_WORKS` / `building` | `AUTONOMOUS` |      | `DRAFT` |
+| ID                    | Repository / Checkout / Branch    | Policy       | Hash  | Status        |
+| --------------------- | --------------------------------- | ------------ | ----- | ------------- |
+| `audit-test-coverage` | Art Works / `$ART_WORKS` / `main` | `AUTONOMOUS` | (TBD) | `PLACEHOLDER` |
 
 ##### Commit: `audit-test-coverage`
 
@@ -199,13 +201,15 @@ docs(tests): audit test coverage, overlap, and gaps
 
 **Id:** `update-command-knowledge`
 
-**Status:** `DRAFT`
+**Status:** `READY`
 
 **Purpose:** Sync `cli/workspace/knowledge/commands.md` with current implementation.
 
 **Description:** Review all implemented commands against `commands.md`. Update BDD scenarios, edge cases, and implementation status. Remove stale references. Ensure commands.md accurately reflects the current command surface.
 
-**Instructions:** `./plan-optimize-tests-update-knowledge/instructions/update-command-knowledge.md`
+**Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `./instructions/update-command-knowledge.md`
 
 **Changes:**
 
@@ -223,9 +227,9 @@ In `$ART_WORKS/cli/workspace/knowledge/commands.md`:
 
 #### Commits:
 
-| ID                         | Repository / Checkout / Branch       | Policy       | Hash | Status  |
-| -------------------------- | ------------------------------------ | ------------ | ---- | ------- |
-| `update-command-knowledge` | Art Work / `$ART_WORKS` / `building` | `AUTONOMOUS` |      | `DRAFT` |
+| ID                         | Repository / Checkout / Branch    | Policy       | Hash  | Status        |
+| -------------------------- | --------------------------------- | ------------ | ----- | ------------- |
+| `update-command-knowledge` | Art Works / `$ART_WORKS` / `main` | `AUTONOMOUS` | (TBD) | `PLACEHOLDER` |
 
 ##### Commit: `update-command-knowledge`
 
@@ -239,13 +243,15 @@ docs(architecture): sync commands.md with current implementation
 
 **Id:** `rewrite-run-command-tests`
 
-**Status:** `DRAFT`
+**Status:** `READY`
 
 **Purpose:** Simplify `run*` command tests to focused orchestration tests.
 
 **Description:** Rewrite `runCheckoutRun.test.ts` and other `run*` command tests to validate orchestration only: argument parsing, checkout matching, iteration, delegating to `do*` ops, and reporting. Mock the `do*` layer and git state. No git fixtures. Update the audit attachment with before/after comparison.
 
-**Instructions:** `./plan-optimize-tests-update-knowledge/instructions/rewrite-run-command-tests.md`
+**Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `./instructions/rewrite-run-command-tests.md`
 
 **Changes:**
 
@@ -280,9 +286,9 @@ In `$ART_WORKS/cli/workspace/src/commands/*/*.test.ts` (run command tests):
 
 #### Commits:
 
-| ID                          | Repository / Checkout / Branch       | Policy       | Hash | Status  |
-| --------------------------- | ------------------------------------ | ------------ | ---- | ------- |
-| `rewrite-run-command-tests` | Art Work / `$ART_WORKS` / `building` | `AUTONOMOUS` |      | `DRAFT` |
+| ID                          | Repository / Checkout / Branch    | Policy       | Hash  | Status        |
+| --------------------------- | --------------------------------- | ------------ | ----- | ------------- |
+| `rewrite-run-command-tests` | Art Works / `$ART_WORKS` / `main` | `AUTONOMOUS` | (TBD) | `PLACEHOLDER` |
 
 ##### Commit: `rewrite-run-command-tests`
 
@@ -296,13 +302,15 @@ test(commands): rewrite run tests as focused orchestration tests
 
 **Id:** `remap-layers-redesign-tests`
 
-**Status:** `DRAFT`
+**Status:** `READY`
 
 **Purpose:** Document the operation/git/scan layers and redesign mocking boundaries.
 
 **Description:** Create architecture knowledge files for operations, git, and scan layers. Redesign the test strategy: git fixtures only where directly testing git integration or where mocking would be more costly than fixtures. Design mock patterns for groups of related tests.
 
-**Instructions:** `./plan-optimize-tests-update-knowledge/instructions/remap-layers-redesign-tests.md`
+**Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `./instructions/remap-layers-redesign-tests.md`
 
 **Changes:**
 
@@ -349,12 +357,12 @@ test(commands): rewrite run tests as focused orchestration tests
 
 #### Commits:
 
-| ID                       | Repository / Checkout / Branch       | Policy       | Hash | Status  |
-| ------------------------ | ------------------------------------ | ------------ | ---- | ------- |
-| `remap-operations-layer` | Art Work / `$ART_WORKS` / `building` | `AUTONOMOUS` |      | `DRAFT` |
-| `remap-git-layer`        | Art Work / `$ART_WORKS` / `building` | `AUTONOMOUS` |      | `DRAFT` |
-| `remap-scan-layer`       | Art Work / `$ART_WORKS` / `building` | `AUTONOMOUS` |      | `DRAFT` |
-| `redesign-test-strategy` | Art Work / `$ART_WORKS` / `building` | `AUTONOMOUS` |      | `DRAFT` |
+| ID                       | Repository / Checkout / Branch    | Policy       | Hash  | Status        |
+| ------------------------ | --------------------------------- | ------------ | ----- | ------------- |
+| `remap-operations-layer` | Art Works / `$ART_WORKS` / `main` | `AUTONOMOUS` | (TBD) | `PLACEHOLDER` |
+| `remap-git-layer`        | Art Works / `$ART_WORKS` / `main` | `AUTONOMOUS` | (TBD) | `PLACEHOLDER` |
+| `remap-scan-layer`       | Art Works / `$ART_WORKS` / `main` | `AUTONOMOUS` | (TBD) | `PLACEHOLDER` |
+| `redesign-test-strategy` | Art Works / `$ART_WORKS` / `main` | `AUTONOMOUS` | (TBD) | `PLACEHOLDER` |
 
 ##### Commit: `remap-operations-layer`
 

@@ -365,7 +365,7 @@ None.
 
 ### Follow Ups
 
-- Deploy the Art MD Website.
+- Deploy the Art MD Website. **DONE** — production live at `https://art-md.noodlestan.org` (2026-12-31, 40 pages incl. qualified `parser/context` / `serializer/context` routes).
 - Distribute versioned `meta.json` with each `@art-md/parser` release and pin it in consumers — Plan: Distribute Meta JSON. **DONE** — plan completed, fetched pins live in `meta-docs.config.mts`.
 
 ### Feedback

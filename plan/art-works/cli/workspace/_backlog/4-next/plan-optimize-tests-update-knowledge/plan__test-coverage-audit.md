@@ -314,11 +314,48 @@ same-stem test for 89 of them; the 19 rows above are the remainder.
 
 ### Iteration 3 (`rewrite-run-command-tests`) - before/after
 
-Not yet executed at audit time. Iteration 3 appends its before/after comparison here (see the
-plan's Iteration 3 changes): which run tests were simplified and how many git fixture setups
-were eliminated. Baseline for the primary target, measured in this audit:
-`src/commands/checkouts/runCheckoutsRun.test.ts` - 164 lines, 6 cases, 14 git fixture calls
-(~2.3 per case), plus a full workspace context and record fixtures per case.
+Executed: all five `run*` suites rewritten to mocked-boundary orchestration tests with zero
+git fixture setups (`makeGit*` / `advance*ByOneCommit` calls: 0 in every file). Shared pattern:
+module-mock the record loaders, `hydrateStoreFromRecords`, and `scanCheckoutState` (identity,
+with the scan carried by the checkout fixture), pre-populate `ctx.store` via
+`makeCheckoutFixture`, and spy the `do*` operations. Real command execution remains covered
+without git fixtures in `doCheckoutRun.test.ts`.
+
+| File                                             | Before (lines / cases / git calls) | After (lines / cases / git calls) |
+| ------------------------------------------------ | ---------------------------------- | --------------------------------- |
+| `src/commands/checkouts/runCheckoutsRun.test.ts` | 164 / 6 / 14 (~2.3 per case)       | 166 / 6 / 0                       |
+| `src/commands/pull/runPull.test.ts`              | 91 / 3 / 6                         | 124 / 4 / 0                       |
+| `src/commands/push/runPush.test.ts`              | 98 / 3 / 6                         | 124 / 4 / 0                       |
+| `src/commands/sync/runSync.test.ts`              | 222 / 8 / 24 (3.0 per case)        | 169 / 8 / 0                       |
+| `src/commands/sanity/runSanity.test.ts`          | 448 / 17 / 51 (3.0 per case)       | 186 / 8 / 0                       |
+
+Git fixture setups eliminated across the five files: 101 calls (plus the record-fixture and
+bare-repo setups they entailed). The five suites together now run in ~0.2s. Line counts for
+`runCheckoutsRun` / `runPull` / `runPush` did not shrink because the module-mock boilerplate
+(5-7 `vi.mock` blocks plus store-population helpers) replaces the fixture-setup lines; the
+~60-line target assumed passing a pre-built `Checkout[]` directly, which the current
+`ctx.store`-based handler API does not support.
+
+Coverage changes at the `run*` layer (all preserved behaviour remains covered at its owning
+layer):
+
+- `runPull` / `runPush`: added dirty / not-cloned gate cases (previously untested at command
+  level); file-existence assertions replaced by `do*` delegation assertions.
+- `runSync`: dropped the stale-tracking-ref case (git-layer behaviour); replaced the
+  workspace-pull-failure case (logic inside `syncWorkspaceCheckout`, covered there) with
+  checkout pull-failure-skips-push, which `runSync` itself owns and previously lacked.
+- `runSanity`: 17 cases reduced to 8 run-level wiring/report cases (report order, `--auto`
+  delegation, `--refetch` pass-through, dirty / not-cloned / behind-workspace report
+  surfacing, workspace-issue filtering, extraneous report). Dropped cases duplicate
+  scan-state derivation (`scanCheckoutState.test.ts`, `createCheckoutScan.test.ts`), push
+  gating (`syncCheckouts.test.ts`), and workspace sync (`syncWorkspaceCheckout.test.ts`),
+  which retain their own tests.
+- `runCheckoutsRun`: the `doCheckoutRun` mock mirrors the real operation's logging contract
+  (pending/success, not-cloned failure, exit-code failure); real execution remains covered in
+  `doCheckoutRun.test.ts`.
+
+Suite totals after Iteration 3: 91 test files, 352 tests, all passing (was 359; net -7 is the
+`runSanity` de-duplication above, offset by the new `runPull` / `runPush` gate cases).
 
 ### Iteration 4 (`remap-layers-redesign-tests`) - redesign decisions
 

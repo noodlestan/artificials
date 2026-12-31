@@ -66,7 +66,7 @@ Audit and redesign the test suite for `cli/workspace/src`. Update architecture k
 
 ### Next
 
-`audit-test-coverage` and `update-command-knowledge` are DONE. Next: delegate `rewrite-run-command-tests`, then `remap-layers-redesign-tests`.
+`audit-test-coverage`, `update-command-knowledge`, and `rewrite-run-command-tests` are DONE. Next: delegate `remap-layers-redesign-tests`.
 
 ### Blockers
 
@@ -124,7 +124,7 @@ All steps MUST pass. No `it.todo()` tests may remain.
 | -------------------------------------------------- | ------- |
 | Iteration: Audit Test Coverage                     | `DONE`  |
 | Iteration: Update Command Knowledge                | `DONE`  |
-| Iteration: Rewrite Run Command Tests               | `READY` |
+| Iteration: Rewrite Run Command Tests               | `DONE`  |
 | Iteration: Remap Layers and Redesign Test Strategy | `READY` |
 
 ### Iteration: Audit Test Coverage
@@ -243,7 +243,7 @@ docs(architecture): sync commands.md with current implementation
 
 **Id:** `rewrite-run-command-tests`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Simplify `run*` command tests to focused orchestration tests.
 
@@ -286,9 +286,9 @@ In `$ART_WORKS/cli/workspace/src/commands/*/*.test.ts` (run command tests):
 
 #### Commits:
 
-| ID                          | Repository / Checkout / Branch    | Policy       | Hash  | Status        |
-| --------------------------- | --------------------------------- | ------------ | ----- | ------------- |
-| `rewrite-run-command-tests` | Art Works / `$ART_WORKS` / `main` | `AUTONOMOUS` | (TBD) | `PLACEHOLDER` |
+| ID                          | Repository / Checkout / Branch    | Policy       | Hash      | Status      |
+| --------------------------- | --------------------------------- | ------------ | --------- | ----------- |
+| `rewrite-run-command-tests` | Art Works / `$ART_WORKS` / `main` | `AUTONOMOUS` | `84f91b3` | `COMMITTED` |
 
 ##### Commit: `rewrite-run-command-tests`
 

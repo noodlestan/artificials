@@ -63,7 +63,7 @@ Add the two entry points to `@art-rooms/poc`, mirroring `$ART_WORKSPACE_CLI` clo
 
 ## Scope
 
-The two commands against the running opencode service (discovered locally, or explicit remote URL), room-scoped addressing with implicit rooms. No room management (`list rooms`, create/delete), no cross-room sends, no multi-manager adapters, no publish.
+The two commands against the running opencode service (discovered locally, or explicit remote URL), a single constant internal room, and identities held in memory by the long-running process. No room management (`list rooms`, create/delete), no cross-room sends, no multi-manager adapters, no publish.
 
 ## Iterations
 
@@ -96,6 +96,7 @@ Iteration detail below is provisional. This plan is fully planned only after Pla
 - Create `src/config/` (`defineConfig`, types, loader): attach configuration — service registration file path override, remote `--server` URL plus credentials from environment, expected version defaulting to the client pin, default room `main`.
 - Create `src/private/context/createCommandContext.ts` mirroring the workspace CLI: logger (`@art-lib/logger`), operations log (`@art-lib/operations`), config, and the opencode client.
 - Create `src/private/opencode/` implementing the Client Wrapper Specification in `$ART_ROOMS_POC/knowledge/design/opencode.md`: `Service.discover()` attach with `server.info()` version verification (never spawn/stop the shared service); paginated `session.list` with `session.get` verification; `session.create` with agent/model/metadata/location; `session.prompt` delivery with caller idempotency id, correlation metadata, and steer/`--queue` delivery; processing confirmation via inbox/message/event signals; structured error mapping.
+- Implement the long-running process: started explicitly or lazily on first CLI invocation, loopback endpoint for thin CLI clients, in-memory identity registry seeded at attach and extended at creation; the process never launches an opencode server.
 - Verify delivery end-to-end against the discovered running service with a probe session in a scratch directory (create with agent/model/metadata, deliver, confirm execution, remove, verify gone); the expected surface is documented in `$ART_ROOMS_POC/knowledge/design/opencode.md`.
 - Scaffold `src/commands/send-envelope/runSendEnvelope.ts` and `src/commands/list-identities/runListIdentities.ts` stubs wired through the context.
 - Mirror the workspace build surface: `src/globals.d.ts` declaring `__BUILD_VERSION__`; `build.config.mjs` with entry points `src/index.ts` and `src/config/index.ts`, the version define, and the types post-build step; `tsconfig.types.json`; and the `./config` subpath export in `package.json` (`types` + `import` to `dist/config/`). Organise helpers under `src/private/` (`context/`, `opencode/`, `present/`).
@@ -134,17 +135,17 @@ build(rooms-poc): Add commander index, config, context, and opencode client.
 
 **Status:** `DRAFT`
 
-**Purpose:** `list identities` returns the identities known in the addressed room.
+**Purpose:** `list identities` returns the process registry: who can I talk to from here.
 
-**Description:** Implement the command over the client wrapper: list sessions, keep the addressed room's `envelope:{room}:{identity}` titles, map to identity objects.
+**Description:** Implement the command over the wrapper's in-memory registry: seeded from matching sessions at attach, extended at creation, mapped to identity objects.
 
 **Instructions Mode:** `INSTRUCTIONS_INLINED_IN_ITERATION`
 
 **Changes:**
 
-- Implement `runListIdentities`: resolve room (default `main`), list sessions via the wrapper, filter by the room-qualified title convention, map to `{identity, room, agent, model, sessionId, lastActivity}` (agent/model from session fields when present; never fabricate).
+- Implement `runListIdentities` as a thin client of the process: read the in-memory registry, map entries to `{identity, room, agent, model, sessionId, lastActivity}` (agent/model from session fields when present; never fabricate).
 - Output: `--json` prints one JSON array; otherwise a human-readable table.
-- Colocated unit tests with a mocked client wrapper: title parsing, room filtering, activity mapping, empty room.
+- Colocated unit tests with a mocked client wrapper: registry seeding, activity mapping, empty registry.
 
 **Dependencies:**
 
@@ -162,7 +163,7 @@ build(rooms-poc): Add commander index, config, context, and opencode client.
 
 **Message:**
 
-build(rooms-poc): Implement `list identities` scoped to a room.
+build(rooms-poc): Implement `list identities` from the process registry.
 
 ### Iteration: 3 — send-envelope
 
@@ -170,7 +171,7 @@ build(rooms-poc): Implement `list identities` scoped to a room.
 
 **Status:** `DRAFT`
 
-**Purpose:** `send envelope` delivers to an existing or newly created receiver session in the addressed room and returns its identity object.
+**Purpose:** `send envelope` delivers to a registered or newly created receiver session and returns its identity object.
 
 **Description:** Implement resolve-or-create, model-parameter mapping, delivery, rollback on failure, and the stdout envelope log line.
 
@@ -178,8 +179,8 @@ build(rooms-poc): Implement `list identities` scoped to a room.
 
 **Changes:**
 
-- Implement `runSendEnvelope`: validate `--to`/`--from`/`--content` (content from value or stdin `-`), resolve `--room` (default `main`), `--report-to` defaults to `--from` (carried in content; the tool does not inject envelope XML).
-- Resolve the receiver in the room via the title convention; if absent, create the session with title `envelope:{room}:{identity}`, mapping `--model <provider/model>` to `{providerID, id}` and `--variant` to `variant` on create.
+- Implement `runSendEnvelope`: validate `--to`/`--from`/`--content` (content from value or stdin `-`), `--report-to` defaults to `--from` (carried in content; the tool does not inject envelope XML).
+- Look up the receiver in the in-memory registry; if absent, create the session with title `envelope:{room}:{identity}` (room is the process's constant internal room), register the new identity, mapping `--model <provider/model>` to `{providerID, id}` and `--variant` to `variant` on create.
 - Deliver the content as a text-part message via the resolved transport; on delivery failure after creation, best-effort delete the created session.
 - Return the identity object (`created` true only when this invocation created the session); print the one-line envelope log to stdout.
 - Colocated unit tests with a mocked client: existing receiver, create-on-miss, model mapping, rollback on delivery failure.
@@ -217,7 +218,7 @@ build(rooms-poc): Implement `send envelope` with resolve-or-create delivery.
 **Changes:**
 
 - Implement the result contract in both commands: `--json` prints exactly one `{ok, identity}` or `{ok, error: {code, message}}` object; map failures to `UNKNOWN_IDENTITY`, `INVALID_MODEL`, `INVALID_PARAMS`, `SESSION_START_FAILED`, `DELIVERY_FAILED`, `SERVER_ERROR`; non-zero exit on error.
-- Add `test/` integration: attach to the running service, `send envelope` to a new identity in a scratch directory, confirm the message is processed, `list identities` shows it in the room (not in another room), delete the probe session.
+- Add `test/` integration: start the process once, `send envelope` to a new identity in a scratch directory via a CLI invocation, confirm processing, confirm a second invocation lists it from the same registry, restart the process and confirm re-seeding at attach, delete the probe session.
 - Update `knowledge/design/opencode.md` with the resolved transport; run package `npm run ci`, root lint, and `commons-peer-cli check` on `$ART_ROOMS`.
 
 **Dependencies:**
@@ -321,6 +322,7 @@ All steps MUST pass.
 
 - **Mirror the workspace CLI closely** — commander index/layout, command context, and the pinned Art Lib dependencies listed in iteration 1; deviations need a recorded reason.
 - **Attach via discovery** — the wrapper implements the verified `@opencode/client` specification against the running service; it never spawns, replaces, or stops the shared service.
+- **Long-running process, in-memory registry** — CLI commands are thin clients of the process; identities are derived at creation/attach and held in memory only (lost on restart); the room is a constant internal detail, not a CLI parameter; launching an opencode server is out of PoC scope.
 
 ### Knowledge to Update
 

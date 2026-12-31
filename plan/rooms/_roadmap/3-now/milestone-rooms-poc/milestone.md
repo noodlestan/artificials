@@ -66,7 +66,7 @@ Deliver a working Rooms PoC: `send envelope` resolves a session identity, create
 
 ## Scope
 
-PoC only: the tool's command surface against one opencode server, with identities derived from the server and envelopes logged to stdout. No multi-manager adapters, no web UI, no publish.
+PoC only: the tool's command surface against one running opencode service, with identities held in memory by the long-running process and envelopes logged to stdout. No multi-manager adapters, no web UI, no publish.
 
 ## Phases
 
@@ -159,7 +159,7 @@ Package-level `npm run ci` applies once the package exists.
 ### Decisions
 
 - **Opencode first, contract neutral** — opencode is the only backend for the PoC; envelope semantics are not re-implemented by the tool.
-- **Stateless script over a daemon** for the MVP; a persistent CLI is only justified later by caching, history, or non-opencode backends.
+- **Long-running process, in-memory state** — the PoC process attaches to the running opencode service, tracks identities in memory (derived at creation/attach, lost on restart), and uses a single constant internal room; no database, no web UI, no server launching.
 
 ### Knowledge to Update
 

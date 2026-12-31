@@ -80,13 +80,15 @@ Iteration detail below is planned from the verified wrapper specification; refin
 
 **Id:** `client-foundation`
 
-**Status:** `DRAFT`
+**Status:** `READY`
 
 **Purpose:** The CLI skeleton mirrors the workspace CLI and can reach an opencode server, with the prompt transport resolved.
 
 **Description:** Add runtime dependencies, commander index, options, config, command context, and the opencode client wrapper; resolve and verify message delivery against the running server version.
 
-**Instructions Mode:** `INSTRUCTIONS_INLINED_IN_ITERATION`
+**Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `./instructions/client-foundation.md`
 
 **Changes:**
 

@@ -63,9 +63,57 @@ Add a `constructs` entity kind (with its parts) to the purrfiles model and extra
 ::READ `$ART_MD_PLANNING/_backlog/4-next/plan-constructs-co-location/plan.md` (Plan) — The gating refactor and its inventory outcome.
 ::READ `$NO_COMPLY/apps/standard-ui-demo/src/app/screens/ApiScreen/pages/ApiEntityPage/ApiEntityPage.tsx` (Reference) — The per-entity-kind granularity being matched.
 
+## Draft IA: Constructs Documentation
+
+**Status:** `DRAFT` for decision (2026-12-31). Extractor design is not committed until the decisions below are taken. Evidence: live route audit of the just-republished site (70 pages; doubled segments such as `/docs/api/art-md/codec/codec/module/codec/`, directory fragments `factory`/`parser`/`serializer` listed as peer modules, part pages colliding on bare names so only `Document` and `FieldBlock` render part children).
+
+### Principles
+
+- **Entry-surface-driven extraction** — entities follow the package entry's public exports, not a filesystem walk. `src/private/` and `src/test/` are never extracted; directory fragments (`factory`, `parser`, `serializer` as bare names) are never entities.
+- **One construct directory = one construct entity** — the co-located `src/constructs/{construct}/` directory is the unit of documentation; its `factory`/`parser`/`serializer` subdirectories are facets (parts), present only where implemented.
+- **Keyed identity everywhere** — ids are `{package}:{kind}:{name}` (below); routes derive from ids, never from bare file or directory names.
+- **Symbol anchors preserved** — symbols keep `#symbol` fragments on their owning entity page, so existing `{@link …}` description links keep resolving.
+
+### Target routes (Option A, recommended)
+
+| Route                                        | Page                                                                                                                   |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `/docs/api/{ns}/{pkg}/`                      | Package index: constructs, modules, registries/constants, contract types                                               |
+| `/docs/api/{ns}/{pkg}/{construct}/`          | Construct page: record type + factory, with `Factory` / `Parser` / `Serializer` part sections (only implemented parts) |
+| `/docs/api/{ns}/{pkg}/{module}/`             | Module page (non-construct packages; named public modules such as `helpers` in constructs)                             |
+| `/docs/api/{ns}/{pkg}/{construct}/#{symbol}` | Symbol anchor on its construct (or module) page                                                                        |
+
+Examples: `/docs/api/art-md/constructs/FieldBlock/` (one page for the construct, parts as sections), `/docs/api/art-md/parser/parse/`, `/docs/api/art-md/codec/codec/` replaced by `/docs/api/art-md/codec/` package page with its module listed once — no doubled segments, no `module/` infix, no fragment pages.
+
+### Entity kinds and ids
+
+- **construct** (new kind) — one per co-located construct directory; carries nested `parts: [{ kind: 'factory' | 'parser' | 'serializer', symbols }]`, presence by implementation (`Tag`: factory only; `Document`: no parser part; `NaturalExpression` parser part is its from-node helper).
+- **module** (existing) — `ENTITY_TYPES` today; retained for `primitives`, `parser`, `serializer`, `codec`, and named public modules inside a constructs package.
+- **symbol** (nested) — public functions/types/constants listed under their construct part or module; addressed by page anchor, not own route.
+- Ids: `@art-md/constructs:construct:FieldBlock`, `@art-md/constructs:part:FieldBlock.factory`, `@art-md/parser:module:parse`, symbol links as `{@link @art-md/constructs:construct:FieldBlock#createFieldBlock}`-style qualified targets (extending the qualified-link form already used cross-package).
+
+### Options considered
+
+- **A. Construct page with part sections (recommended)** — reader's unit is the construct; parts are facets with anchored sections. Fewest pages, no fragment or collision surface, asymmetry (`Tag`) handled naturally. Cost: part symbols share one long page (mitigated by section anchors and sidebar).
+- **B. Part pages flat** — `/​{construct}/{part}/` pages per implemented part. Uniform entity model and deep-linkable parts, but page explosion (up to 3 pages per construct) and the bare-name collision risk returns unless routes are construct-prefixed.
+- **C. Symbol-first flat** — every public symbol its own route. Maximum deep-linking, but loses construct cohesion and multiplies pages far beyond the construct count; rejected unless readers demand per-symbol URLs.
+
+### Open decisions
+
+- **D1. URL naming** — verbatim names (`FieldBlock`, `buildDocument`, matching today's routes and symbol names) vs kebab-case slugs (`field-block`). Recommendation: verbatim; deterministic, no slug table, least churn.
+- **D2. Parts as sections vs pages** — Option A vs B above. Recommendation: A.
+- **D3. Cross-cutting public files in a constructs package** — `helpers/` (public `createArtDocumentFromNode`) as a normal module page; registries (`src/constants.ts`) and contract types (`src/constructs/types.ts`) as sections on the package index rather than module pages. Recommendation: as stated.
+- **D4. Namespace segment** — keep `{ns}` (`art-md`) and generate a namespace index (today `/docs/api/art-md/` 404s), vs drop the segment in the new scheme. Recommendation: keep (future scopes) + generate the index.
+
+### Implications if A is decided
+
+- **Model (`$ENTITIES`)** — widen `ENTITY_TYPES` with `construct`; meta-service queries by package+kind; `{@link …}` resolution for construct/part/symbol targets; keyed ids replace bare-name dedupe everywhere (the collision fix).
+- **Extract (`$EXTRACT`)** — a `constructExtractor` (root `src/constructs/`; discovers construct directories; parts by subdirectory presence; symbols from each part filtered to entry-reachable public exports) composed alongside `createModuleEntityExtractor` in an installable per-package pipeline (entry point + provider list), so a future construct package publishes its own docs without `art-md`-specific scripts.
+- **Rendering (`$ART_MD_WEB`)** — construct page template (record type + part sections) beside the existing module template; routes derived from entity ids; sidebar/search consume kinds once stable.
+
 ## Scope
 
-The model and extractors change in `$PURRFILES`, extraction re-runs in `$ART_MD`, and the website renders the result. The construct kind's shape (construct vs parts granularity, routing hierarchy) is an IA decision taken after the co-location refactor lands; nothing in this plan pre-empts it.
+The model and extractors change in `$PURRFILES`, extraction re-runs in `$ART_MD`, and the website renders the result. The construct kind's shape follows the Draft IA above once its decisions are taken; until then no extractor design in this plan is committed. The keyed-id fix is not gated on the IA choice.
 
 ### (Scope) Package: Purrfiles Entities
 
@@ -126,7 +174,7 @@ Executed from `$WORKSPACE/`. Model and extractor work happens in `$PURRFILES` on
 
 ### Next
 
-Draft only — no iterations, instructions, or commit blueprints yet; the earlier placeholder iterations were dropped in this rescope. Next: land Plan: Constructs Co-Location, define the constructs docs IA against the co-located layout, then contextualise and draft the iterations with `write-plan` (model first — keyed ids included — extractors and pipeline second, meta re-run third, rendering last), then delegate.
+Draft only — no iterations, instructions, or commit blueprints yet; the earlier placeholder iterations were dropped in this rescope. The Draft IA above is captured for decision (D1–D4). Next: decide the IA, then contextualise and draft the iterations with `write-plan` (model first — keyed ids included — extractors and pipeline second, meta re-run third, rendering last), then delegate.
 
 ## Coordination
 

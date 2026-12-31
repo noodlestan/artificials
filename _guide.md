@@ -20,6 +20,7 @@ _records/           — project, repository, license, dependencies, scaffolders,
 plan/rooms/             — Art Rooms planning package (roadmap, backlog)
 plan/artificials-web/   — Artificials Web planning package (roadmap, backlog)
 plan/md/                — Art MD planning package (roadmap, backlog)
+plan/js/                — Art JS planning package (roadmap, backlog)
 plan/art-works/         — Art Works planning package (roadmap, backlog)
 ```
 
@@ -30,6 +31,7 @@ plan/art-works/         — Art Works planning package (roadmap, backlog)
 | Art Rooms       | `plan/rooms/_guide.md`           |
 | Artificials Web | `plan/artificials-web/_guide.md` |
 | Art MD          | `plan/md/_guide.md`              |
+| Art JS          | `plan/js/_guide.md`              |
 | Art Works       | `plan/art-works/_guide.md`       |
 
 ## Records Management

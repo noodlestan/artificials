@@ -20,16 +20,17 @@
 
 ## Path Variables
 
-| Variable                  | Resolved Path                                        | Purpose                                                                                             |
-| ------------------------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `$WORKSPACE`              | Current working directory                            | Workspace root directory                                                                            |
-| `$DOMAINS`                | `$WORKSPACE/.agents/domains`                         | Domain resources directory                                                                          |
-| `$ART_WORKS`              | Provided with prompt.                                | Art Work repository. Example: `$WORKSPACE/checkouts/art-works`                                      |
-| `$ART_WORKS_CLI_PLANNING` | `checkouts/artificials/plan/art-works/cli/workspace` | Art Workspace Cli planning trees in the Art Works planning package.                                 |
-| `$ART_WORKS_CLI`          | `$ART_WORKS/cli/workspace`                           | The Art Workspace Cli package.                                                                      |
-| `$ART_JS`                 | Provided with prompt.                                | Art JS repository (extract, validate, project art). Example: `$WORKSPACE/checkouts/art-js-planning` |
-| `$ART_LIB`                | Provided with prompt.                                | Art Lib repository (filesystem records adapter). Example: `$WORKSPACE/checkouts/art-lib-planning`   |
-| `$ART_MD`                 | Provided with prompt.                                | Art MD repository (primitives and codecs). Example: `$WORKSPACE/checkouts/art-md-planning`          |
+| Variable                  | Resolved Path                                        | Purpose                                                             |
+| ------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------- |
+| `$WORKSPACE`              | Current working directory                            | Workspace root directory                                            |
+| `$DOMAINS`                | `$WORKSPACE/.agents/domains`                         | Domain resources directory                                          |
+| `$ART_WORKS`              | Provided with prompt.                                | Art Work repository. Example: `$WORKSPACE/checkouts/art-works`      |
+| `$ART_WORKS_CLI_PLANNING` | `checkouts/artificials/plan/art-works/cli/workspace` | Art Workspace Cli planning trees in the Art Works planning package. |
+| `$ART_WORKS_CLI`          | `$ART_WORKS/cli/workspace`                           | The Art Workspace Cli package.                                      |
+| `$ART_JS`                 | `$WORKSPACE/checkouts/art-js`                        | Art JS repository (extract, validate, project art).                 |
+| `$ART_JS_PLANNING`        | `$WORKSPACE/checkouts/artificials/plan/js`           | Art JS planning package in the Artificials repository.              |
+| `$ART_LIB`                | `$WORKSPACE/checkouts/art-lib`                       | Art Lib repository (filesystem records adapter).                    |
+| `$ART_MD`                 | `$WORKSPACE/checkouts/art-md`                        | Art MD repository (primitives and codecs).                          |
 
 ## Summary
 
@@ -42,8 +43,8 @@ Make the Art Workspace Cli read and write `.art` files through the Art JS librar
 | Kind        | Path                                                                               | Role                                                                             |
 | ----------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
 | Parking Lot | `$ART_WORKS_CLI_PLANNING/_backlog/_parking-lot.md`                                 | Tracks short-term actionables, pending questions, and blockers.                  |
-| Whiteboard  | `$ART_JS/_backlog/whiteboard-art-records/whiteboard.md`                            | Chain coordination: vocabulary, integration contracts, and review turns.         |
-| Milestone   | `$ART_JS/_roadmap/3-now/milestone-art-records/milestone.md`                        | Art JS side of records: the record facade this CLI will consume.                 |
+| Whiteboard  | `$ART_JS_PLANNING/_backlog/whiteboard-art-records/whiteboard.md`                   | Chain coordination: vocabulary, integration contracts, and review turns.         |
+| Milestone   | `$ART_JS_PLANNING/_roadmap/1-done/milestone-art-records/milestone.md`              | Art JS side of records: the record facade this CLI will consume.                 |
 | Plan        | `$ART_LIB/_backlog/4-next/plan-add-fs-records-adapter/plan.md` (`READY`)           | Supplies `@art-lib/fs-records`: discovery, content read, content write.          |
 | Milestone   | `$ART_WORKS_CLI_PLANNING/_roadmap/3-now/milestone-art-work-cli-one/milestone.md`   | Current CLI milestone; its Phase 3 decompose work feeds into this one.           |
 | Plan        | `$ART_WORKS_CLI_PLANNING/_backlog/1-done/plan-art-work-cli-global-install/plan.md` | Holds the gated `refactor-config-semantics` iteration that consumes the adapter. |

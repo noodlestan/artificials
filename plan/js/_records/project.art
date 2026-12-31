@@ -1,0 +1,39 @@
+# Module
+
+## Project: Art JS
+
+**Purpose:** Plan and coordinate the Art JS project.
+
+**Description:** Planning artefacts for the Art JS implementation repository — libraries and tools for working with Art MD as a programming language, including records, resources, modules, programs, program builders, validators, projectors, language services, and related tooling.
+
+**Owner:** Project: Artificials
+
+**Author:** Noodlestan Collective
+
+**Repository:** Repository: Artificials
+
+**Code:** https://github.com/noodlestan/art-js
+
+**Resources:**
+
+- Package: Bundler
+- Package: Program
+- Package: Records
+- Package: Validator
+- Package: Bin
+- Package: Dev Server
+- Package: Language Server
+- Package: Tools
+- Package: Watcher
+
+**Keywords:**
+
+- art
+- markdown
+- ast
+
+**Private:** `false`
+
+**Management:** Planning is maintained in this package at plan/js/, using Workflow: Planning Work with one backlog per package, coordinating with Workflow: Roadmapping from one project-wide roadmap at `_roadmap/`.
+
+**License:** License: Noodlestan 2026 MIT

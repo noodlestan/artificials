@@ -4,7 +4,7 @@ WIP tracker, structured like the session parking lot: **ACTIONABLE** (in progres
 
 ## Ongoing
 
-- **Participate in the Art Records Whiteboard (owned by `ART_JS`)** — board at `$ART_JS/_backlog/whiteboard-art-records/whiteboard.md`; this project is the highest priority. Our blocking plan `plan-drop-kind-and-reword-claims` is `DONE` and `@art-md/constructs` is at `0.0.6`; the whiteboard still requires resolving the records API blockers before `ART_JS` delegates `implement-record-model`.
+- **Participate in the Art Records Whiteboard (owned by `ART_JS`)** — board at `checkouts/artificials/plan/js/_backlog/whiteboard-art-records/whiteboard.md`; this project is the highest priority. Our blocking plan `plan-drop-kind-and-reword-claims` is `DONE` and `@art-md/constructs` is at `0.0.6`; the whiteboard still requires resolving the records API blockers before `ART_JS` delegates `implement-record-model`.
 
 ---
 

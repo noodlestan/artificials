@@ -1,0 +1,15 @@
+{
+  "name": "art-js",
+  "description": "Planning artefacts for the Art JS project.",
+  "private": true,
+  "artDependencies": [
+    {
+      "type": "implementation",
+      "repository": "noodlestan/art-js",
+      "url": "https://github.com/noodlestan/art-js.git",
+      "roles": [
+        "primary"
+      ]
+    }
+  ]
+}

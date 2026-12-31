@@ -4,7 +4,7 @@ WIP tracker, structured like the session parking lot: **ACTIONABLE** (in progres
 
 ## ACTIONABLE
 
-- None.
+- **Publish both `primitives` `context` modules (correctness before Docs Sidebar)** — fix extractor `module` naming in `@noodlestan/purrfiles-extract` with qualified names (e.g. `parser/context` vs `serializer/context`) so the first-per-`package/type/name` dedupe in `apps/art-md-web/src/content.config.ts` (`readMeta`) no longer drops an entity. Today `/docs/api/art-md/primitives/context/` renders only `ParseContext`; `SerializeContext` is silently dropped. Hoisted 2026-12-31 from Plan: Non-Module Entities (the dedupe is a documented stopgap, not accepted). Route-shape consequences to settle when actioned: qualified names contain `/`, which the single-segment `[mod]` route and `moduleHref` must encode or join differently.
 
 ## PENDING
 
@@ -18,3 +18,4 @@ WIP tracker, structured like the session parking lot: **ACTIONABLE** (in progres
 
 - Fix `@purrception/lang-ts-extract`: interface JSDoc not extracted — evidence: art-md primitives has 5 `interface` symbols with source JSDoc but no `description` in `dist/meta.json` (type/function declarations extract fine). Code path: `purrfiles-extract/src/entities/Module/private/entityExtractor.ts` → `program.extractTypes()` → `checkouts/purrception/cli/lang-ts-extract/src/program-node/extractTypeFromDeclaration.ts` / `helpers/extractInterfaceDeclaration.ts`. → destined for the purrception backlog.
 - @art-md lock residue: 2 nested `node_modules/@art-md/*` copies remain (`cli/bin`, `tests/codec`) — out of Plan: Author Art MD Docs scope, see its Feedback; re-pin when those packages release.
+- Deploy the Art MD Website — deferred follow-up (also tracked in `milestone-art-md-hello-world` Follow Ups).

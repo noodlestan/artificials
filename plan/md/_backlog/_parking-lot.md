@@ -56,4 +56,9 @@ None.
 
 ## Follow-ups
 
-None.
+- **Vendor a fixture for `createModuleEntityExtractor.test.ts`** — a `purrfiles`-only clone fails the test because it reaches into `$ART_MD/libs/parser/src`; vendor the fixture tree in `purrfiles-extract` (as the construct extractor test now does under `src/entities/Construct/test/fixtures/`). Hoisted 2026-12-31 from Plan: Non-Module Entities.
+- **Raw-markdown list values in the `NaturalExpression` serializer** — a `NaturalExpression` carrying unparsed markdown in `value` with `type: 'list'` is silently dropped (`**Files:**` with nothing under it, reproduced 2026-12-30); lists must currently be built from `listItem` children. Decide whether the serializer needs a parse-the-value path. Hoisted 2026-12-31 from Plan: Ergonomic Factories API.
+- **Type-safe construct creation** — derive the name/generic/args triple of `ArtCodec.create` from the instance's configured factories with a mapped type, so mismatched calls cannot compile. Hoisted 2026-12-31 from Plan: Expose Construct Creation in Codec.
+- **Configured text rendering** — let registry entries carry `toText` so `codec.toText` dispatches to configured per-construct serializers instead of the structural walk. Hoisted 2026-12-31 from Plan: Expose Construct Creation in Codec.
+- **Config-derived filtering** — replace the hardcoded `Document` discard in the codec factory index with a filter derived from the configured factory list. Hoisted 2026-12-31 from Plan: Expose Construct Creation in Codec.
+- **Reconcile `ConstructFactory<T>` in `primitives`** — the unused `{ fromData(data) }` type vs the registry entry type (`ConstructFactoryFunction`/`ConstructFactoryEntry`): align or remove. Hoisted 2026-12-31 from Plan: Expose Construct Creation in Codec.

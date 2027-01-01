@@ -148,7 +148,7 @@ Execution occurs from `$WORKSPACE/`; implementation work happens in `$ART_WORKS`
 | Phase | Resource / Record                                                                                                             | Status   |
 | ----- | ----------------------------------------------------------------------------------------------------------------------------- | -------- |
 | 1     | Plan: Fix Sync Report States `_backlog/3-now/plan-fix-sync-report-states/plan.md`                                             | `READY`  |
-| 1     | Plan: Standalone Config and Init `_backlog/3-now/plan-standalone-config-and-init/plan.md`                                       | `READY`  |
+| 1     | Plan: Standalone Config and Init `_backlog/3-now/plan-standalone-config-and-init/plan.md`                                     | `READY`  |
 | 1     | Plan: Repo Discovery and Synthesized Records (create)                                                                         | (create) |
 | -     |                                                                                                                               |          |
 | 2     | Plan: Restructure Repo and Checkouts Commands (create) — absorbs `(create)` rows Replace Repo Command / Replace Clone Command | (create) |
@@ -159,7 +159,7 @@ Execution occurs from `$WORKSPACE/`; implementation work happens in `$ART_WORKS`
 
 ### Next
 
-Delegate `plan-fix-sync-report-states` (`READY` in `3-now`) first, then draft the standalone config/init and repo-discovery plans for Phase 1.
+Delegate `plan-fix-sync-report-states` (`READY` in `3-now`) first, then delegate `plan-standalone-config-and-init` (`READY` in `3-now`), and draft the repo-discovery plan for Phase 1.
 
 ### Blockers
 

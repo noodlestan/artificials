@@ -243,6 +243,7 @@ Execution is coordinated from `$WORKSPACE`. The implementation target is `$ARTIF
 | 4     | Plan: Distribute Meta JSON `$ARTIFICIALS_WEB_PLANNING/_backlog/1-done/plan-distribute-meta-json/plan.md`                                           | `DONE`  |
 | 4     | Plan: Author Art MD Docs `$ARTIFICIALS_WEB_PLANNING/_backlog/1-done/plan-author-art-md-docs/plan.md`                                               | `DONE`  |
 | 4     | Plan: Extraction Corrections (Purrception) `$PURRCEPTION/_backlog/4-next/plan-extraction-corrections/plan.md`                                      | `READY` |
+| 4     | Plan: Code-Renderer Constant Declarations `$PURRTRAIT/_backlog/6-plan/plan-code-renderer-constant-declarations/plan.md`                            | `READY` |
 
 The following items are not yet captured in a work item document.
 

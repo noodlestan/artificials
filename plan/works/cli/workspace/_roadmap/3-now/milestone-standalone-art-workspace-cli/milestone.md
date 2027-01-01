@@ -147,7 +147,7 @@ Execution occurs from `$WORKSPACE/`; implementation work happens in `$ART_WORKS`
 
 | Phase | Resource / Record                                                                                                             | Status   |
 | ----- | ----------------------------------------------------------------------------------------------------------------------------- | -------- |
-| 1     | Plan: Fix Sync Report States `_backlog/3-now/plan-fix-sync-report-states/plan.md`                                             | `READY`  |
+| 1     | Plan: Fix Sync Report States `_backlog/1-done/plan-fix-sync-report-states/plan.md`                                            | `DONE`   |
 | 1     | Plan: Standalone Config and Init `_backlog/3-now/plan-standalone-config-and-init/plan.md`                                     | `READY`  |
 | 1     | Plan: Repo Discovery and Synthesized Records (create)                                                                         | (create) |
 | -     |                                                                                                                               |          |
@@ -159,7 +159,7 @@ Execution occurs from `$WORKSPACE/`; implementation work happens in `$ART_WORKS`
 
 ### Next
 
-Delegate `plan-fix-sync-report-states` (`READY` in `3-now`) first, then delegate `plan-standalone-config-and-init` (`READY` in `3-now`), and draft the repo-discovery plan for Phase 1.
+Delegate `plan-standalone-config-and-init` (`READY` in `3-now`), and draft the repo-discovery plan for Phase 1.
 
 ### Blockers
 
@@ -194,7 +194,7 @@ Delegate `plan-fix-sync-report-states` (`READY` in `3-now`) first, then delegate
 
 ### Findings
 
-- `plan-fix-sync-report-states` (`3-now`, `READY`) is a correctness fix needed before feature work and is therefore listed under Phase 1 as the first item.
+- `plan-fix-sync-report-states` (`1-done`, `DONE`) was a correctness fix needed before feature work and is therefore listed under Phase 1 as the first item.
 
 ### Decisions
 

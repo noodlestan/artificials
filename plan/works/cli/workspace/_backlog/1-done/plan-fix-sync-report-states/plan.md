@@ -2,7 +2,7 @@
 
 **ID:** `fix-sync-report-states`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -66,7 +66,7 @@ Fix the Checkout Report in `push`, `pull`, and `sync` so checkouts whose push or
 
 ## Execution Context
 
-Execution occurs from `$WORKSPACE/`; implementation work happens in `$PACKAGE` and planning work in `$ART_WORKS_PLANNING/cli/workspace/_backlog/3-now/plan-fix-sync-report-states/`.
+Execution occurs from `$WORKSPACE/`; implementation work happens in `$PACKAGE` and planning work in `$ART_WORKS_PLANNING/cli/workspace/_backlog/1-done/plan-fix-sync-report-states/`.
 
 ## Upstream Work
 
@@ -102,15 +102,15 @@ Execution occurs from `$WORKSPACE/`; implementation work happens in `$PACKAGE` a
 
 ## Items:
 
-| Iteration / Instructions                                                     | Status  |
-| ---------------------------------------------------------------------------- | ------- |
-| Iteration: Fix Sync Report States `./instructions/fix-sync-report-states.md` | `READY` |
+| Iteration / Instructions                                                     | Status |
+| ---------------------------------------------------------------------------- | ------ |
+| Iteration: Fix Sync Report States `./instructions/fix-sync-report-states.md` | `DONE` |
 
 ### Iteration: Fix Sync Report States
 
 **Id:** `fix-sync-report-states`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Make `push`, `pull`, and `sync` render the latest scanned state for every targeted checkout, including failed operations, in the Checkout Report.
 
@@ -133,9 +133,9 @@ Execution occurs from `$WORKSPACE/`; implementation work happens in `$PACKAGE` a
 
 #### Commits:
 
-| ID                       | Repository / Checkout / Branch    | Policy       | Hash  | Status     |
-| ------------------------ | --------------------------------- | ------------ | ----- | ---------- |
-| `fix-sync-report-states` | Art Works / `$ART_WORKS` / `main` | `AUTONOMOUS` | (TBD) | `AUTHORED` |
+| ID                       | Repository / Checkout / Branch    | Policy       | Hash      | Status      |
+| ------------------------ | --------------------------------- | ------------ | --------- | ----------- |
+| `fix-sync-report-states` | Art Works / `$ART_WORKS` / `main` | `AUTONOMOUS` | `fb6293e` | `COMMITTED` |
 
 ##### Commit: `fix-sync-report-states`
 
@@ -157,7 +157,7 @@ fix(workspace-cli): Show blocking checkout states when push or pull fails.
 
 ### Next
 
-Delegate iteration `fix-sync-report-states` using `./instructions/fix-sync-report-states.md`.
+Plan complete. Follow-ups in the Coordination section cover whether `presentCheckoutReport` should read from the store directly.
 
 ### Blockers
 

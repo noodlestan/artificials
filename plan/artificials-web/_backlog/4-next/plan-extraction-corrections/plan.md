@@ -132,12 +132,12 @@ Execution occurs from `$WORKSPACE/`; all website work is performed in `$ARTIFICI
 
 ## Items:
 
-| Iteration / Instructions                                                           | Status  |
-| ---------------------------------------------------------------------------------- | ------- |
-| Iteration: Bump Docs Pins `./instructions/bump-docs-pins.md`                       | `READY` |
-| Iteration: Wire Constants Section `./instructions/wire-constants-section.md`       | `READY` |
-| Iteration: Render Package Registries `./instructions/render-package-registries.md` | `READY` |
-| Iteration: Verify and Deploy `./instructions/verify-and-deploy.md`                 | `READY` |
+| Iteration / Instructions                                                           | Status |
+| ---------------------------------------------------------------------------------- | ------ |
+| Iteration: Bump Docs Pins `./instructions/bump-docs-pins.md`                       | `DONE` |
+| Iteration: Wire Constants Section `./instructions/wire-constants-section.md`       | `DONE` |
+| Iteration: Render Package Registries `./instructions/render-package-registries.md` | `DONE` |
+| Iteration: Verify and Deploy `./instructions/verify-and-deploy.md`                 | `DONE` |
 
 ### Iteration: Bump Docs Pins
 
@@ -168,9 +168,9 @@ Execution occurs from `$WORKSPACE/`; all website work is performed in `$ARTIFICI
 
 #### Commits:
 
-| ID               | Repository / Checkout / Branch                | Policy   | Hash  | Status     |
-| ---------------- | --------------------------------------------- | -------- | ----- | ---------- |
-| `bump-docs-pins` | Artificials Web / `$ARTIFICIALS_WEB` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID               | Repository / Checkout / Branch                | Policy   | Hash      | Status      |
+| ---------------- | --------------------------------------------- | -------- | --------- | ----------- |
+| `bump-docs-pins` | Artificials Web / `$ARTIFICIALS_WEB` / `main` | `NOPUSH` | `7b38ac6` | `COMMITTED` |
 
 ##### Commit: `bump-docs-pins`
 
@@ -211,9 +211,9 @@ build(art-md-web): Bump docs pins for extraction corrections.
 
 #### Commits:
 
-| ID                       | Repository / Checkout / Branch                | Policy   | Hash  | Status     |
-| ------------------------ | --------------------------------------------- | -------- | ----- | ---------- |
-| `wire-constants-section` | Artificials Web / `$ARTIFICIALS_WEB` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                       | Repository / Checkout / Branch                | Policy   | Hash      | Status      |
+| ------------------------ | --------------------------------------------- | -------- | --------- | ----------- |
+| `wire-constants-section` | Artificials Web / `$ARTIFICIALS_WEB` / `main` | `NOPUSH` | `64f7f88` | `COMMITTED` |
 
 ##### Commit: `wire-constants-section`
 
@@ -249,9 +249,9 @@ build(art-md-web): Render module constants with ConstantsSection.
 
 #### Commits:
 
-| ID                          | Repository / Checkout / Branch                | Policy   | Hash  | Status     |
-| --------------------------- | --------------------------------------------- | -------- | ----- | ---------- |
-| `render-package-registries` | Artificials Web / `$ARTIFICIALS_WEB` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                          | Repository / Checkout / Branch                | Policy   | Hash      | Status      |
+| --------------------------- | --------------------------------------------- | -------- | --------- | ----------- |
+| `render-package-registries` | Artificials Web / `$ARTIFICIALS_WEB` / `main` | `NOPUSH` | `0b2edd5` | `COMMITTED` |
 
 ##### Commit: `render-package-registries`
 

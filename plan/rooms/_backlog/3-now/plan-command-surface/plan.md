@@ -71,7 +71,7 @@ The two commands against the running opencode service (discovered locally, or ex
 | ----- | ----------------------- | ------- |
 | 1     | client-foundation       | `DONE`  |
 | 2     | list-identities         | `DONE`  |
-| 3     | send-envelope           | `READY` |
+| 3     | send-envelope           | `DONE`  |
 | 4     | errors-and-verification | `DRAFT` |
 
 Iteration detail below is planned from the verified wrapper specification; refine each iteration just-in-time before executing it.
@@ -179,7 +179,7 @@ build(rooms-poc): Implement `list identities` from the process registry.
 
 **Id:** `send-envelope`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** `send envelope` delivers an envelope to a registered or newly created receiver session through the long-running process and returns its identity object.
 
@@ -208,9 +208,9 @@ build(rooms-poc): Implement `list identities` from the process registry.
 
 #### Commits:
 
-| ID                        | Repository / Checkout / Branch        | Policy   | Hash  | Status        |
-| ------------------------- | ------------------------------------- | -------- | ----- | ------------- |
-| `implement-send-envelope` | Art Rooms / `$ART_ROOMS_POC` / `main` | `NOPUSH` | (TBD) | `PLACEHOLDER` |
+| ID                        | Repository / Checkout / Branch        | Policy   | Hash      | Status      |
+| ------------------------- | ------------------------------------- | -------- | --------- | ----------- |
+| `implement-send-envelope` | Art Rooms / `$ART_ROOMS_POC` / `main` | `NOPUSH` | `6068542` | `COMMITTED` |
 
 ##### Commit: `implement-send-envelope`
 
@@ -269,7 +269,7 @@ test(rooms-poc): Add server round-trip integration test for rooms and envelopes.
 
 ### Next
 
-- Iteration 3 `send-envelope` READY (`./instructions/send-envelope.md`); delegate to an agent-worker, then integrate the report and plan iteration 4 (`errors-and-verification`).
+- Iteration 3 `send-envelope` DONE; refine iteration 4 (`errors-and-verification`) just-in-time before delegating.
 
 ### Blockers
 
@@ -332,6 +332,7 @@ All steps MUST pass.
 - Research (2026-12-30) in Plan: Client Wrapper Research: `Service.discover()` attach to the running 2.2.5 service verified end-to-end with `@opencode/client@2.2.5` (list/create/prompt, idempotent re-send, confirmed processing) — see `$ART_ROOMS_POC/knowledge/design/opencode.md`.
 - `client-foundation` — Runtime pins, multi-entry build with the `./config` export, config/options, command context, opencode client wrapper (attach, version check, paginated listing, session operations, delivery and confirmation), and the `serve` process with the in-memory identity registry; both command stubs wired. Local verification passed (package lint/build/unit — 25 files, 94 tests; repository lint; peer check with no findings). Live probe against opencode 2.2.5 confirmed create/deliver/confirm and `bogus/nonexistent-model` → `INVALID_MODEL`, and both probe sessions were removed.
 - `list-identities` — Process `/identities` enriched with fresh `lastActivity` from `session.list` (`time.updated`, omitted when the session is gone), `ensureRoomsProcess` lazy start with bounded health polling, `runListIdentities` rewritten as a thin client, aligned identities table (`identity | agent | model | session | last activity`), and `knowledge/design/cli.md` updated for the table output. Local verification passed (package lint/build/unit — 27 files, 112 tests; repository lint; peer check with no findings). Live probe against opencode 2.2.5 confirmed the probe identity listed with `lastActivity` across two runs without starting a second process, and the probe process and session were removed.
+- `send-envelope` — Confirmation-window gate fix (`idle` ignored until the acknowledged user message is observed, window anchored at its timestamp, per-call `timeoutMs`), registry `register` upsert, envelope composition/validation/model-parsing helpers, process-side `sendEnvelope` pipeline (verify-on-use lookup, create-and-register on miss, steer default / `--queue`, idempotency id, confirmation timeout, rollback on failure), `POST /envelopes` route, and `runSendEnvelope` rewritten as a thin client with the stderr envelope log line; `knowledge/design/opencode.md` updated for the server-required `msg_` id prefix. Local verification passed (package lint/build/unit — 34 files, 172 tests; repository lint; peer check with no findings). Live probe against opencode 2.2.5 confirmed create/deliver/confirm, existing-receiver reuse with model ignored, `INVALID_MODEL` + rollback, invalid params, and composed envelope text with correlation metadata; the probe process and all probe sessions were removed.
 
 ### Findings
 

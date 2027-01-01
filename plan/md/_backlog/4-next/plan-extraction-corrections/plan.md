@@ -119,11 +119,11 @@ Execution occurs from `$WORKSPACE/`; all package work is performed in the Art MD
 
 ## Items:
 
-| Iteration / Instructions                                                       | Status  |
-| ------------------------------------------------------------------------------ | ------- |
-| Iteration: Fix Stale Context Links `./instructions/fix-stale-context-links.md` | `READY` |
-| Iteration: Regenerate Package Meta `./instructions/regenerate-package-meta.md` | `READY` |
-| Iteration: Release Art MD Packages `./instructions/release-art-md-packages.md` | `READY` |
+| Iteration / Instructions                                                       | Status |
+| ------------------------------------------------------------------------------ | ------ |
+| Iteration: Fix Stale Context Links `./instructions/fix-stale-context-links.md` | `DONE` |
+| Iteration: Regenerate Package Meta `./instructions/regenerate-package-meta.md` | `DONE` |
+| Iteration: Release Art MD Packages `./instructions/release-art-md-packages.md` | `DONE` |
 
 ### Iteration: Fix Stale Context Links
 
@@ -151,9 +151,9 @@ Execution occurs from `$WORKSPACE/`; all package work is performed in the Art MD
 
 #### Commits:
 
-| ID                        | Repository / Checkout / Branch | Policy   | Hash  | Status     |
-| ------------------------- | ------------------------------ | -------- | ----- | ---------- |
-| `fix-stale-context-links` | Art MD / `$ART_MD` / `main`    | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                        | Repository / Checkout / Branch | Policy   | Hash      | Status      |
+| ------------------------- | ------------------------------ | -------- | --------- | ----------- |
+| `fix-stale-context-links` | Art MD / `$ART_MD` / `main`    | `NOPUSH` | `d9aa024` | `COMMITTED` |
 
 ##### Commit: `fix-stale-context-links`
 
@@ -197,9 +197,9 @@ fix(parser): Qualify parser/context in ParseContext links.
 
 #### Commits:
 
-| ID                        | Repository / Checkout / Branch | Policy   | Hash  | Status     |
-| ------------------------- | ------------------------------ | -------- | ----- | ---------- |
-| `regenerate-package-meta` | Art MD / `$ART_MD` / `main`    | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                        | Repository / Checkout / Branch | Policy   | Hash      | Status      |
+| ------------------------- | ------------------------------ | -------- | --------- | ----------- |
+| `regenerate-package-meta` | Art MD / `$ART_MD` / `main`    | `NOPUSH` | `16f9369` | `COMMITTED` |
 
 ##### Commit: `regenerate-package-meta`
 
@@ -240,14 +240,14 @@ build(art-md): Bump purrfiles-extract to 0.0.4 and compose package extractor.
 
 #### Commits:
 
-| ID                           | Repository / Checkout / Branch | Policy   | Hash  | Status     |
-| ---------------------------- | ------------------------------ | -------- | ----- | ---------- |
-| `release-primitives`         | Art MD / `$ART_MD` / `main`    | `NOPUSH` | (TBD) | `AUTHORED` |
-| `update-lockfile-primitives` | Art MD / `$ART_MD` / `main`    | `NOPUSH` | (TBD) | `AUTHORED` |
-| `release-constructs`         | Art MD / `$ART_MD` / `main`    | `NOPUSH` | (TBD) | `AUTHORED` |
-| `update-lockfile-constructs` | Art MD / `$ART_MD` / `main`    | `NOPUSH` | (TBD) | `AUTHORED` |
-| `release-parser`             | Art MD / `$ART_MD` / `main`    | `NOPUSH` | (TBD) | `AUTHORED` |
-| `update-lockfile-parser`     | Art MD / `$ART_MD` / `main`    | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                           | Repository / Checkout / Branch | Policy   | Hash      | Status      |
+| ---------------------------- | ------------------------------ | -------- | --------- | ----------- |
+| `release-primitives`         | Art MD / `$ART_MD` / `main`    | `NOPUSH` | `9c57180` | `COMMITTED` |
+| `update-lockfile-primitives` | Art MD / `$ART_MD` / `main`    | `NOPUSH` | `964d788` | `COMMITTED` |
+| `release-constructs`         | Art MD / `$ART_MD` / `main`    | `NOPUSH` | `b5759b6` | `COMMITTED` |
+| `update-lockfile-constructs` | Art MD / `$ART_MD` / `main`    | `NOPUSH` | `964d788` | `COMMITTED` |
+| `release-parser`             | Art MD / `$ART_MD` / `main`    | `NOPUSH` | `d108bc6` | `COMMITTED` |
+| `update-lockfile-parser`     | Art MD / `$ART_MD` / `main`    | `NOPUSH` | `964d788` | `COMMITTED` |
 
 ##### Commit: `release-primitives`
 

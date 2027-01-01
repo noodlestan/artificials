@@ -12,7 +12,7 @@
 
 **Purpose:** Prove an agent-facing Rooms Tool that sends envelopes between sessions and lists identities, opencode-first.
 
-**Description:** Milestone record with 1 phase and 4 downstream plans, coordinated within `$ART_ROOMS_PLANNING`.
+**Description:** Milestone record with 1 phase and 6 downstream plans, coordinated within `$ART_ROOMS_PLANNING`.
 
 ## Mandatory Reading
 
@@ -94,12 +94,14 @@ PoC only: the tool's command surface against one running opencode service, with 
 | 1     | Plan: Scaffold Rooms PoC `$ART_ROOMS_PLANNING/_backlog/1-done/plan-scaffold-rooms-poc/plan.md`                           | `DONE`    |
 | 1     | Plan: Client Wrapper Research `$ART_ROOMS_PLANNING/_backlog/1-done/plan-client-wrapper-research/plan.md`                 | `DONE`    |
 | 1     | Plan: Command Surface `$ART_ROOMS_PLANNING/_backlog/3-now/plan-command-surface/plan.md`                                  | `WORKING` |
+| 1     | Plan: Consolidate PoC `$ART_ROOMS_PLANNING/_backlog/4-next/plan-consolidate-poc/plan.md`                                 | `DRAFT`   |
+| 1     | Plan: Rooms Skill `$ART_ROOMS_PLANNING/_backlog/4-next/plan-rooms-skill/plan.md`                                         | `DRAFT`   |
 
 ## Work
 
 ### Next
 
-- Iteration 1 `client-foundation` DONE; refine iteration 2 (`list-identities`) into instructions, then implement Plan: Command Surface end-to-end.
+- Plan: Command Surface iterations 1–3 `DONE`; refine iteration 4 (`errors-and-verification`) into instructions, then implement it. Plan: Consolidate PoC and Plan: Rooms Skill are drafted downstream (`DRAFT`, in that order).
 
 ### Blockers
 
@@ -159,6 +161,7 @@ Package-level `npm run ci` applies once the package exists.
 ### Decisions
 
 - **Opencode first, contract neutral** — opencode is the only backend for the PoC; envelope semantics are not re-implemented by the tool.
+- **Rooms server terminology** — the long-running component is the rooms server; knowledge and code align to server semantics under Plan: Consolidate PoC (`server-terminology` iteration), not by ad-hoc renames.
 - **Long-running process, in-memory state** — the PoC process attaches to the running opencode service, tracks identities in memory (derived at creation/attach, lost on restart), and uses a single constant internal room; no database, no web UI, no server launching.
 
 ### Knowledge to Update

@@ -152,12 +152,12 @@ Execution occurs from `$WORKSPACE/`; package work is performed in the purrfiles 
 
 ## Items:
 
-| Iteration / Instructions                                                                       | Status  |
-| ---------------------------------------------------------------------------------------------- | ------- |
-| Iteration: Update Entities Model `./instructions/update-entities-model.md`                     | `READY` |
-| Iteration: Wire Module Constants `./instructions/wire-module-constants.md`                     | `READY` |
-| Iteration: Add Package Constants Extractor `./instructions/add-package-constants-extractor.md` | `READY` |
-| Iteration: Release Purrfiles Packages `./instructions/release-purrfiles-packages.md`           | `READY` |
+| Iteration / Instructions                                                                       | Status |
+| ---------------------------------------------------------------------------------------------- | ------ |
+| Iteration: Update Entities Model `./instructions/update-entities-model.md`                     | `DONE` |
+| Iteration: Wire Module Constants `./instructions/wire-module-constants.md`                     | `DONE` |
+| Iteration: Add Package Constants Extractor `./instructions/add-package-constants-extractor.md` | `DONE` |
+| Iteration: Release Purrfiles Packages `./instructions/release-purrfiles-packages.md`           | `DONE` |
 
 ### Iteration: Update Entities Model
 
@@ -189,9 +189,9 @@ Execution occurs from `$WORKSPACE/`; package work is performed in the purrfiles 
 
 #### Commits:
 
-| ID                      | Repository / Checkout / Branch    | Policy   | Hash  | Status     |
-| ----------------------- | --------------------------------- | -------- | ----- | ---------- |
-| `update-entities-model` | Purrfiles / `$PURRFILES` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                      | Repository / Checkout / Branch    | Policy   | Hash      | Status      |
+| ----------------------- | --------------------------------- | -------- | --------- | ----------- |
+| `update-entities-model` | Purrfiles / `$PURRFILES` / `main` | `NOPUSH` | `cfb7f7b` | `COMMITTED` |
 
 ##### Commit: `update-entities-model`
 
@@ -235,9 +235,9 @@ build(purrfiles-entities): Add constants model and package constants slot.
 
 #### Commits:
 
-| ID                      | Repository / Checkout / Branch    | Policy   | Hash  | Status     |
-| ----------------------- | --------------------------------- | -------- | ----- | ---------- |
-| `wire-module-constants` | Purrfiles / `$PURRFILES` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                      | Repository / Checkout / Branch    | Policy   | Hash      | Status      |
+| ----------------------- | --------------------------------- | -------- | --------- | ----------- |
+| `wire-module-constants` | Purrfiles / `$PURRFILES` / `main` | `NOPUSH` | `332572d` | `COMMITTED` |
 
 ##### Commit: `wire-module-constants`
 
@@ -280,9 +280,9 @@ build(purrfiles-extract): Extract module constants into entity data.
 
 #### Commits:
 
-| ID                                | Repository / Checkout / Branch    | Policy   | Hash  | Status     |
-| --------------------------------- | --------------------------------- | -------- | ----- | ---------- |
-| `add-package-constants-extractor` | Purrfiles / `$PURRFILES` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                                | Repository / Checkout / Branch    | Policy   | Hash      | Status      |
+| --------------------------------- | --------------------------------- | -------- | --------- | ----------- |
+| `add-package-constants-extractor` | Purrfiles / `$PURRFILES` / `main` | `NOPUSH` | `a62454b` | `COMMITTED` |
 
 ##### Commit: `add-package-constants-extractor`
 
@@ -324,10 +324,10 @@ build(purrfiles-extract): Add package constants extractor.
 
 #### Commits:
 
-| ID                           | Repository / Checkout / Branch    | Policy   | Hash  | Status     |
-| ---------------------------- | --------------------------------- | -------- | ----- | ---------- |
-| `release-purrfiles-entities` | Purrfiles / `$PURRFILES` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
-| `release-purrfiles-extract`  | Purrfiles / `$PURRFILES` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                           | Repository / Checkout / Branch    | Policy   | Hash      | Status      |
+| ---------------------------- | --------------------------------- | -------- | --------- | ----------- |
+| `release-purrfiles-entities` | Purrfiles / `$PURRFILES` / `main` | `NOPUSH` | `b5d48d0` | `COMMITTED` |
+| `release-purrfiles-extract`  | Purrfiles / `$PURRFILES` / `main` | `NOPUSH` | `e6bcb20` | `COMMITTED` |
 
 ##### Commit: `release-purrfiles-entities`
 

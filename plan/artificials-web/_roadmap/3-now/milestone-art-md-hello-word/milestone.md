@@ -20,19 +20,21 @@
 
 ## Path Variables
 
-| Variable                    | Resolved Path                          | Purpose                                                 |
-| --------------------------- | -------------------------------------- | ------------------------------------------------------- |
-| `$WORKSPACE`                | Current working directory              | Workspace root directory                                |
-| `$DOMAINS`                  | `$WORKSPACE/.agents/domains`           | Domain resources directory                              |
-| `$ARTIFICIALS`              | `$WORKSPACE/checkouts/artificials`     | Artificials planning repository                         |
-| `$ARTIFICIALS_WEB_PLANNING` | `$ARTIFICIALS/plan/artificials-web`    | Artificials Web planning package                        |
-| `$ARTIFICIALS_WEB`          | `$WORKSPACE/checkouts/artificials-web` | Artificials Web implementation repository               |
-| `$ART_MD_WEB`               | `$ARTIFICIALS_WEB/apps/art-md-web`     | Art MD Website application                              |
-| `$ART_MD`                   | `$WORKSPACE/checkouts/art-md`          | Art MD project checkout — observe progress              |
-| `$ART_MD_PLANNING`          | `$ARTIFICIALS/plan/md`                 | Art MD planning package (in `$ARTIFICIALS`)             |
-| `$ART_JS`                   | `$WORKSPACE/checkouts/art-js`          | Art JS project checkout — observe progress              |
-| `$PURRTRAIT`                | `$WORKSPACE/checkouts/purrtrait`       | Purrtrait project checkout — rendering packages         |
-| `$NOODLESTAN_WEB`           | `$WORKSPACE/checkouts/noodlestan-web`  | Noodlestan Web project checkout — shared Astro packages |
+| Variable                    | Resolved Path                          | Purpose                                                  |
+| --------------------------- | -------------------------------------- | -------------------------------------------------------- |
+| `$WORKSPACE`                | Current working directory              | Workspace root directory                                 |
+| `$DOMAINS`                  | `$WORKSPACE/.agents/domains`           | Domain resources directory                               |
+| `$ARTIFICIALS`              | `$WORKSPACE/checkouts/artificials`     | Artificials planning repository                          |
+| `$ARTIFICIALS_WEB_PLANNING` | `$ARTIFICIALS/plan/artificials-web`    | Artificials Web planning package                         |
+| `$ARTIFICIALS_WEB`          | `$WORKSPACE/checkouts/artificials-web` | Artificials Web implementation repository                |
+| `$ART_MD_WEB`               | `$ARTIFICIALS_WEB/apps/art-md-web`     | Art MD Website application                               |
+| `$ART_MD`                   | `$WORKSPACE/checkouts/art-md`          | Art MD project checkout — observe progress               |
+| `$ART_MD_PLANNING`          | `$ARTIFICIALS/plan/md`                 | Art MD planning package (in `$ARTIFICIALS`)              |
+| `$ART_JS`                   | `$WORKSPACE/checkouts/art-js`          | Art JS project checkout — observe progress               |
+| `$PURRTRAIT`                | `$WORKSPACE/checkouts/purrtrait`       | Purrtrait project checkout — rendering packages          |
+| `$PURRFILES`                | `$WORKSPACE/checkouts/purrfiles`       | Purrfiles project checkout — entity model and extraction |
+| `$PURRCEPTION`              | `$WORKSPACE/checkouts/purrception`     | Purrception project checkout — TS extraction packages    |
+| `$NOODLESTAN_WEB`           | `$WORKSPACE/checkouts/noodlestan-web`  | Noodlestan Web project checkout — shared Astro packages  |
 
 ## Summary
 
@@ -240,6 +242,7 @@ Execution is coordinated from `$WORKSPACE`. The implementation target is `$ARTIF
 | 4     | Plan: Non-Module Entities (rescoped: constructs extraction modelling) `$ARTIFICIALS_WEB_PLANNING/_backlog/1-done/plan-non-module-entities/plan.md` | `DONE`  |
 | 4     | Plan: Distribute Meta JSON `$ARTIFICIALS_WEB_PLANNING/_backlog/1-done/plan-distribute-meta-json/plan.md`                                           | `DONE`  |
 | 4     | Plan: Author Art MD Docs `$ARTIFICIALS_WEB_PLANNING/_backlog/1-done/plan-author-art-md-docs/plan.md`                                               | `DONE`  |
+| 4     | Plan: Extraction Corrections (Purrception) `$PURRCEPTION/_backlog/4-next/plan-extraction-corrections/plan.md`                                      | `READY` |
 
 The following items are not yet captured in a work item document.
 

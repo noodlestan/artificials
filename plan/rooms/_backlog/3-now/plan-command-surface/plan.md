@@ -71,7 +71,7 @@ The two commands against the running opencode service (discovered locally, or ex
 | ----- | ----------------------- | ------- |
 | 1     | client-foundation       | `DONE`  |
 | 2     | list-identities         | `DONE`  |
-| 3     | send-envelope           | `DRAFT` |
+| 3     | send-envelope           | `READY` |
 | 4     | errors-and-verification | `DRAFT` |
 
 Iteration detail below is planned from the verified wrapper specification; refine each iteration just-in-time before executing it.
@@ -179,21 +179,28 @@ build(rooms-poc): Implement `list identities` from the process registry.
 
 **Id:** `send-envelope`
 
-**Status:** `DRAFT`
+**Status:** `READY`
 
-**Purpose:** `send envelope` delivers to a registered or newly created receiver session and returns its identity object.
+**Purpose:** `send envelope` delivers an envelope to a registered or newly created receiver session through the long-running process and returns its identity object.
 
-**Description:** Implement resolve-or-create, model-parameter mapping, delivery, rollback on failure, and the stderr envelope log line.
+**Description:** Implement the process-side send pipeline (verify-on-use lookup, create-and-register, model mapping, delivery, confirmation, rollback), the `POST /envelopes` process endpoint, the thin `runSendEnvelope` client that composes the envelope and logs it to stderr, a registry upsert, the confirmation-window gate fix, and colocated unit tests.
 
-**Instructions Mode:** `INSTRUCTIONS_INLINED_IN_ITERATION`
+**Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `./instructions/send-envelope.md`
+
+**Report:** `./instructions/send-envelope__report.md`
 
 **Changes:**
 
-- Implement `runSendEnvelope`: validate `--to`/`--from`/`--content` (content from value or stdin `-`), `--report-to` defaults to `--from`; the CLI composes the `<envelope …>` element around `--content`.
-- Look up the receiver in the in-memory registry; if absent, create the session with title `envelope:{room}:{identity}` (room is the process's constant internal room), register the new identity, mapping `--model <provider/model>` to `{providerID, id}` and `--variant` to `variant` on create.
-- Deliver the content as a text-part message via the resolved transport; on delivery failure after creation, best-effort delete the created session.
-- Return the identity object (`created` true only when this invocation created the session); print the one-line envelope log to stderr.
-- Colocated unit tests with a mocked client: existing receiver, create-on-miss, model mapping, rollback on delivery failure.
+- Fix `confirmDelivery` in `src/private/opencode/private/confirmDelivery.ts`: ignore `idle` messages until the acknowledged user message is observed in `message.list` (anchor the confirmation window at that observation) and expose a per-call `timeoutMs` override on `confirmDelivered`; add the regression test with a pre-existing failed `idle` and delayed user-message visibility.
+- Add `register(entry)` (upsert) to the identity registry, plus the `SendEnvelopeRequest`/`SendEnvelopeOptions` types and the `PROCESS_ENVELOPES_PATH` constant.
+- Add shared envelope helpers: `<envelope from="…" to="…" report-to="…">` composition around `--content`, `provider/model` parsing, and request validation (`INVALID_PARAMS` for identity names outside `^[A-Za-z0-9][A-Za-z0-9_-]*$`, empty content, malformed model, variant without model, non-positive timeout).
+- Implement the process-side `sendEnvelope` pipeline: look up the receiver in the in-memory registry, verify on use with `session.get` (a session that no longer resolves is treated as absent), create-and-register on absence (title `envelope:{room}:{identity}`, model/variant/metadata at creation, location `projectDirectory`, no agent option), deliver with a per-envelope idempotency id, correlation metadata, steer default / `--queue` opt-in, confirm bounded by `--timeout` (default 30s), map timeout/execution failure to `DELIVERY_FAILED` and `provider.no-route` to `INVALID_MODEL`, and roll back a session created in the same invocation on delivery failure (best-effort `session.remove`).
+- Expose `POST /envelopes` on the rooms process: read the JSON body, validate, run the send pipeline, and return `{ok: true, identity}` or `{ok: false, error}` with the documented shapes.
+- Rewrite `runSendEnvelope` as a thin client: validate CLI parameters, resolve `--content` (value or stdin `-`), default `--report-to` to `--from`, compose the envelope, lazily start the process (`ensureRoomsProcess`), POST to it, present the result, and write exactly one `from → to | intent` envelope log line to stderr on success (`--json` stdout carries exactly one result object).
+- Colocated unit tests with mocked clients: confirmation-window regression, registry upsert, envelope helpers, send pipeline (existing receiver, create-on-miss, stale identity, model mapping and model params ignored on existing receivers, queue/steer, rollback, error mapping, idempotency, timeout), process route, and thin-client command (lazy start, JSON/human output, stderr line, invalid params, process errors).
+- Live probe against the running service using `envelope:main:probe-send-envelope` (plus a bogus-model probe), verifying create + deliver + confirm, existing-receiver reuse with model ignored, `INVALID_MODEL` + rollback, composed envelope text and correlation metadata, and full cleanup of every probe session and process.
 
 **Dependencies:**
 
@@ -262,7 +269,7 @@ test(rooms-poc): Add server round-trip integration test for rooms and envelopes.
 
 ### Next
 
-- Iteration 2 `list-identities` DONE; refine iteration 3 (`send-envelope`) just-in-time before delegating.
+- Iteration 3 `send-envelope` READY (`./instructions/send-envelope.md`); delegate to an agent-worker, then integrate the report and plan iteration 4 (`errors-and-verification`).
 
 ### Blockers
 
@@ -329,12 +336,17 @@ All steps MUST pass.
 ### Findings
 
 - The v2 API is experimental — exact pinning plus a startup version check contain the risk; events are live-only (resync by polling), and standalone sessions are invisible to discovery.
+- The confirmation window must never fall back to timestamp `0` before the acknowledged user message is visible in `message.list`; otherwise a pre-existing `idle` message (including a failed `provider.no-route` idle) is attributed to the new delivery. The window is anchored at the observed user message's `time.created`.
+- The PoC command surface has no `--agent` option: session creation leaves `agent` unset (server default) and the returned identity reports the session's actual `agent`/`model` from the server.
 
 ### Decisions
 
 - **Mirror the workspace CLI closely** — commander index/layout, command context, and the pinned Art Lib dependencies listed in iteration 1; deviations need a recorded reason.
 - **Attach via discovery** — the wrapper implements the verified `@opencode/client` specification against the running service; it never spawns, replaces, or stops the shared service.
 - **Long-running process, in-memory registry** — CLI commands are thin clients of the process; identities are derived at creation/attach and held in memory only (lost on restart); the room is a constant internal detail, not a CLI parameter; launching an opencode server is out of PoC scope.
+- **Process-side send pipeline** — the CLI validates parameters, composes the `<envelope>` element, and posts to the process (`POST /envelopes`); lookup, verify-on-use, create-and-register, delivery, confirmation, and rollback run inside the long-running process so the in-memory registry stays authoritative.
+- **Verify-on-use** — a registered identity is confirmed with `session.get` before delivery; a missing session (`UNKNOWN_IDENTITY`) is treated as absent and re-created, while any other error aborts without creating a session.
+- **Envelope log line** — `from → to | intent`, where `intent` is the first non-empty line of `--content`, trimmed and truncated to 80 characters with `…`; written to stderr by the CLI on success only, because the lazily started process may have `stdio: 'ignore'`.
 
 ### Knowledge to Update
 

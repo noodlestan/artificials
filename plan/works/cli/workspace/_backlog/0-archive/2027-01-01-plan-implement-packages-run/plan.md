@@ -225,6 +225,7 @@ test(packages-run): add package command tests
 
 ### Not In Scope
 
+- **Retired (2027-01-01)** — superseded: deferred in favour of ad-hoc discovery, command restructure, and standalone CLI launch; archived without execution.
 - None.
 
 ### Evidence

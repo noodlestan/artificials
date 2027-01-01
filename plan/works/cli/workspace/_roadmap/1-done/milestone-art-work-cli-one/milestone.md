@@ -2,7 +2,7 @@
 
 **ID:** `art-work-cli-one`
 
-**Status:** `WORKING`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/milestones/templates/milestone.tart`
 
@@ -28,7 +28,7 @@
 
 ## Summary
 
-Complete the workspace CLI across 3 phases: establish the CLI baseline, implement the remaining commands, and consolidate the CLI into its own repo and shared libraries.
+Complete the workspace CLI baseline across 3 phases: establish the CLI baseline, consolidate into its own repo and shared libraries, and decompose into packages; remaining command-surface and standalone-usability work moves to follow-up milestones.
 
 ## Context
 
@@ -58,12 +58,12 @@ Complete the workspace CLI across 3 phases: establish the CLI baseline, implemen
 
 ## Phases
 
-| Index | Name                    | Status     |
-| ----- | ----------------------- | ---------- |
-| 1     | Establish CLI baseline  | `DONE`     |
-| 2     | Consolidate             | `DONE`     |
-| 3     | Decompose               | `PLANNING` |
-| 4     | Implement more commands | `DRAFT`    |
+| Index | Name                    | Status |
+| ----- | ----------------------- | ------ |
+| 1     | Establish CLI baseline  | `DONE` |
+| 2     | Consolidate             | `DONE` |
+| 3     | Decompose               | `DONE` |
+| 4     | Implement more commands | `DONE` |
 
 ### Phase: 1 — Establish CLI baseline
 
@@ -93,7 +93,7 @@ Complete the workspace CLI across 3 phases: establish the CLI baseline, implemen
 
 **Goal:** Decompose into packages
 
-**Description:** Create the art-lib and art-work repositories;
+**Description:** Create the art-lib and art-work repositories; publish the CLI as @art-works/workspace-cli and migrate its planning artefacts to artificials/plan/works.
 
 **Status:** `PLANNING`
 
@@ -103,9 +103,9 @@ Complete the workspace CLI across 3 phases: establish the CLI baseline, implemen
 
 ### Phase: 4 — Implement more commands
 
-**Goal:** Deliver the remaining command surface.
+**Goal:** Close out the baseline command surface.
 
-**Description:** Link, links, publish, and unlink commands; update knowledge resources.
+**Description:** Retired the deferred link/links/unlink/packages-run drafts; remaining command-surface work is planned by Milestone: Standalone Art Workspace Cli.
 
 **Status:** `DRAFT`
 
@@ -148,12 +148,12 @@ Complete the workspace CLI across 3 phases: establish the CLI baseline, implemen
 | 3     | Plan: Add Config Cache `_backlog/0-archive/2026-10-13-plan-add-config-cache/plan.md`                                         | `ARCHIVED` |
 | 3     | Plan: Fix Checkout Records Path `_backlog/1-done/plan-fix-checkout-records-path/plan.md`                                     | `DONE`     |
 | -     |                                                                                                                              |            |
-| 4     | Plan: Replace Repo Command                                                                                                   | (create)   |
-| 4     | Plan: Replace Clone Command                                                                                                  | (create)   |
-| 4     | Plan: Workspace CLI — Packages Run Command `_backlog/6-plan/plan-implement-packages-run/plan.md`                             | `DRAFT`    |
-| 4     | Plan: Workspace CLI — Link Command `_backlog/6-plan/plan-implement-link/plan.md`                                             | `DRAFT`    |
-| 4     | Plan: Workspace CLI — Links Command `_backlog/6-plan/plan-implement-links/plan.md`                                           | `DRAFT`    |
-| 4     | Plan: Workspace CLI — Unlink Command `_backlog/6-plan/plan-implement-unlink/plan.md`                                         | `DRAFT`    |
+| 4     | Plan: Replace Repo Command                                                                                                   | `DEFERRED` |
+| 4     | Plan: Replace Clone Command                                                                                                  | `DEFERRED` |
+| 4     | Plan: Workspace CLI — Packages Run Command `_backlog/0-archive/2027-01-01-plan-implement-packages-run/plan.md`               | `ARCHIVED` |
+| 4     | Plan: Workspace CLI — Link Command `_backlog/0-archive/2027-01-01-plan-implement-link/plan.md`                               | `ARCHIVED` |
+| 4     | Plan: Workspace CLI — Links Command `_backlog/0-archive/2027-01-01-plan-implement-links/plan.md`                             | `ARCHIVED` |
+| 4     | Plan: Workspace CLI — Unlink Command `_backlog/0-archive/2027-01-01-plan-implement-unlink/plan.md`                           | `ARCHIVED` |
 | 4     | Plan: Update Knowledge Resources `_backlog/0-archive/2026-12-31-plan-update-knowledge-resources/plan.md`                     | `ARCHIVED` |
 
 ---
@@ -162,7 +162,7 @@ Complete the workspace CLI across 3 phases: establish the CLI baseline, implemen
 
 ### Next
 
-- `art-work-cli-global-install` and `fix-checkout-records-path` delivered; planning artefacts migrated to `artificials/plan/works`; fields-API adoption completed in the record loaders. `plan-optimize-tests-update-knowledge` DONE and moved to `1-done`: test audit written, `commands.md` synced, `run*` suites rewritten without git fixtures, operations/git/scan layer docs added, missing unit tests added, vitest timeout raised.
+Milestone complete. Follow-on work is coordinated by Milestone: Standalone Art Workspace Cli and Milestone: Launch Art Workspace Cli.
 
 ### Blockers
 
@@ -213,4 +213,4 @@ Complete the workspace CLI across 3 phases: establish the CLI baseline, implemen
 
 ### Feedback
 
-- None.
+- **Deferred command drafts archived** (2027-01-01) — link/links/unlink/packages-run drafts and the two `(create)` command-replacement rows are deferred to Milestone: Standalone Art Workspace Cli.

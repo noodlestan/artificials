@@ -166,7 +166,7 @@ All steps MUST pass. No `it.todo()` tests may remain.
 
 ### Decisions
 
-- None.
+- **Retired (2027-01-01)** — superseded: deferred in favour of ad-hoc discovery, command restructure, and standalone CLI launch; archived without execution.
 
 ### Knowledge to Update
 

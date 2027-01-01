@@ -2,7 +2,7 @@
 
 **ID:** `mvp-art-work-website`
 
-**Status:** `DRAFT`
+**Status:** `DEFERRED`
 
 **Template:** `$DOMAINS/milestones/templates/milestone.tart`
 

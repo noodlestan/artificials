@@ -1,6 +1,6 @@
-# Plan: Art Workspace Cli — Links Command
+# Plan: Art Workspace Cli — Unlink Command
 
-**ID:** `implement-links`
+**ID:** `implement-unlink`
 
 **Status:** `DRAFT`
 
@@ -8,9 +8,9 @@
 
 **Skill:** `write-plan`
 
-**Purpose:** Implement `art-workspace-cli links` for `@art-works/workspace-cli`.
+**Purpose:** Implement `art-workspace-cli unlink <location> <package> [<target>]` for `@art-works/workspace-cli`.
 
-**Description:** Scan the workspace root `node_modules` and every known repo's project `node_modules` for symlinks (including scoped `@scope/pkg` entries) and present the Symlink Report. Read-only — no operations are logged.
+**Description:** Remove a package symlink created by `link` and restore the published version with `npm install`, replacing the stub at `src/commands/unlink/runUnlink.ts`. Params mirror `link`; default target is the workspace root `node_modules/`.
 
 ## Mandatory Reading
 
@@ -28,7 +28,7 @@
 
 ## Summary
 
-Implement the links command as a read-only scan of symlinks across the workspace, presenting the Symlink Report.
+Implement the unlink command to remove package symlinks and restore published versions via npm install.
 
 ## Context
 
@@ -52,20 +52,20 @@ Implement the links command as a read-only scan of symlinks across the workspace
 
 ### Knowledge
 
-::READ `knowledge/commands.md` (Design) — Designed behaviour and BDD scenarios for Links. Relevant for Planning Work Item.
-::READ `knowledge/_pseudo.md` (Pseudo-code) — Pseudo-code contract for links command (incl. `scanNodeModules`). Relevant for Planning Work Item.
+::READ `knowledge/commands.md` (Design) — Designed behaviour and BDD scenarios for Unlink. Relevant for Planning Work Item.
+::READ `knowledge/_pseudo.md` (Pseudo-code) — Pseudo-code contract for unlink command. Relevant for Planning Work Item.
 ::READ `knowledge/context-model.md` (Model) — WorkspaceContext, CheckoutStore, project records. Relevant for Planning Work Item.
-::READ `knowledge/reports.md` (Reports) — Symlink Report format. Relevant for Planning Work Item.
+::READ `knowledge/reports.md` (Reports) — Operations Report format. Relevant for Planning Work Item.
 
 ## Scope
 
-Implement links command in `$PROJECT/src/commands/links/` with tests, symlink scanning, report presentation, and commander wiring.
+Implement unlink command in `$PROJECT/src/commands/unlink/` with tests, symlink removal, npm install restore, operation factories, and commander wiring.
 
 ## Work
 
 ### Next
 
-Delegate the first `DRAFT` iteration: `implement-links-command`.
+Delegate the first `DRAFT` iteration: `implement-unlink-command`.
 
 ### Blockers
 
@@ -120,33 +120,34 @@ All steps MUST pass. No `it.todo()` tests may remain.
 
 ## Items:
 
-| Iteration / Instructions           | Status  |
-| ---------------------------------- | ------- |
-| Iteration: Implement Links Command | `DRAFT` |
+| Iteration / Instructions            | Status  |
+| ----------------------------------- | ------- |
+| Iteration: Implement Unlink Command | `DRAFT` |
 
-### Iteration: Implement Links Command
+### Iteration: Implement Unlink Command
 
-**Id:** `implement-links-command`
+**Id:** `implement-unlink-command`
 
 **Status:** `DRAFT`
 
-**Purpose:** Implement `art-workspace-cli links` end-to-end, tests first.
+**Purpose:** Implement `art-workspace-cli unlink <location> <package> [<target>]` end-to-end, tests first.
 
-**Description:** Create `src/commands/links/` with `runLinks(ctx)`, implement `scanNodeModules(dir, location)` per the pseudo contract, add `presentSymlinkReport(links)`, wire `links` in `src/index.ts`.
+**Description:** Implement the full unlink command with source checkout resolution, package resolution, symlink removal, npm install restore, operation logging, and commander wiring. Reuses resolution helpers from the link command.
 
-**Instructions:** `./plan-implement-links/instructions/implement-links-command.md`
+**Instructions:** `./plan-implement-unlink/instructions/implement-unlink-command.md`
 
 **Changes:**
 
-- Create `src/commands/links/` with `runLinks(ctx)` following the existing command skeleton.
-- Implement `scanNodeModules(dir, location)` per the pseudo contract: handle scoped `@scope/pkg` entries recursively; report each symlink with its location label.
-- Add `presentSymlinkReport(links)` following the report presentation patterns in `src/private/present/`.
-- Wire `links` in `src/index.ts` (new commander entry, no args).
+- Resolve source checkout by `<location>`; resolve package via existing `readProjectRecords` + `findPackage` (reuse the `link` command resolution).
+- Resolve `linkTarget` per pseudo; only remove when the entry is a symlink (npm-installed or absent → skip, no operation).
+- Run `npm install` in the target dir after removing the symlink.
+- Add `createUnlinkSuccess` / `createUnlinkFailure` operation factories in `src/private/operations/`; log outcomes; present Operations Report.
+- Wire `<location> <package> [<target>]` args in `src/index.ts`.
 - Write tests first — no `it.todo()` left at the end.
 
 **Dependencies:**
 
-- None.
+- `plan-implement-link` — depends on the same package/target resolution helpers; avoid duplicating resolution logic across slices.
 
 ---
 
@@ -166,7 +167,7 @@ All steps MUST pass. No `it.todo()` tests may remain.
 
 ### Decisions
 
-- None.
+- **Retired (2027-01-01)** — superseded: deferred in favour of ad-hoc discovery, command restructure, and standalone CLI launch; archived without execution.
 
 ### Knowledge to Update
 
@@ -174,7 +175,7 @@ All steps MUST pass. No `it.todo()` tests may remain.
 
 ### Follow Ups
 
-- Symlink Report presentation is a new report shape; coordinate with the `link`/`unlink` slices so the report stays consistent.
+- Depends on the same package/target resolution helpers as `link` — avoid duplicating resolution logic across slices.
 
 ### Feedback
 

@@ -209,7 +209,7 @@ build(art-workspace-cli): Bootstrap ad-hoc config from init.
 
 **Purpose:** Document the ad-hoc defaults and verify global-install config and init behaviour end to end.
 
-**Description:** Update the package README, config README, config design doc, and knowledge index for ad-hoc and workspace defaults and `init` variants; add `env` support to the `spawnCli` test helper and integration tests covering isolated `HOME`, ad-hoc and `--workspace` init, parent discovery, and plain default export without local `node_modules`; run `npm run ci`.
+**Description:** Update the package README and knowledge design docs — consolidating `src/config/README.md` into `knowledge/design/` (`config.md` for shape/defaults, new `config-loading.md` for discovery/cache/process) and deleting the in-source README — for ad-hoc and workspace defaults and `init` variants; add `env` support to the `spawnCli` test helper and integration tests covering isolated `HOME`, ad-hoc and `--workspace` init, parent discovery, and plain default export without local `node_modules`; run `npm run ci`.
 
 **Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
 
@@ -217,7 +217,8 @@ build(art-workspace-cli): Bootstrap ad-hoc config from init.
 
 **Changes:**
 
-- Update `$PACKAGE/README.md`, `$PACKAGE/src/config/README.md`, `$PACKAGE/knowledge/design/config.md`, and `$PACKAGE/knowledge/index.md` with the ad-hoc defaults, user-level records directory, `init` variants, and unchanged cwd→parent discovery semantics.
+- Update `$PACKAGE/README.md` and `$PACKAGE/knowledge/index.md` with the ad-hoc defaults, user-level records directory, `init` variants, and unchanged cwd→parent discovery semantics.
+- Consolidate `$PACKAGE/src/config/README.md` into `knowledge/design/`: shape/defaults/record-discovery content into `$PACKAGE/knowledge/design/config.md`, manifest/discovery/bundle-cache/loading-process content into new `$PACKAGE/knowledge/design/config-loading.md`; delete `$PACKAGE/src/config/README.md` and add the `config-loading.md` row to the knowledge index design table.
 - Extend `$PACKAGE/test/helpers/types.ts` and `$PACKAGE/test/helpers/spawnCli.ts` with optional `env` support so integration tests can isolate `HOME`.
 - Add integration tests in `$PACKAGE/test/integration.test.ts` for no-config ad-hoc defaults with isolated `HOME`, `init` ad-hoc and `--workspace` variants, subsequent discovery of the plain default export with no local `node_modules`, and parent-directory discovery.
 - Verify `npm run ci` from `$ART_WORKS`.
@@ -242,7 +243,7 @@ build(art-workspace-cli): Bootstrap ad-hoc config from init.
 ```
 docs(art-workspace-cli): Document ad-hoc config defaults and init variants.
 
-- Document ad-hoc defaults, global records store, and --workspace in READMEs and knowledge.
+- Document ad-hoc defaults, global records store, and --workspace; consolidate config docs in knowledge/design.
 - Add spawnCli env support and integration tests for isolated global-install usage.
 - Verify plain default export loading without a local node_modules.
 ```
@@ -304,13 +305,15 @@ Delegate iteration `ad-hoc-config-defaults` using `./instructions/ad-hoc-config-
 - **Ad-hoc records store** — `getDefaultGlobalRecordsBasePath()` returns `join(homedir(), '.art-workspace', 'records')` so synthesized and checkout records live in a user-level directory outside any workspace; the store pattern overrides `gitignore` to `false`. This path is the shared store boundary for the companion repository-discovery plan.
 - **Ad-hoc checkouts path** — `checkouts.path` defaults to `'.'` for ad-hoc mode; existing workspace manifests that declare `'checkouts'` keep their layout.
 - **Init variants** — `init` writes an ad-hoc plain default export (Node builtins only) by default; `init --workspace` writes the existing workspace-shaped starting manifest.
+- **Config docs in knowledge/design** — split by aspect (`config.md` shape/defaults, `config-loading.md` discovery/cache/process) instead of one merged file; `src/config/README.md` is deleted in Iteration 3.
 - **Path resolution unchanged** — a relative `data.store.basePath` resolves against `root.path`, an absolute basePath is kept as-is, and a relative `data.checkoutRecordsPath` resolves against the store basePath.
 
 ### Knowledge to Update
 
 - `$PACKAGE/README.md` — Config and `init` usage for ad-hoc and workspace modes.
-- `$PACKAGE/src/config/README.md` — Defaults, global records store, and discovery semantics.
-- `$PACKAGE/knowledge/design/config.md` — Config shape, defaults, loading, and `init` variants.
+- `$PACKAGE/knowledge/design/config.md` — Config shape, defaults, record discovery, and `init` variants (absorbed from `src/config/README.md` Defaults/Record Discovery).
+- `$PACKAGE/knowledge/design/config-loading.md` (new) — Manifest file, discovery, bundle cache, and loading pipeline (absorbed from `src/config/README.md` Manifest/Discovery/Bundle Cache).
+- `$PACKAGE/src/config/README.md` — Deleted after consolidation (a README inside `src/` is unprecedented in this package).
 - `$PACKAGE/knowledge/index.md` — Global install execution model and workspace config shape section.
 
 ### Follow Ups

@@ -52,7 +52,8 @@ Document the ad-hoc-first defaults (`checkouts.path: '.'`, user-level records st
 - ::READ `$ART_WORKS/_guide.md` (Guide) — Art Works conventions and verification commands.
 - ::READ `$WORKSPACE/knowledge/conventions/writing-commit-message.art` (Convention) — Commit message format, allowed types, scopes, and rules.
 - ::READ `$PACKAGE/README.md` (Documentation) — Current Config section to update.
-- ::READ `$PACKAGE/src/config/README.md` (Documentation) — Current Discovery and Defaults sections to update.
+- ::READ `$PACKAGE/knowledge/design/config.md` (Design) — Current shape/defaults doc to update.
+- ::READ `$PACKAGE/src/config/README.md` (Documentation) — Source to consolidate into the design docs and delete.
 - ::READ `$PACKAGE/knowledge/design/config.md` (Documentation) — Current Defaults and How It Is Used sections to update.
 - ::READ `$PACKAGE/knowledge/index.md` (Documentation) — Global Install Execution Model and workspace config shape section to update.
 - ::READ `$PACKAGE/src/config/constants.ts` (Source) — Authoritative ad-hoc and workspace default values.
@@ -113,13 +114,14 @@ All steps MUST pass. No `it.todo()` tests may remain. Format touched files with 
 
 ## Changes
 
-- Update `$PACKAGE/README.md`, `$PACKAGE/src/config/README.md`, `$PACKAGE/knowledge/design/config.md`, and `$PACKAGE/knowledge/index.md` with ad-hoc defaults, global records store, `init` variants, and unchanged discovery semantics.
+- Update `$PACKAGE/README.md` and `$PACKAGE/knowledge/index.md` with ad-hoc defaults, global records store, `init` variants, and unchanged discovery semantics.
+- Consolidate `$PACKAGE/src/config/README.md` into `knowledge/design/`: shape/defaults/record-discovery into `$PACKAGE/knowledge/design/config.md`, manifest/discovery/bundle-cache/process into new `$PACKAGE/knowledge/design/config-loading.md`; delete `$PACKAGE/src/config/README.md` and add the `config-loading.md` row to the knowledge index design table.
 - Extend `$PACKAGE/test/helpers/types.ts` and `$PACKAGE/test/helpers/spawnCli.ts` with optional `env` support.
 - Add integration tests for isolated `HOME`, no-config ad-hoc defaults, `init` ad-hoc and `--workspace` modes, plain default export loading without local `node_modules`, and cwd→parent discovery.
 - Run `npm run ci` from `$ART_WORKS` and commit `document-and-verify-standalone-config`.
 
 - Step 1 / 5 — Update package README
-- Step 2 / 5 — Update config README and design knowledge
+- Step 2 / 5 — Consolidate config docs into knowledge/design and delete src/config/README.md
 - Step 3 / 5 — Extend `spawnCli` with env support
 - Step 4 / 5 — Add integration tests
 - Step 5 / 5 — Final verification and commit `document-and-verify-standalone-config`
@@ -140,20 +142,23 @@ In `$PACKAGE/README.md`, update the `## Config` section (and `### Commands` if h
 
 Do not add new config keys or change the `WorkspaceConfig` shape in examples.
 
-### Step `{2 / 5}` — Update config README and design knowledge
+### Step `{2 / 5}` — Consolidate config docs into knowledge/design and delete the in-source README
 
 Goal: make all config documentation agree with the implemented defaults.
 
-1. In `$PACKAGE/src/config/README.md`:
-   - Update the `## Defaults` table to: `root.path` = config root or `process.cwd()`; `checkouts.path` = `'.'` (ad-hoc); `data.store` = `{ basePath: join(homedir(), '.art-workspace', 'records'), patterns: [{ ...recordsPattern, gitignore: false }] }`; `data.checkoutRecordsPath` = `'checkouts'` resolved against `data.store.basePath`; `discover.records` = `{ defaults: recordsPattern }`.
+1. In `$PACKAGE/knowledge/design/config.md` (shape/defaults):
+   - Update `## Defaults` to ad-hoc values: `root.path` = config root or `process.cwd()`; `checkouts.path` = `'.'` (ad-hoc); `data.store` = `{ basePath: join(homedir(), '.art-workspace', 'records'), patterns: [{ ...recordsPattern, gitignore: false }] }`; `data.checkoutRecordsPath` = `'checkouts'` resolved against `data.store.basePath`; `discover.records` = `{ defaults: recordsPattern }`.
    - Add a short "Ad-hoc vs Workspace Defaults" subsection: ad-hoc defaults need no `.art-workspace.mts`, `checkouts/`, or `_records/repositories/` and keep records in the user-level directory; workspace mode sets `data.store.basePath: '_records/'`, `checkouts.path: 'checkouts'`, and `gitignore: false` on the store pattern explicitly, so all existing Noodlestan configs keep resolving unchanged. Mention `getDefaultGlobalRecordsBasePath()` and `createGlobalRecordsStoreOptions()` in `src/config/constants.ts` as the shared store boundary.
-   - Keep `## Discovery`, `## Bundle Cache`, path resolution rules (relative `data.store.basePath` against `root.path`, absolute kept as-is, relative `data.checkoutRecordsPath` against resolved store basePath), and `## Record Discovery` intact. Note that the global default `basePath` is absolute, so it is not anchored to the config root.
-2. In `$PACKAGE/knowledge/design/config.md`:
-   - Update `## Defaults` and `## How It Is Used` to match: no-manifest and omitted fields use ad-hoc defaults; manifest-present loading uses `defineConfig({ ...config, root: { path: rootPath } })`; cwd→parent discovery, `findReusableBundle` / `compileConfig` / `importConfigModule`, and `--no-config-cache` are unchanged.
-   - Document `init` (ad-hoc plain default export) and `init --workspace` (workspace-shaped starting manifest), both without package imports so they load under a global install without local `node_modules`.
-   - Keep `## Configuration Shape` identical to `src/config/types.ts`.
-3. In `$PACKAGE/knowledge/index.md`:
+   - Absorb `## Record Discovery` merge semantics (`defaults`/`paths`, `entry ?? defaults ?? built-in`, `excluded` concatenation) from `$PACKAGE/src/config/README.md`; keep `## Configuration Shape` identical to `src/config/types.ts`, path resolution rules (relative `data.store.basePath` against `root.path`, absolute kept as-is, relative `data.checkoutRecordsPath` against resolved store basePath), and the gitignore caveat (gitignored checkout records need `gitignore: false` in the store pattern).
+2. Create `$PACKAGE/knowledge/design/config-loading.md` (process):
+   - Absorb `## Manifest File` from `$PACKAGE/src/config/README.md`: manifest optional, plain `export default { ... }` needs no imports/local `node_modules` under a global install, `defineConfig` optional for type checking; document `init` (ad-hoc plain default export) and `init --workspace` (workspace-shaped starting manifest).
+   - Absorb `## Discovery`: cwd→parent walk, `Running from config at <path>` / `running without config` banners, no-manifest fallback to ad-hoc defaults, config root anchoring relative paths (note the global default `basePath` is absolute, so it is not anchored to the config root).
+   - Absorb `## Bundle Cache`: cache directory `<config-root>/node_modules/.art-workspace/`, reuse on unchanged inputs, rebuild on miss, `--no-config-cache` bypass, legacy-bundle cleanup, `simple-git` external.
+   - Absorb/refresh `## How It Is Used` (currently in `config.md`): `findReusableBundle` → `compileConfig` → `importConfigModule` → `defineConfig({ ...config, root: { path: rootPath } })`, with manifest-present loading unchanged by ad-hoc defaults.
+3. Delete `$PACKAGE/src/config/README.md` (`git rm`); verify no references to it remain in `$PACKAGE` (excluding `node_modules`/`dist`).
+4. In `$PACKAGE/knowledge/index.md`:
    - Update the `### Global vs local modes` `init` bullet and the `### Workspace config shape` default bullets (`checkouts` default `'.'` in ad-hoc mode, `'checkouts'` in workspace mode; `data.store.basePath` default user-level global records dir with `gitignore: false` in ad-hoc mode, `_records/` in workspace mode), while keeping cwd→parent discovery and plain default export semantics unchanged.
+   - Replace the "documented in [design/config.md](design/config.md) and in `src/config/README.md`" reference with references to `design/config.md` and `design/config-loading.md`, and add a `config-loading.md` row to the Design Documents table.
 
 ### Step `{3 / 5}` — Extend `spawnCli` with env support
 
@@ -196,7 +201,7 @@ Run `npm run ci` and `npm run peer:check` from `$ART_WORKS` and confirm all lint
 ```
 docs(art-workspace-cli): Document ad-hoc config defaults and init variants.
 
-- Document ad-hoc defaults, global records store, and --workspace in READMEs and knowledge.
+- Document ad-hoc defaults, global records store, and --workspace; consolidate config docs in knowledge/design.
 - Add spawnCli env support and integration tests for isolated global-install usage.
 - Verify plain default export loading without a local node_modules.
 ```
@@ -208,7 +213,7 @@ docs(art-workspace-cli): Document ad-hoc config defaults and init variants.
 **Instructions:**
 
 - Verify that commits have been executed and pushed (or not pushed) according to the commit's policy.
-- Verify `$PACKAGE/README.md`, `$PACKAGE/src/config/README.md`, `$PACKAGE/knowledge/design/config.md`, and `$PACKAGE/knowledge/index.md` consistently describe ad-hoc defaults, the user-level records store, `init` / `init --workspace`, and unchanged cwd→parent discovery with plain default export loading.
+- Verify `$PACKAGE/README.md`, `$PACKAGE/knowledge/design/config.md`, `$PACKAGE/knowledge/design/config-loading.md`, and `$PACKAGE/knowledge/index.md` consistently describe ad-hoc defaults, the user-level records store, `init` / `init --workspace`, and unchanged cwd→parent discovery with plain default export loading; verify `$PACKAGE/src/config/README.md` is deleted and no references to it remain in `$PACKAGE` (excluding `node_modules`/`dist`).
 - Verify integration coverage proves no `_records/` in cwd with no config, isolated `HOME` behaviour, ad-hoc and `--workspace` init, subsequent manifest discovery without local `node_modules`, and parent-directory discovery.
 - Verify `WorkspaceConfig`, `loadWorkspaceConfig` manifest compile/cache, and `discoverConfigRoot` remain unchanged.
 - Execute the **Verifying Completion** step as defined in the "Operating Instructions" section.

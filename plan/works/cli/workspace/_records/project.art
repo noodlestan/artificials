@@ -1,0 +1,35 @@
+# Module
+
+## Project: Art Workspace Cli
+
+**Purpose:** Plan and coordinate the Art Workspace Cli project.
+
+**Description:** Planning artefacts for the Art Workspace Cli implementation package — CLI for discovering projects, inspecting and synchronizing checkouts, linking resources, and executing commands across them.
+
+**Owner:** Project: Art Works
+
+**Author:** Noodlestan Collective
+
+**Repository:** Repository: Artificials
+
+**Code:** https://github.com/noodlestan/art-works
+
+**Resources:**
+
+- Package: Art Workspace Cli
+
+**Keywords:**
+
+- cli
+- workspaces
+- tooling
+- art
+- agent-workflows
+- multi-repository
+- git
+
+**Private:** `false`
+
+**Management:** Planning is maintained in this package at plan/works/cli/workspace/, using Workflow: Planning Work with one backlog per package, coordinating with Workflow: Roadmapping from one project-wide roadmap at `_roadmap/`.
+
+**License:** License: Noodlestan 2026 MIT

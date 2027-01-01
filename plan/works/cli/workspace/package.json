@@ -1,0 +1,16 @@
+{
+  "name": "art-workspace-cli",
+  "description": "Planning artefacts for the Art Workspace Cli project.",
+  "private": true,
+  "artDependencies": [
+    {
+      "type": "implementation",
+      "package": "@art-works/workspace-cli",
+      "url": "https://github.com/noodlestan/art-works.git",
+      "directory": "cli/workspace",
+      "roles": [
+        "primary"
+      ]
+    }
+  ]
+}

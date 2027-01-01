@@ -10,18 +10,18 @@
 
 ## Path Variables
 
-| Variable              | Resolved Path                                     | Purpose                                                                      |
-| --------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------- |
-| `$WORKSPACE`          | Current working directory                         | Workspace root directory                                                     |
-| `$DOMAINS`            | `$WORKSPACE/.agents/domains`                      | Domain resources directory                                                   |
-| `$PROJECT`            | Provided with prompt                              | Art JS. Where this whiteboard lives.                                         |
-| `$ART_JS_PLANNING`    | `$WORKSPACE/checkouts/artificials/plan/js`        | Art JS planning package in the Artificials repository.                       |
-| `$MANAGEMENT`         | `$WORKSPACE/checkouts/management`                 | Steering and coordination.                                                   |
-| `$ART_MD`             | `$WORKSPACE/checkouts/art-md`                     | Upstream codec and source contracts (`@art-md/primitives`).                  |
-| `$ART_MD_PLANNING`    | `$WORKSPACE/checkouts/artificials/plan/md`        | Art MD planning package in the Artificials repository.                       |
-| `$ART_LIB`            | `$WORKSPACE/checkouts/art-lib`                    | Chain neighbour — FS records adapter (decoupled; no import of this package). |
-| `$ART_WORKS`          | `$WORKSPACE/checkouts/art-works`                  | Downstream consumer — CLI records usage.                                     |
-| `$ART_WORKS_PLANNING` | `$WORKSPACE/checkouts/artificials/plan/art-works` | Art Works planning package in the Artificials repository.                    |
+| Variable              | Resolved Path                                 | Purpose                                                                      |
+| --------------------- | --------------------------------------------- | ---------------------------------------------------------------------------- |
+| `$WORKSPACE`          | Current working directory                     | Workspace root directory                                                     |
+| `$DOMAINS`            | `$WORKSPACE/.agents/domains`                  | Domain resources directory                                                   |
+| `$PROJECT`            | Provided with prompt                          | Art JS. Where this whiteboard lives.                                         |
+| `$ART_JS_PLANNING`    | `$WORKSPACE/checkouts/artificials/plan/js`    | Art JS planning package in the Artificials repository.                       |
+| `$MANAGEMENT`         | `$WORKSPACE/checkouts/management`             | Steering and coordination.                                                   |
+| `$ART_MD`             | `$WORKSPACE/checkouts/art-md`                 | Upstream codec and source contracts (`@art-md/primitives`).                  |
+| `$ART_MD_PLANNING`    | `$WORKSPACE/checkouts/artificials/plan/md`    | Art MD planning package in the Artificials repository.                       |
+| `$ART_LIB`            | `$WORKSPACE/checkouts/art-lib`                | Chain neighbour — FS records adapter (decoupled; no import of this package). |
+| `$ART_WORKS`          | `$WORKSPACE/checkouts/art-works`              | Downstream consumer — CLI records usage.                                     |
+| `$ART_WORKS_PLANNING` | `$WORKSPACE/checkouts/artificials/plan/works` | Art Works planning package in the Artificials repository.                    |
 
 ## Facilitation
 

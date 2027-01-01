@@ -72,7 +72,7 @@ The two commands against the running opencode service (discovered locally, or ex
 | 1     | client-foundation       | `DONE`  |
 | 2     | list-identities         | `DONE`  |
 | 3     | send-envelope           | `DONE`  |
-| 4     | errors-and-verification | `DRAFT` |
+| 4     | errors-and-verification | `READY` |
 
 Iteration detail below is planned from the verified wrapper specification; refine each iteration just-in-time before executing it.
 
@@ -224,19 +224,35 @@ build(rooms-poc): Implement `send envelope` with resolve-or-create delivery.
 
 **Id:** `errors-and-verification`
 
-**Status:** `DRAFT`
+**Status:** `READY`
 
-**Purpose:** Failures return the documented error contract, and the package verifies end-to-end.
+**Purpose:** Both commands honour the documented result contract and exit codes on every outcome, every failure maps to the settled error taxonomy, and the package verifies the built CLI round-trip end-to-end against the running opencode service.
 
-**Description:** Map client/server failures to the error taxonomy, wire exit codes, and add the integration round-trip.
+**Description:** Close the error-mapping gaps found by auditing both thin clients and the rooms process routes, wire exit codes through shared result presentation, add a self-contained integration suite under `test/` (separate from `test:unit`) on a dedicated loopback endpoint, and bring the knowledge documents to their final state.
 
-**Instructions Mode:** `INSTRUCTIONS_INLINED_IN_ITERATION`
+Error-mapping audit outcome:
+
+- `list identities` never set a non-zero exit code on `{ok:false}` — only `send envelope` did; wire it through the shared `presentResult`.
+- Invalid `--timeout` threw a plain `Error` from `parseTimeoutOption` inside `createCommandContextFromCommand`, before the command try/catch, producing a stack trace and no `--json` result object; throw `RoomsError('INVALID_PARAMS', …)` and catch commander/context errors at the CLI entry.
+- Commander-level missing/unknown options under `--json` printed no stdout result object; use `exitOverride()` plus `parseAsync().catch(handleCliError)` to emit one `INVALID_PARAMS` object, while keeping `--help`/`--version` exiting `0` with their usual output.
+- An invalid `--endpoint` surfaced as `SERVER_ERROR: Invalid URL` instead of `INVALID_PARAMS`; validate with `readListenParameters` in `ensureRoomsProcess` before health/spawn.
+- Malformed rooms process responses could emit `{ok:false}` without an `error` object (or accept non-array identities / null identity); validate responses in `requestRoomsProcess` against the taxonomy and reject malformed success shapes in both commands as `SERVER_ERROR`.
+- Settled mappings are unchanged: `POST /envelopes` returns `400` for `INVALID_PARAMS`, `500` for other `RoomsError` codes preserving the code, and `500` `SERVER_ERROR` for unknown errors; `GET /identities` failures return `500` `SERVER_ERROR` (`Failed to read identities: …`); unknown routes return `404` `INVALID_PARAMS`. All six documented codes are preserved by both thin clients; no new codes are introduced.
+
+Integration approach: dedicated endpoint `http://127.0.0.1:47875`; start the rooms server once, `send envelope` to a disposable identity in a scratch directory via a built-CLI subprocess, confirm processing through the opencode client, prove a second CLI invocation lists it from the same registry, restart the server on the same endpoint/config and prove re-seeding at attach, then clean up the probe session, stop the server, confirm the port is free, and remove the scratch directory in finally-style cleanup with bounded timeouts; the shared opencode service is never stopped.
+
+**Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `./instructions/errors-and-verification.md`
 
 **Changes:**
 
-- Implement the result contract in both commands: `--json` prints exactly one `{ok, identity}` or `{ok, error: {code, message}}` object; map failures to `UNKNOWN_IDENTITY`, `INVALID_MODEL`, `INVALID_PARAMS`, `SESSION_START_FAILED`, `DELIVERY_FAILED`, `SERVER_ERROR`; non-zero exit on error.
-- Add `test/` integration: start the process once, `send envelope` to a new identity in a scratch directory via a CLI invocation, confirm processing, confirm a second invocation lists it from the same registry, restart the process and confirm re-seeding at attach, delete the probe session.
-- Update `knowledge/design/opencode.md` with the resolved transport; run package `npm run ci`, root lint, and `commons-peer-cli check` on `$ART_ROOMS`.
+- Wire exit codes in shared result presentation: `presentResult` sets `process.exitCode = 1` on any `{ok:false}` result; remove the per-command assignment so both `send envelope` and `list identities` exit `0` on success and non-zero on failure, keeping the `--json` stdout contract and the success-only stderr envelope log line.
+- Close the thin-client and process-route error gaps listed in the audit above: `parseTimeoutOption` throws `RoomsError('INVALID_PARAMS', …)`; `src/index.ts` uses `program.exitOverride()` and `parseAsync().catch(handleCliError)` to render commander and context errors as one result object; `ensureRoomsProcess` validates the endpoint with `readListenParameters`; `requestRoomsProcess` validates the parsed response and both commands validate their success shapes; `ROOMS_ERROR_CODES` exposes the taxonomy at runtime.
+- Cover the contract with unit tests: exit codes in `presentResult` and both thin clients (with `process.exitCode` reset in test teardown), all six error codes preserved by both thin clients, malformed response and invalid endpoint paths, `handleCliError` (commander errors, help/version, context errors), and `POST /envelopes` route mappings (400 `INVALID_PARAMS`, 500 preserved code e.g. `INVALID_MODEL`/`DELIVERY_FAILED`, unknown error `SERVER_ERROR`).
+- Add `$ART_ROOMS_POC/test/` integration suite (separate from `test:unit`; keep the existing `package.json` `test:integration` script `vitest run --dir test --passWithNoTests`, also chained by `ci`): helpers for spawning the built CLI with bounded timeout, starting/stopping the rooms server, discovering the shared opencode service, and scratch directories; `result-contract.test.ts` for CLI-level `--json`/exit-code errors; `roundtrip.test.ts` for the live send → confirm processing → list → restart/re-seed flow on `http://127.0.0.1:47875` with complete finally-style cleanup.
+- Knowledge write-back: bring `knowledge/design/opencode.md`'s resolved-transport record to final state (incl. `msg_` id requirement, confirmation-window gate, and the drift that session creation leaves `agent` unset); align `knowledge/design/cli.md` and `knowledge/design/errors.md` with actual behavior and exit codes, recording the route mappings. Drift corrections land in `add-error-contract` and are flagged in the report.
+- Final verification: `npm run lint`, `npm run build`, `npm run test:unit`, and `npm run test:integration` from `$ART_ROOMS_POC`; `npm run lint` from `$ART_ROOMS`; `commons-peer-cli check` on `$ART_ROOMS`; integration run leaves no probe sessions, no listener on port `47875`, and no scratch directory.
 
 **Dependencies:**
 
@@ -269,7 +285,7 @@ test(rooms-poc): Add server round-trip integration test for rooms and envelopes.
 
 ### Next
 
-- Iteration 3 `send-envelope` DONE; refine iteration 4 (`errors-and-verification`) just-in-time before delegating.
+- Iteration 4 `errors-and-verification` READY; delegate it.
 
 ### Blockers
 
